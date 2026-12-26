@@ -245,7 +245,7 @@ const promise = one('.promise'),
   sequence = one('.scenes'),
   stage = one('.scene-frame'),
   shots = all('.beat'),
-  ticker = one('.ticker')
+  studioScroll = one('.studio-scroll')
 let lastY = scrollY,
   request = 0,
   previousScene = -1
@@ -338,13 +338,47 @@ function layout() {
     one('video', stage).style.transform =
       'scale(' + (1.02 + 0.13 * clamp(-box.top / box.height)) + ')'
   } else stage.style.transform = ''
-  if (ticker) {
-    const dx = motion
-      ? clamp((h - ticker.getBoundingClientRect().top) / (h + ticker.offsetHeight))
-      : 0
-    ticker.style.transform = 'translateX(' + (-8 - 26 * dx) + '%)'
+  if (studioScroll) {
+    const box = studioScroll.getBoundingClientRect()
+    // Expand from the centre, hold for the pinned interval, then reverse on exit.
+    const visible = motion ? clamp(Math.min(h - box.top, box.bottom) / h) : 1
+    const open = box.top > 0 ? clamp((visible - .47) / .52) : clamp((visible - .19) / .8)
+    const edge = box.top > 0 ? 1 - open : open - 1
+    const style = studioScroll.style
+    const radius = Math.hypot(w, h) * .51
+    style.setProperty('--aperture', Math.min(radius * open, h * 1.19) + 'px')
+    style.setProperty('--zoom', .37 + .63 * clamp(open * 1.4))
+    style.setProperty('--tilt', 12 * edge + 'deg')
+    style.setProperty('--drift', 10 * Math.abs(edge) + 'vw')
+    style.setProperty('--caption', clamp((open - .65) * 4))
   }
 }
+if (studioScroll) {
+  const player = one('#studio-player')
+  const video = one('video', player)
+  function syncBackground() {
+    syncClips()
+    document.dispatchEvent(new Event('enquirychange'))
+  }
+  function playStudioFilm() {
+    player.showModal()
+    syncBackground()
+    if (!video.hasAttribute('src')) video.src = video.dataset.src
+    video.currentTime = 0
+    video.play().catch(() => video.focus())
+  }
+  for (const trigger of all('[aria-controls="studio-player"]', studioScroll))
+    trigger.onclick = playStudioFilm
+  one('button', player).onclick = () => player.close()
+  player.onclick = (event) => {
+    if (event.target === player) player.close()
+  }
+  player.onclose = () => {
+    video.pause()
+    syncBackground()
+  }
+}
+
 function update() {
   if (!request) request = requestAnimationFrame(layout)
 }

@@ -229,3 +229,16 @@ test('The main menu and Keep Exploring both lead to the Aurelium sign-in page', 
   assert.equal((home.match(/<form /g) || []).length, 1)
   assert.equal((home.match(/data-landscape=/g) || []).length, 4)
 })
+
+test('Homepages feature the studio film between the work and the reading list', () => {
+  for (const path of ['/', '/de', '/fr', '/it', '/nl', '/ru']) {
+    const page = render(path)
+    assert.doesNotMatch(page, /of 374|Original public URLs|Explore the rebuild|old links survive/)
+    const studio = page.indexOf('id="studio"')
+    assert.ok(studio > page.indexOf('id="work"') && studio < page.indexOf('id="insights"'), path)
+    assert.match(page, /aria-controls="studio-player"/)
+    assert.match(page, /<dialog id="studio-player"/)
+    assert.match(page, /data-src="\/assets\/process.mp4"/)
+  }
+  for (const name of ['director.webp', 'process.mp4']) assert.ok(existsSync('assets/' + name))
+})

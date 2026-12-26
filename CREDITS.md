@@ -89,3 +89,7 @@ Schibsted Grotesk, Inter and Source Serif 4 are provided under the SIL Open Font
 The Salt & Anchor room picker, Northfield retail dashboard, Still Point class posters and Aurelium website sequence are original animated design studies. They use the typefaces and licensed photography credited above. They illustrate possible interfaces and campaign materials. Graphs and schedules in the clips are illustrative. The opening film combines these designs with studio, coastline and movement footage. All four loops and the opening edit are silent.
 
 The portrait home reel and its mosaic poster use these same motion studies and studio clips. The Login links open the existing Aurelium sign-in service. No sign-in data passes through the preview.
+
+## How we work
+
+The 18-second silent studio film uses the Pexels clips 8089230, 29237633, 8126007, 31026111, 32549876, 8100342, 34268861 and 7989682 credited above, followed by the Aurelium motion study. The circular still is from Ron Lach’s clip 8089230. The people illustrate creative roles.

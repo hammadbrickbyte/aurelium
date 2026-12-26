@@ -395,11 +395,42 @@ export function studio({
       return guideRow([path, d], true)
     })}<div class="library-link">${go('insights', L.guides)}</div></section>`
   }
-  function studioResult() {
-    return `<section class="audit-lede" lang="en"><div><p class="category">In the studio</p><h2 class="extended" data-words>Did our old links survive the redesign?</h2></div></section>
-    <section class="inhouse" lang="en"><div class="ticker" aria-hidden="true">${flat([0, 1, 2, 3], () => '<span>aurelium studio</span>')}</div><div class="inside">
-     <div><p class="category">Aurelium Studio</p><h2><span data-count="374">374</span> of 374</h2><p>Original public URLs retained across six languages in this build.</p>${btn('/work/aurelium-studio', 'Explore the rebuild')}</div></div></section>`
+  function studioFeature() {
+    const [title, intro, watch] = {
+      en: ['How we work', 'What goes into a website before the first visitor arrives?', 'Watch'],
+      de: ['So arbeiten wir', 'Wie entsteht eine Website, bevor die ersten Besucher kommen?', 'Ansehen'],
+      fr: ['Notre méthode', 'Comment construit-on un site avant sa première visite ?', 'Regarder'],
+      nl: ['Zo werken we', 'Wat komt er kijken bij een website voordat de eerste bezoeker er is?', 'Bekijk'],
+      it: ['Come lavoriamo', 'Come nasce un sito prima che arrivi il primo visitatore?', 'Guarda'],
+      ru: ['Как мы работаем', 'Что происходит с сайтом до прихода первого посетителя?', 'Смотреть'],
+    }[lang]
+    return `<section class="studio-feature" aria-labelledby="studio-heading">
+      <header class="studio-intro">
+        <p class="category">${title}</p>
+        <h2 class="extended" data-words id="studio-heading">${intro}</h2>
+      </header>
+      <div class="studio-scroll" id="studio">
+        <div class="studio-frame">
+          <div class="studio-mark">
+            <div class="studio-type" aria-hidden="true">
+              <span>how we work how we <b>w</b></span>
+              <span><b>rk</b> how we work how we work</span>
+            </div>
+            <button class="studio-play" aria-label="${watch} · ${title} · 00:18" aria-haspopup="dialog" aria-controls="studio-player">
+              <img loading="lazy" src="/assets/director.webp" alt="" width="768" height="768">
+              <svg viewBox="0 0 70 70" aria-hidden="true"><path d="M30 27 44 35 30 43Z"/></svg>
+            </button>
+            <div class="studio-caption"><button type="button" aria-haspopup="dialog" aria-controls="studio-player">${ring(watch)}</button><p>Aurelium Studio<br>${title} · 00:18</p></div>
+          </div>
+        </div>
+      </div>
+      <dialog id="studio-player" aria-label="${title}">
+        <header><span>${title} · Aurelium Studio</span><button type="button" autofocus>${L.close}</button></header>
+        <video playsinline controls preload="none" data-src="/assets/process.mp4" aria-label="${title}"></video>
+      </dialog>
+    </section>`
   }
+
   function process() {
     return `<section class="wide plan"><h2 class="extended" data-words>How we work.</h2><div>${flat([
         ['Review', 'Show us where visitors drop off. We check the page, the search results and what your competitors offer.'],
@@ -415,7 +446,7 @@ export function studio({
       `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${tag('#contact', en ? 'Reach out' : L.contact, 'button')}</div></section>` +
       feature() +
       `<section class="wide highlights" id="work"><div class="section-title"><h2 class="extended" data-words>${t[8]}</h2>${go('work', L.allWork)}</div>${cards(['northfield-analytics', 'still-point-studio', 'salt-anchor-inn'])}<p class="disclaimer">${t[14]}</p></section>` +
-      studioResult() +
+      studioFeature() +
       readingList()
     )
   }
