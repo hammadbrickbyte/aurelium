@@ -56,6 +56,9 @@ test('Preview, media ranges and contact processing', async (t) => {
       headers: { 'Content-Type': 'application/json' },
     })
   assert.equal((await fetch(url + '/unknown')).status, 404)
+  const arrow = await fetch(url + '/assets/arrow.svg')
+  assert.equal(arrow.status, 200)
+  assert.equal(arrow.headers.get('content-type'), 'image/svg+xml')
   const range = await fetch(url + '/assets/film.mp4', { headers: { range: 'bytes=0-45' } })
   assert.equal(range.status, 206)
   assert.equal((await range.arrayBuffer()).byteLength, 46)
@@ -162,4 +165,18 @@ test('Each page family provides its navigation, interactions and motion targets'
       assert.match(html, /id="search"/, url)
     }
   }
+})
+
+test('Service and project arrows stay attached to the final word', () => {
+  const home = render('/')
+  assert.equal((home.match(/class="card-end"/g) || []).length, 7)
+  assert.ok(home.includes('Still Point <span class="card-end">Studio</span>'))
+  assert.ok(home.includes('Choose your language'))
+  for (const reel of ['search', 'discovery', 'production', 'web']) {
+    assert.ok(home.includes('/assets/' + reel + '.mp4'))
+    assert.ok(home.includes('/assets/' + reel + '-still.webp'))
+  }
+  assert.equal((render('/work').match(/class="card-end"/g) || []).length, 29)
+  assert.match(render('/work/estate-agent-valuation'), /class="ink-word long">seller<svg/)
+  assert.match(render('/work/harlow-pike-legal'), /class="ink-word long">Partners<svg/)
 })

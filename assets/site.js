@@ -764,7 +764,7 @@ for (const button of all('.button:not(.pause-scene, .openfilm, .fineprint .butto
 // Fit the heading only when a single word is wider than its entire column.
 // Measure the actual type (including editorial spans) after web fonts load.
 const longTitles = all('main h1, main h2, main h3').filter((el) =>
-  /[\p{L}\p{M}\d]{9,}/u.test(el.textContent),
+  el.querySelector('.card-end') || /[\p{L}\p{M}\d]{9,}/u.test(el.textContent),
 )
 function fitTitles() {
   if (!longTitles[0]?.isConnected) return
@@ -775,7 +775,8 @@ function fitTitles() {
     const width = el.clientWidth
     if (!width) continue
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
-    let widest = 0
+    // Include the attached arrow when the final word fills the column.
+    let widest = el.querySelector('.card-end')?.scrollWidth || 0
     while (walker.nextNode()) {
       const node = walker.currentNode
       for (const match of node.data.matchAll(/[\p{L}\p{M}\d]{9,}[.,?!:;]*/gu)) {
@@ -860,39 +861,51 @@ if (entries.length) {
     active = null
     preview.classList.remove('show')
   }
-  function move(event) {
-    if (
-      reduced.matches ||
-      event.pointerType !== 'mouse' ||
-      innerWidth < 741 ||
-      event.target.closest('.button')
-    )
-      return clear()
-    const row = event.currentTarget
+  // A wheel or trackpad can move a different link under a stationary pointer.
+  let pointer = null, hitFrame = 0
+  const links = new Set(entries)
+  function refresh() {
+    hitFrame = 0
+    if (!pointer || !preview.isConnected || reduced.matches || innerWidth < 741) return clear()
+    const { x: px, y: py } = pointer
+    const target = document.elementFromPoint(px, py)
+    const row = target?.closest('a')
+    if (!links.has(row) || target.closest('.button')) return clear()
     if (row !== active) {
-      const img = one('.hover-shot img', row)
-      const copy = img.cloneNode()
+      const copy = one('.hover-shot img', row).cloneNode()
       copy.loading = 'eager'
       preview.classList.toggle('project', row.matches('.project-row'))
       preview.replaceChildren(copy)
       preview.classList.add('show')
       active = row
-      x = event.clientX
-      y = event.clientY
+      x = px
+      y = py
     }
     const half = preview.offsetWidth / 2
-    goalX = Math.max(half + 6, Math.min(innerWidth - half - 6, event.clientX))
-    goalY = event.clientY
+    goalX = Math.max(half + 6, Math.min(innerWidth - half - 6, px))
+    goalY = py
     if (!frame) frame = requestAnimationFrame(paint)
   }
-  for (const row of entries) {
-    row.addEventListener('pointermove', move)
-    row.addEventListener('pointerleave', clear)
-    row.addEventListener('pointercancel', clear)
-    row.addEventListener('click', clear)
+  function schedulePreview() {
+    if (pointer && !hitFrame) hitFrame = requestAnimationFrame(refresh)
   }
-  window.addEventListener('scroll', clear, { passive: true })
-  window.addEventListener('blur', clear)
+  function resetPreview() {
+    pointer = null
+    clear()
+  }
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse') return resetPreview()
+    pointer = { x: event.clientX, y: event.clientY }
+    schedulePreview()
+  }, { passive: true })
+  document.addEventListener('pointerout', (event) => {
+    if (!event.relatedTarget) resetPreview()
+  })
+  document.addEventListener('pointercancel', resetPreview)
+  document.addEventListener('click', resetPreview)
+  window.addEventListener('scroll', schedulePreview, { passive: true })
+  window.addEventListener('resize', schedulePreview)
+  window.addEventListener('blur', resetPreview)
 }
 
 const cutaway = one('.cutaway')

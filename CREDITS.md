@@ -35,6 +35,7 @@ Sources for the original collection stills and additional shots
 
 - Video by Taryn Elliott on Pexels · [Clip 5442785](https://www.pexels.com/video/5442785/)
 - Video by Mikhail Nilov on Pexels · [Clip 7677258](https://www.pexels.com/video/7677258/)
+- Video by Ron Lach on Pexels · [Clip 8322527](https://www.pexels.com/video/8322527/)
 - Video by Ron Lach on Pexels · [Clip 9850683](https://www.pexels.com/video/9850683/)
 - Video by Ron Lach on Pexels · [Clip 9853413](https://www.pexels.com/video/9853413/)
 - Video by Ron Lach on Pexels · [Clip 7779054](https://www.pexels.com/video/7779054/)

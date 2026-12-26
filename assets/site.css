@@ -597,14 +597,14 @@ details[open] summary {
 .tile-note h3 {
   font-size: clamp(25px, 2.1vw, 38px);
 }
-.tile-note span,
+.tile-note > span,
 .eyebrow,
 .guide-link span {
   font-size: clamp(13px, 1vw, 17px);
   color: var(--soft);
   letter-spacing: -0.015em;
 }
-.tile-note span {
+.tile-note > span {
   text-align: right;
 }
 .columns {
@@ -2237,13 +2237,13 @@ html {
   margin: 16px 0;
   max-width: 30em;
 }
-.highlights,
+.highlights { margin-block: var(--pause) clamp(74px, 8vw, 140px); }
 .reading-list {
   margin-block: var(--pause);
 }
 .work-highlights {
   display: grid;
-  grid-template-columns: 36% 15% 23.5%;
+  grid-template-columns: 36% max(216px, 18%) 23.5%;
   justify-content: space-between;
 }
 .story-tile:first-child .story-media {
@@ -4405,10 +4405,16 @@ body {
   padding-top: var(--pause);
 }
 .studio-services h2 {
-  max-width: none;
+  max-width: 26em;
+  text-wrap: balance;
 }
-.service-item:nth-child(even) {
-  margin-top: calc(2.2 * var(--gap));
+@media (min-width: 741px) {
+  .service-item:nth-child(even) {
+    margin-top: calc(2.2 * var(--gap));
+  }
+  .service-image {
+    aspect-ratio: 0.8478;
+  }
 }
 .service-image video,
 .story-media :is(img, video),
@@ -4425,31 +4431,74 @@ body {
 .story-grid a:hover img {
   transform: scale(1.08);
 }
-.service-item h3:after,
-.story-tile h3:after,
-.story-grid h3:after,
+/* Inline arrows are part of the final word. A long label can still wrap. */
+:root {
+  --round-arrow: url(arrow.svg);
+}
+@keyframes pass-arrow {
+  0%, 100% { background-position: 50% center; }
+  45% { background-position: 250% center; }
+  46% { background-position: -150% center; }
+}
+.card-end {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  font: inherit;
+}
+.service-item h3, .story-tile h3 {
+  font: 560 clamp(20px, 1.72vw, 32px)/1.25 var(--body);
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+  max-width: 100%;
+}
+.service-item .category, .story-tile .category {
+  margin-block: 1.25em;
+  font-weight: 580;
+}
+.studio-services .sequence {
+  font-size: clamp(48px, 5.15vw, 96px);
+  top: -0.71em;
+}
+.studio-services .summary, .story-tile .outcome {
+  margin-top: 1.25em;
+  line-height: 1.18;
+  font-weight: 540;
+}
+@media (min-width: 901px) {
+  .studio-services {
+    padding-top: clamp(74px, 7.2vw, 150px);
+  }
+  .studio-services h2 {
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    max-width: 25em;
+    text-wrap: pretty;
+  }
+}
+.card-end:after,
+.story-grid > a > h3:after,
 .pick-copy h2:after,
 .browse-results h3:after,
-.tile-note h3:after,
-.foot-legal a:after,
 .directory-links a span:after {
-  content: '→';
-  background: var(--ink);
+  content: '';
+  background: var(--ink) var(--round-arrow) no-repeat center / 58% auto;
   color: var(--paper);
   border-radius: 100%;
-  margin-left: 0.52em;
-  vertical-align: 0.16em;
-  display: inline-grid;
-  place-content: center;
-  width: 1.63em;
+  margin-left: 0.58em;
+  vertical-align: middle;
+  display: inline-block;
+  position: relative;
+  top: -0.06em;
+  width: 1.84em;
   aspect-ratio: 1;
   font: 400 0.73em/1 var(--body);
   transition: transform 0.43s var(--snap);
 }
-a:hover :is(h3, h2):after,
-.foot-legal a:hover:after,
+a:is(:hover, :focus-visible) :is(h3, h2, .card-end):after,
+.foot-legal a:is(:hover, :focus-visible):after,
 .directory-links a:hover span:after {
-  transform: rotate(-42deg);
+  animation: pass-arrow 0.44s var(--snap);
 }
 .service-item > .button,
 .story-tile > .button,
@@ -4561,10 +4610,7 @@ a:hover :is(h3, h2):after,
 .project-row > span:not(.button) {
   font-size: clamp(14px, 1.07vw, 19px);
 }
-.project-row > span:not(.button):after {
-  content: '↗';
-  margin-left: 1em;
-}
+
 .project-row:hover {
   background: #ffffff45;
 }
@@ -5035,8 +5081,8 @@ body:has(.sorting[open]) {
   margin-top: 0;
 }
 .narrative .cutaway {
-  width: var(--six);
-  margin: var(--space) calc(-1 * var(--column));
+  width: calc(100% + var(--column));
+  margin: var(--space) calc(-1 * var(--column)) var(--space) 0;
   aspect-ratio: 1.8;
 }
 .narrative .prose > p:first-child {
@@ -5186,7 +5232,7 @@ body:has(.sorting[open]) {
 }
 .story-grid {
   display: grid;
-  grid-template-columns: 3fr 1.3fr 2fr;
+  grid-template-columns: 3fr minmax(188px, 1.3fr) 2fr;
   gap: calc(var(--column) * 0.84);
   align-items: start;
 }
@@ -5213,7 +5259,7 @@ body:has(.sorting[open]) {
 .story-grid .tile-note {
   display: block;
 }
-.story-grid .tile-note span {
+.story-grid .tile-note > span {
   display: block;
 }
 .story-grid small,
@@ -5417,58 +5463,94 @@ body:has(.sorting[open]) {
   align-items: flex-start;
   gap: 1em;
 }
+.foot-map nav {
+  gap: clamp(16px, 1.55vw, 32px);
+}
+.foot-map > p, .foot-legal a {
+  font: 630 clamp(14px, 1.16vw, 21px)/1.28 var(--body);
+  letter-spacing: -0.012em;
+}
 .foot-map nav a {
-  font: 430 clamp(30px, 3vw, 62px)/1.17 var(--body);
-  letter-spacing: -0.025em;
-  position: relative;
-}
-.foot-map nav a:before {
-  content: '';
-  position: absolute;
-  left: -0.58em;
-  top: 0.48em;
-  width: 0.24em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff;
-  scale: 0;
-  transition: scale 0.38s var(--snap);
-}
-.foot-map nav a:is([aria-current], :hover):before {
-  scale: 1;
+  font: 495 clamp(30px, 3.05vw, 62px)/1.16 var(--body);
+  letter-spacing: -0.02em;
 }
 .foot-map a:hover {
   color: white;
   opacity: 1;
 }
-.foot-legal a {
-  font-size: clamp(14px, 1.06vw, 19px);
+.foot-map nav a, .foot-legal a, .languages summary {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 0.85rem;
 }
-.foot-legal a:after {
-  font-size: 1.04em;
-  width: 2.4em;
+.foot-map nav a:after, .foot-legal a:after, .languages summary:after {
+  content: '';
+  flex: 0 0 auto;
+  width: clamp(38px, 3.16vw, 60px);
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  background: #2d2c2b var(--round-arrow) center / 44% no-repeat;
+  transition: transform .36s var(--snap), opacity .26s;
+}
+.foot-map nav a:after {
+  opacity: 0;
+  transform: translateX(-0.35em) scale(.7);
+}
+.foot-map nav a:is(:hover, :focus-visible, [aria-current]):after {
+  transform: none;
+  opacity: 1;
+}
+.foot-legal {
+  gap: 10px;
 }
 .languages {
-  justify-self: end;
+  justify-self: start;
   border: none !important;
   padding: 0;
 }
-.languages summary,
-.foot-base button {
-  background: #2a2928;
-  color: #fff;
-  font: 510 15px var(--body);
-  padding: 0.87em 1.3em;
-  border-radius: 64px;
+.languages summary {
+  padding: 0;
   list-style: none;
+  gap: 0;
+}
+.languages summary span, .foot-base button {
+  border-radius: 64px;
+  background: #2d2c2b;
+  color: #fff;
+  font: 590 clamp(14px, 1.14vw, 20px)/1.16 var(--body);
+  letter-spacing: -0.01em;
+  padding: 0.65em 1.15em;
+  min-height: clamp(38px, 3.16vw, 60px);
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
 }
-.languages summary:after {
-  content: '⌄';
-  margin-left: 1.4em;
+.languages summary:hover:after {
+  animation: pass-arrow .44s var(--snap);
 }
 .languages[open] summary:after {
-  content: '⌃';
+  transform: rotate(90deg);
+}
+@media (max-width: 740px) {
+  .foot-map {
+    grid-template-columns: 1fr;
+    gap: 2.3rem;
+  }
+  .foot-map .languages {
+    grid-row: 1;
+  }
+  .foot-map nav a:after {
+    opacity: 1;
+    transform: none;
+  }
+  .foot-map nav {
+    gap: 14px;
+  }
+  .foot-map nav a:after, .foot-legal a:after {
+    width: 32px;
+  }
 }
 .languages .locales {
   gap: 0.6em;
@@ -5767,9 +5849,7 @@ body:has(.sorting[open]) {
   .project-row > span:not(.button) {
     text-align: left;
   }
-  .project-row > span:not(.button):after {
-    float: right;
-  }
+
   .open-filters {
     font-size: 13px;
     height: 36px;
@@ -5943,7 +6023,8 @@ body:has(.sorting[open]) {
   .globe-toggle {
     bottom: -8%;
   }
-  .foot-map {
+  .site-end .foot-map {
+    grid-template-columns: 1fr;
     min-height: 0;
   }
   .foot-map nav a {
@@ -6062,14 +6143,11 @@ body:has(.sorting[open]) {
 }
 
 .foot-legal a:after,
-.tile-note h3:after,
-.story-grid h3:after,
+.story-grid > a > h3:after,
 .pick-copy h2:after,
 .browse-results h3:after,
-.service-item h3:after,
-.story-tile h3:after,
+.card-end:after,
 .share button:after,
-.project-row > span:not(.button):after,
 .directory-links a span:after {
   font-family: Arial, sans-serif;
   line-height: 1;
@@ -6108,8 +6186,8 @@ body:has(.sorting[open]) {
   .scene-frame {
     flex: none;
     pointer-events: auto;
-    width: calc(100% + 11% * var(--arrival, 0));
-    translate: calc(17% * var(--arrival, 0)) 0;
+    width: calc(100% - 9% * var(--arrival, 0));
+    translate: calc(4% * var(--arrival, 0)) 0;
   }
   .scene-commands .openfilm {
     transition: translate 0.4s var(--ease);
@@ -6131,7 +6209,7 @@ body:has(.sorting[open]) {
     top: 48%;
     left: 3%;
   }
-  .story-grid .tile-note span {
+  .story-grid .tile-note > span {
     white-space: normal;
   }
   .case-head .editorial-head .share {

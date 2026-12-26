@@ -1,6 +1,5 @@
 import { land } from './land.mjs'
-import { scrollCue } from './motion.mjs'
-import { ring, headline, cover, gallery } from './motion.mjs'
+import { cardTitle, scrollCue, ring, headline, cover, gallery } from './motion.mjs'
 import { studio, results } from './stories.mjs'
 import { readFileSync } from 'node:fs'
 import { languages, labels, services, workArt, faq } from './copy.mjs'
@@ -79,7 +78,7 @@ export function render(route) {
   const nav = flat(
     ['services', 'work', 'about', 'insights'],
     (k) =>
-      `<a href="${href(k)}"${slug.split('/')[0] === k ? ' aria-current="page"' : ''}>${L[k]}</a>`,
+      `<a href="${href(k)}"${slug.split('/')[0] === k ? ' aria-current="page"' : ''}>${en ? { services: 'What we do', work: 'Work', about: 'About us', insights: 'Insights' }[k] : L[k]}</a>`,
   )
   const sName = (i) =>
     en
@@ -121,10 +120,14 @@ export function render(route) {
   })
   const header = `<header class="mast wide">${logo}<nav id="navigation">${experience.nav()}</nav><div class="actions">${tag(slug ? href('contact') : '#contact', en ? 'Connect' : L.contact, 'connect')}<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-close="${L.close}">${L.menu}</button></div></header>`
   const otherRoutes = Object.entries(languages).filter(([l]) => pages[linkFor(l, slug)]?.lang === l)
+  const languagePrompt = {
+    en: 'Choose your language', fr: 'Choisir la langue', de: 'Sprache wählen',
+    nl: 'Kies je taal', it: 'Scegli la lingua', ru: 'Выбрать язык',
+  }[lang]
   const footer = `<footer class="site-end"><div class="wide">
- <div class="foot-map"><p>${en ? 'Keep exploring' : L.what}</p><nav>${nav}${go('contact', L.contact, '')}</nav>
- <div class="foot-legal">${go('privacy', L.privacy, '')}${tag(origin + '/login', 'Login')}${en ? tag('/editorial-policy', 'Editorial policy') + tag('/sitemap', 'Sitemap') : ''}</div>
- <details class="languages"><summary>${languages[lang]}</summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
+ <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('contact', en ? 'Connect' : L.contact, '')}</nav>
+ <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${tag(origin + '/login', 'Login')}${en ? tag('/editorial-policy', 'Editorial policy') + tag('/sitemap', 'Sitemap') : ''}</div>
+ <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
  <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© ${new Date().getFullYear()}</span>${logo}</div></div></footer>`
   const cta = () =>
     `<section class="wide conversation"><h2 class="extended" data-words>${en ? 'What would you like your website to do better?' : L.start}</h2><div class="contact-choices" data-reveal><div class="speech">${en ? 'Pick a starting point for your project.' : L.type}</div><div class="replies">${flat(services, (service, i) => contact(sName(i), 'reply', '?service=' + encodeURIComponent(i === 1 ? 'GEO' : service.slug)))}</div><div class="ctas">${contact(L.contact)}${book('button button-outline')}</div></div></section>`
@@ -144,7 +147,7 @@ export function render(route) {
     const d = pages['/work/' + k],
       [art, service, line] = workArt[k]
     return `<a class="tile ${large ? 'feature' : ''}" href="/work/${k}" data-reveal lang="en" data-type="${concept(k) ? 'concept' : 'case'}">
-   <div class="picture">${img(art)}</div><div class="tile-note"><h3>${esc(k === 'aurelium-studio' ? 'Aurelium Studio' : d.label)}</h3><span>${esc(concept(k) ? 'Studio concept' : service)}</span></div>
+   <div class="picture">${img(art)}</div><div class="tile-note"><h3>${cardTitle(esc(k === 'aurelium-studio' ? 'Aurelium Studio' : d.label))}</h3><span>${esc(concept(k) ? 'Studio concept' : service)}</span></div>
    ${large ? `<p>${esc(line || d.lead)}</p>` : ''}</a>`
   }
   const selected = () =>
@@ -267,8 +270,19 @@ export function render(route) {
           : img(cutaway)
       chapters[at] = `<div class="panorama expand cutaway">${insert}</div>` + chapters[at]
     }
+    const focus = {
+      'estate-agent-valuation': 'seller', 'harlow-pike-legal': 'Partners',
+      'lumen-creative': 'Rules', 'meridian-health-tech': 'Report',
+      'greenleaf-supplies': 'Decision', 'salt-anchor-inn': 'room',
+      'saas-onboarding-activation': 'demo', 'fashion-collection-launch': 'fabric',
+      'furniture-modular-sofas': 'sofas', 'restaurant-private-events': 'briefs',
+      'landscaping-design-build': 'garden', 'landscaping-seasonal-routes': 'local',
+      'local-appointments': 'booking', 'northfield-analytics': 'shortlist',
+      'dentist-treatment-enquiries': 'dental', 'furniture-trade-showroom': 'trade',
+      'saas-answers': 'answers', 'ember-oak': 'book',
+    }
     const narrative = chapters.join('</section>')
-    return `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${results[k] ? 'Reported case study' : concept(k) ? 'Studio concept' : page.brief ? 'Illustrative case study' : 'In-house project'}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${share()}</div><h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(results[k]?.title || line || page.name), true, false)}</span></h1></header><div class="panorama expand">${photo}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>
+    return `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${results[k] ? 'Reported case study' : concept(k) ? 'Studio concept' : page.brief ? 'Illustrative case study' : 'In-house project'}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${share()}</div><h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(results[k]?.title || line || page.name), focus[k] || true, false)}</span></h1></header><div class="panorama expand">${photo}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>
    ${k === 'salt-anchor-inn' ? experience.film(true) : ''}
    <article class="wrap reading narrative"><aside><p>${note}</p>${flat(matching, (s) => go('services/' + s.slug, s.name, 'button button-outline case-service'))}${go('work', 'All work')}</aside>${prose((page.brief ? '<p>' + esc(page.brief) + '</p>' : '') + narrative)}</article>
    ${k === 'aurelium-studio' ? experience.evidence() : experience.outcome(k)}

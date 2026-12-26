@@ -1,4 +1,4 @@
-import { ring, headline, scrollCue } from './motion.mjs'
+import { cardTitle, ring, headline, scrollCue } from './motion.mjs'
 import { services, workArt, filmLines } from './copy.mjs'
 
 export const results = {
@@ -73,14 +73,14 @@ const translated = {
     'into new customers.',
     'Let’s connect',
     'Explore work',
-    'Four ways we help your next customer find you and choose you.',
+    'Four ways to help customers find you and choose your business.',
     'What can we do for you?',
     'Connect',
     'Our work',
     'On our minds',
     'Watch film',
     'Read case study',
-    'Service',
+    'Services',
     'Learn more',
     'Reported figures have not been independently verified.',
     'Case study',
@@ -183,7 +183,7 @@ const translated = {
   ],
 }
 const stories = ['salt-anchor-inn', 'northfield-analytics', 'still-point-studio']
-const formats = ['tide', 'retail', 'editorial', 'studio']
+const formats = ['search', 'discovery', 'production', 'web']
 const reading = [
   'seo/generative-engine-optimisation',
   'seo/local-seo-for-small-businesses',
@@ -308,13 +308,13 @@ export function studio({
      services,
      (s, i) => `<a class="service-item" href="${href('services/' + s.slug)}" data-reveal>
     <span class="sequence" aria-hidden="true">0${i + 1}</span><div class="service-image">${loop(formats[i])}</div>
-    <p class="category">${t[12]}</p><h3>${esc(en && i === 3 ? 'Web development' : sName(i))}</h3><p class="summary">${esc(
+    <p class="category">${t[12]}</p><h3>${cardTitle(esc(en && i === 3 ? 'Web development' : sName(i)))}</h3><p class="summary">${esc(
       en
         ? [
-            'Reach people searching for the exact service you offer, in the places you serve.',
-            'Make your products easier to cite when buyers ask AI assistants for a recommendation.',
-            'Show customers how your product works with articles, scripts and product stories.',
-            'Turn more visits into enquiries with fast pages and simpler booking forms.',
+            'Reach people searching for your services in the places you serve.',
+            'Help AI assistants find and cite your products when buyers ask for options.',
+            'Show how your product works through articles, videos and customer stories.',
+            'Turn visits into enquiries with faster pages and simpler booking forms.',
           ][i]
         : pages[href('services/' + s.slug)].lead,
     )}</p>
@@ -371,7 +371,7 @@ export function studio({
     return `<div class="work-highlights">${flat(keys, (k, i) => {
       const d = results[k]
       return `<a class="story-tile" data-reveal href="/work/${k}" lang="en"><div class="story-media">${d.clip ? loop(d.clip) : img(workArt[k][0])}<strong>${label(k)}</strong></div>
-     <p class="category">${t[16]}</p><h3>${label(k)}</h3><p class="outcome">${d.metric} grew from ${d.before}${d.unit || ''} to ${d.after}${d.unit || ''}.</p>
+     <p class="category">${t[16]}</p><h3>${cardTitle(label(k))}</h3><p class="outcome">${d.metric} grew from ${d.before}${d.unit || ''} to ${d.after}${d.unit || ''}.</p>
      <span class="button button-outline">${t[11]}</span></a>`
     })}</div>`
   }
@@ -419,7 +419,7 @@ export function studio({
      <div class="listing project-index" id="industry-case-studies" lang="en"><div class="index-label"><span>Project</span><span>Focus</span><span>Services</span><span></span></div>
       ${flat(order, (k) => {
         const [photo, service, line] = workArt[k]
-        return `<a class="project-row" data-focus="${esc(service)}" href="/work/${k}" data-type="${concept(k) ? 'concept' : 'case'}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(results[k]?.title || line || project(k).name)}</p><span>${esc(service)}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(photo)}</div></a>`
+        return `<a class="project-row" data-focus="${esc(service)}" href="/work/${k}" data-type="${concept(k) ? 'concept' : 'case'}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(results[k]?.title || line || project(k).name)}</p><span>${cardTitle(esc(service))}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(photo)}</div></a>`
       })}</div>
      <button class="button show-projects">${en ? 'Load more' : L.allWork}</button><p class="disclaimer">${t[14]} ${en ? 'Six case studies use illustrative figures. Studio concepts are fictional briefs.' : ''}</p>
     </div>`

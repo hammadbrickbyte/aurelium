@@ -53,10 +53,12 @@ const dataURL = (name, type) => {
   const file = existsSync(cache + name) ? cache + name : 'assets/' + name
   return 'data:' + type + ';base64,' + readFileSync(file).toString('base64')
 }
-const css = read('site.css').replace(
-  /url\((fonts\/[\w-]+\.woff2)\)/g,
-  (_, name) => 'url(' + dataURL(name, 'font/woff2') + ')',
-)
+const css = read('site.css')
+  .replace('url(arrow.svg)', 'url(' + dataURL('arrow.svg', 'image/svg+xml') + ')')
+  .replace(
+    /url\((fonts\/[\w-]+\.woff2)\)/g,
+    (_, name) => 'url(' + dataURL(name, 'font/woff2') + ')',
+  )
 const scripts = read('site.js')
   .split("  form.addEventListener('submit'")[0]
   .replaceAll('location.search', 'route.search')

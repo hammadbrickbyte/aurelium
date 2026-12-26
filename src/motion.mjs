@@ -1,3 +1,5 @@
+export const cardTitle = (text) => text.replace(/[^ -]+$/, '<span class="card-end">$&</span>')
+
 // Original pen strokes. Paths are normalised so the timing stays the same for any word.
 export function ring(word) {
   const wide = word.length > 4 || /^[A-Z]/.test(word)
@@ -15,14 +17,16 @@ export const scrollCue = (name) => `<a class="scroll-cue" href="#services" aria-
 
 // Only wrap whole text tokens. Callers provide escaped text, never markup.
 const important =
-  /^(SEO|GEO|AI|B2B|AEO|local|web|site|sites|search|content|video|brand|click|sales|leads|brief|people|copy|bookings|email|booking|store|work|websites?|shopify|social|design|audit|React|Framer|Wix|speed|choice|voice|trust|you|cost|guide|page|pages|word|team|results|access|visits|UX|ads|test|forms?|data|price|buyers?|google|clients?|writing|business|traffic|reviews|links|service|blog|products?)$/i
+  /^(SEO|GEO|AI|B2B|AEO|local|web|site|sites|search|content|video|brand|click|sales|leads|brief|people|copy|bookings|email|booking|store|work|websites?|shopify|social|design|audit|React|Framer|Wix|speed|choice|voice|trust|you|cost|guide|page|pages|word|team|results|access|visits|UX|ads|test|forms?|data|price|buyers?|google|clients?|writing|business|traffic|reviews|links|service|blog|products?|coast|order|classes|briefs|demo|dental|sofas|HVAC|route|reports?|answers|rules|decision|partners|survey|enquiry|shortlist|engine|stores?|webflow|backend|YouTube|Next|Kunden|Suche|Marke|Inhalte|Kauf|contenu|marque|recherche|site|clients|contenuti|ricerca|clienti|klanten|inhoud|zoeken|поиск|сайт|контент|продажи|клиенты)$/i
 export function headline(text, mark = true, editorial = true) {
   const words = text.split(' ')
   let divide = words.findIndex((w) => /[:.?!]$/.test(w))
   divide = divide >= 0 && divide < words.length - 2 ? divide + 1 : Math.floor(words.length * 0.55)
   const parts = words.map((w) => w.match(/^([“(‘]?)([\p{L}\d]{2,9})([’”:?!.,)]*)$/u))
-  let index = parts.findIndex((m) => m && important.test(m[2]))
-  if (index === -1) index = parts.findLastIndex((m) => m && m[2].length >= 4 && m[2].length <= 7)
+  // A highlight must refer to the topic, even when the last words are short.
+  const index = parts.findIndex((m) => m && (
+    typeof mark === 'string' ? m[2].toLowerCase() === mark.toLowerCase() : important.test(m[2])
+  ))
   if (mark && index >= 0) {
     const [, before, word, after] = parts[index]
     words[index] = before + ring(word) + after
