@@ -153,7 +153,11 @@ test('Each page family provides its navigation, interactions and motion targets'
       assert.equal((html.match(/class="project-row"/g) || []).length, 26)
       assert.match(html, /data-discipline="SEO"/, url)
     }
-    if (page.slug === 'contact') assert.match(html, /canvas aria-hidden="true" data-land=/, url)
+    if (page.slug === 'contact') {
+      assert.doesNotMatch(html, /data-land=|class="planet"|globe-toggle/, url)
+      assert.match(html, /href="#contact"/, url)
+      assert.match(html, /id="contact".*<form id="project"/s, url)
+    }
     if (page.kind === 'case' || page.kind === 'guide') {
       assert.ok(html.includes('data-url="https://aureliumstudio.com' + url + '"'), url)
       assert.match(html, /class="panorama expand"/, url)

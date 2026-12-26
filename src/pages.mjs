@@ -1,4 +1,3 @@
-import { land } from './land.mjs'
 import { cardTitle, scrollCue, ring, headline, cover, gallery } from './motion.mjs'
 import { studio, results } from './stories.mjs'
 import { readFileSync } from 'node:fs'
@@ -359,7 +358,7 @@ export function render(route) {
         : `What’s your ${ring('next')} project?`
       : headline(esc(data.name))
     const hero = slug
-      ? `<header class="contact-hero wide"><div class="question-line"><p class="topic">${en ? 'Connect' : L.contact}</p><h1>${title}</h1></div>${tag('#contact', en ? 'Get in touch' : L.start, 'button')}<div class="planet"><canvas aria-hidden="true" data-land="${JSON.stringify(land)}"></canvas>${flat(['building', 'yoga', 'seaside', 'market', 'studio'], (n) => img(n))}<button class="button pause-scene globe-toggle" data-play="${L.play}" data-pause="${L.pause}">${L.pause}</button></div></header>`
+      ? `<header class="contact-hero wide"><div class="question-line"><p class="topic">${en ? 'Connect' : L.contact}</p><h1>${title}</h1></div>${tag('#contact', en ? 'Get in touch' : L.start, 'button')}</header>`
       : ''
     return (
       hero +

@@ -5351,40 +5351,8 @@ body:has(.sorting[open]) {
 .contact-hero .topic {
   width: var(--column);
 }
-.planet {
-  width: min(80vw, 1500px);
-  position: relative;
-  margin: auto;
-  aspect-ratio: 1;
-}
-.planet canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: pan-y;
-  cursor: grab;
-}
-.planet canvas:active {
-  cursor: grabbing;
-}
-.planet img {
-  position: absolute;
-  pointer-events: none;
-  width: 7.3%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 100%;
-  filter: grayscale();
-  box-shadow: 0 4px 14px #1112;
-}
-.globe-toggle {
-  position: absolute;
-  right: 0;
-  bottom: 6%;
-  font-size: 14px;
-}
 .inner .enquiry {
-  margin-block: var(--space);
+  margin-block: clamp(48px, 5vw, 96px) var(--space);
   scroll-margin-top: 4em;
 }
 .conversation {
@@ -6018,16 +5986,6 @@ body:has(.sorting[open]) {
   }
   .browse-results .journal-row small {
     grid-row: 1;
-  }
-  .planet {
-    width: 100%;
-    margin-top: 4em;
-  }
-  .planet img {
-    width: 11%;
-  }
-  .globe-toggle {
-    bottom: -8%;
   }
   .site-end .foot-map {
     grid-template-columns: 1fr;

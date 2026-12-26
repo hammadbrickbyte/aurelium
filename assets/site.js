@@ -142,7 +142,7 @@ if ('IntersectionObserver' in window) {
   )
   loops.forEach((v) => activator.observe(v))
 }
-for (const btn of all('.pause-scene:not(.globe-toggle)')) {
+for (const btn of all('.pause-scene')) {
   const v = one('video', btn.closest('.scene-frame,.panorama,.solution-film'))
   const label = () => (btn.textContent = v.paused ? btn.dataset.play : btn.dataset.pause)
   label()
@@ -641,112 +641,6 @@ for (const faq of all('.questions details')) {
       )
   })
 }
-// An orthographic globe built from land samples. The screen position controls rotation.
-const planet = one('.planet')
-if (planet) {
-  const canvas = one('canvas', planet),
-    context = canvas.getContext('2d')
-  const toggle = one('.globe-toggle')
-  const pictures = all('img', planet)
-  const points = []
-  for (const [lat, n, ...pairs] of JSON.parse(canvas.dataset.land)) {
-    const phi = (lat * Math.PI) / 180
-    for (let i = 0; i < pairs.length; i += 2) {
-      for (let k = pairs[i]; k < pairs[i + 1]; k++) {
-        const a = ((k + (lat % 2) * 0.35) * 2 * Math.PI) / n - Math.PI
-        points.push([Math.sin(a) * Math.cos(phi), Math.sin(phi), Math.cos(a) * Math.cos(phi)])
-      }
-    }
-  }
-  let angle = 0,
-    drag = 0,
-    playing = !reduced.matches,
-    active = false,
-    frame = 0,
-    then = 0
-  function renderGlobe(t) {
-    frame = 0
-    if (!canvas.isConnected || !active || document.hidden) return
-    if (playing && t - then < 35) {
-      schedule()
-      return
-    }
-    if (playing) angle += Math.min(t - then, 80) * 0.00013
-    then = t
-    const rect = canvas.getBoundingClientRect()
-    const size = Math.min(1600, Math.round(rect.width * devicePixelRatio))
-    if (canvas.width !== size) canvas.height = canvas.width = size
-    const r = size * 0.49
-    const progress = clamp((innerHeight - rect.y) / (innerHeight + rect.height))
-    const spin = angle + drag - 0.5 + (reduced.matches ? 0 : (progress - 0.4) * 2.4)
-    const cs = Math.cos(spin),
-      sn = Math.sin(spin)
-    function project([x, y, z]) {
-      const depth = z * cs - x * sn
-      return [x * cs + z * sn, depth * 0.4 - y * 0.9165, depth * 0.9165 + y * 0.4]
-    }
-    context.setTransform(r, 0, 0, r, size / 2, size / 2)
-    context.clearRect(-2, -2, 4, 4)
-    context.fillStyle = '#082644'
-    for (const p of points) {
-      const [x, y, z] = project(p)
-      if (z < 0) continue
-      context.fillRect(x, y, 0.011, 0.011)
-    }
-    context.lineWidth = 0.0014
-    context.strokeStyle = '#0c2f51a0'
-    let prev
-    pictures.forEach((img, i) => {
-      const a = i * 1.27 - 0.77,
-        lat = [0.68, -0.27, 0.49, -0.51, 0.28][i]
-      const loc = project([Math.sin(a) * Math.cos(lat), Math.sin(lat), Math.cos(a) * Math.cos(lat)])
-      const [x, y, z] = loc
-      img.style.transform = 'translate(-50%,-50%) scale(' + (z < -0.15 ? 0.47 : 0.78 + 0.36 * z) + ')'
-      img.style.left = 50 + x * 49 + '%'
-      img.style.top = 50 + y * 49 + '%'
-      img.style.opacity = clamp((z + 0.28) * 4)
-      if (prev && prev[2] > -0.18 && z > -0.18) {
-        context.beginPath()
-        context.moveTo(prev[0], prev[1])
-        context.quadraticCurveTo((x + prev[0]) * 0.61, (y + prev[1]) * 0.61, x, y)
-        context.stroke()
-      }
-      prev = loc
-    })
-    if (playing) schedule()
-  }
-  function schedule() {
-    if (!frame && active) frame = requestAnimationFrame(renderGlobe)
-  }
-  const setPlaying = (v) => {
-    playing = v
-    toggle.textContent = playing ? toggle.dataset.pause : toggle.dataset.play
-    schedule()
-  }
-  toggle.onclick = () => setPlaying(!playing)
-  setPlaying(playing)
-  let start
-  canvas.onpointerdown = (e) => {
-    start = e.clientX
-    canvas.setPointerCapture(e.pointerId)
-  }
-  canvas.onpointermove = (e) => {
-    if (canvas.hasPointerCapture(e.pointerId)) {
-      drag += (e.clientX - start) * 0.006
-      start = e.clientX
-      schedule()
-    }
-  }
-  new IntersectionObserver((entries) => {
-    active = entries[0].isIntersecting
-    schedule()
-  }).observe(planet)
-  document.addEventListener('visibilitychange', schedule)
-  reduced.addEventListener('change', () => setPlaying(!reduced.matches))
-  window.addEventListener('resize', schedule)
-  window.addEventListener('scroll', schedule, { passive: true })
-}
-
 // Split the pill and two end caps so the pointer stays on the same link during the exchange.
 for (const button of all('.button:not(.pause-scene, .openfilm, .fineprint .button)')) {
   const label = document.createElement('span')

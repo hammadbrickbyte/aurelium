@@ -29,7 +29,6 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 ## Edit the site
 
 - `src/copy.mjs` holds the core service pitches, portfolio order, text labels and timed film captions.
-- `src/land.mjs` contains latitude samples for the interactive globe. The data source is listed in CREDITS.md.
 - `src/motion.mjs` builds the hand-drawn headings, scroll cue, article covers and photographic layouts.
 - `src/pages.mjs` contains the page templates, metadata, forms and page assembly.
 - `src/stories.mjs` contains the homepage, menus, portfolio, project metrics and scroll chapters. The English case material is used on the international sites too. Four Aurelium write-ups have reported figures and six have illustrative figures. The library includes fifteen separate fictional concepts and one in-house build.
