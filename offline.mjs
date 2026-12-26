@@ -7,7 +7,7 @@ const cache = '.preview-media/'
 if(!localFiles) mkdirSync(cache, { recursive: true })
 for (const name of localFiles ? [] : readdirSync('assets')) {
   const still = name.endsWith('.webp')
-  if (!still && (!name.endsWith('.mp4') || ['film.mp4', 'preview.mp4'].includes(name))) continue
+  if (!still && (!name.endsWith('.mp4') || name === 'film.mp4')) continue
   const [width, crf] =
     name === 'trailer.mp4'
       ? [1088, 24]
@@ -96,7 +96,7 @@ const langCopy = {
 const assets = {},
   screens = {}
 const assetName = (name) =>
-  localFiles ? name : name === 'film.mp4' ? 'mobile.mp4' : name === 'preview.mp4' ? 'trailer.mp4' : name
+  localFiles ? name : name === 'film.mp4' ? 'mobile.mp4' : name
 for (const [path, meta] of Object.entries(pages)) {
   const html = render(path)
   const [, cls, body] = html.match(/<body class="([^"]*)">([\s\S]+)<\/body>/)
@@ -197,6 +197,7 @@ function load(){
    const state=screens[wanted]
    document.title=state.title
    document.documentElement.lang=state.lang
+   document.body.style.removeProperty('background-color')
    document.body.className=state.cls
    document.getElementById('site').innerHTML=state.html.replace(/@@media\\/([a-z-]+\\.(?:mp4|webp))/g,(_,name)=>mediaLink(name))
    window.scrollTo({top:0,behavior:'instant'})

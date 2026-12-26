@@ -215,3 +215,17 @@ test('All motion studies and their reduced motion posters resolve locally', () =
     assert.ok(files.has(title + '.mp4') && files.has(title + '-still.webp'), title)
   }
 })
+
+test('The main menu and Keep Exploring both lead to the Aurelium sign-in page', () => {
+  for (const url of Object.keys(pages)) {
+    const html = render(url)
+    const login = 'href="https://auth.aureliumstudio.com/internal/login" class="login-link"'
+    assert.ok(html.split('</nav>')[0].includes(login), url)
+    assert.ok(html.split('<footer')[1].split('</nav>')[0].includes(login), url)
+  }
+  const home = render('/')
+  assert.match(home, /class="wide conversation" id="contact"/)
+  assert.match(home, /class="progress-dots"/)
+  assert.equal((home.match(/<form /g) || []).length, 1)
+  assert.equal((home.match(/data-landscape=/g) || []).length, 4)
+})

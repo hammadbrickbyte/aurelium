@@ -99,7 +99,7 @@ export function render(route) {
       lang
     ]
     return `<a class="guide-link journal-row" href="${url}" data-topic="${category(d)}" ${reveal ? 'data-reveal' : ''}>
-       <span class="post-kind">${en ? 'Blog Post' : L.insights}</span><h3>${headline(esc(d.name), false)}</h3><small>${esc(d.minutes)}</small>
+       <span class="post-kind">${en ? 'Blog Post' : L.insights}</span><h3>${headline(esc(d.name), false)}</h3><small data-kind="${en ? 'Blog Post' : L.insights}">${esc(d.minutes)}</small>
        <span class="button">${read}</span><div aria-hidden="true" class="hover-shot">${img(cover(d.slug))}</div></a>`
   }
   const experience = studio({
@@ -123,15 +123,16 @@ export function render(route) {
     concept,
     origin,
   })
-  const header = `<header class="mast wide">${logo}<nav id="navigation" data-title="${L.menu}">${experience.nav()}${tag(slug ? href('contact') : '#contact', en ? 'Connect' : L.contact, 'mobile-contact')}</nav><div class="actions">${tag(slug ? href('contact') : '#contact', en ? 'Connect' : L.contact, 'connect')}<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-close="${L.close}">${L.menu}</button></div></header>`
+  const login = tag('https://auth.aureliumstudio.com/internal/login', 'Login', 'login-link')
+  const header = `<header class="mast wide">${logo}<nav id="navigation" data-title="${L.menu}">${experience.nav()}${tag(slug ? href('contact') : '#contact', en ? 'Connect' : L.contact, 'mobile-contact')}${login}</nav><div class="actions">${tag(slug ? href('contact') : '#contact', en ? 'Connect' : L.contact, 'connect')}<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-close="${L.close}">${L.menu}</button></div></header>`
   const otherRoutes = Object.entries(languages).filter(([l]) => pages[linkFor(l, slug)]?.lang === l)
   const languagePrompt = {
     en: 'Choose your language', fr: 'Choisir la langue', de: 'Sprache wählen',
     nl: 'Kies je taal', it: 'Scegli la lingua', ru: 'Выбрать язык',
   }[lang]
   const footer = `<footer class="site-end"><div class="wide">
- <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('contact', en ? 'Connect' : L.contact, '')}</nav>
- <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${tag(origin + '/login', 'Login')}${en ? tag('/editorial-policy', 'Editorial policy') + tag('/sitemap', 'Sitemap') : ''}</div>
+ <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('contact', en ? 'Connect' : L.contact, '')}${login}</nav>
+ <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${en ? tag('/editorial-policy', 'Editorial policy') + tag('/sitemap', 'Sitemap') : ''}</div>
  <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
  <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© ${new Date().getFullYear()}</span>${logo}</div></div></footer>`
   const [hello, back, next, review, sourceLabel] = {
@@ -159,7 +160,7 @@ export function render(route) {
     const focus = slug.startsWith('services/seo/geo') ? 'GEO' : slug.split('/')[1]
     const prompt = { seo: 'Which searches should lead to your website?', GEO: 'What should AI know about your business?', 'content-creation': 'What do buyers ask before they call?', 'web-development': 'What should visitors be able to do on your site?' }
     return `<section class="wide conversation" id="contact">
-      <h2 class="extended" data-words>${en ? prompt[focus] || 'What would you like to fix first?' : L.start}</h2>
+      <h2 class="extended" data-words>${en ? prompt[focus] || (!slug ? 'What can we build together?' : 'What would you like to fix first?') : L.start}</h2>
       <div class="contact-choices" data-focus="${esc(focus || '')}" data-reveal>
         <div class="speech"><span class="studio-badge" aria-hidden="true">aurelium</span>${hello}</div>
         ${briefForm(true)}
@@ -167,7 +168,7 @@ export function render(route) {
           <button type="button" class="back-step">${back}</button>
           <button type="button" class="next-step" aria-label="${next}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor"/></svg></button></div>
         <div class="review-brief" hidden tabindex="-1"><h3>${review}</h3><dl></dl></div>
-      </div></section>`
+      </div>${!slug ? `<div class="other-contact">${book('button button-outline')}${tag(href('contact') + '#contact', en ? 'Send a message' : L.contact, 'button button-outline')}</div>` : ''}</section>`
   }
   const share = () =>
     `<div class="share"><button type="button" data-share>${{ en: 'Share', fr: 'Partager', it: 'Condividi', de: 'Teilen', nl: 'Delen', ru: 'Поделиться' }[lang]}</button><button type="button" data-copy data-url="${origin + route}" data-done="${{ en: 'Copied', fr: 'Copié', it: 'Copiato', de: 'Kopiert', nl: 'Gekopieerd', ru: 'Скопировано' }[lang]}">${{ en: 'Copy URL', fr: 'Copier le lien', it: 'Copia URL', de: 'URL kopieren', nl: 'Kopieer URL', ru: 'Копировать' }[lang]}</button></div>`
@@ -478,7 +479,7 @@ export function render(route) {
           `<div class="essay">${flat(paras, (p) => '<p>' + esc(p) + '</p>')}</div>`,
         ),
       ) +
-      (en ? projectSequence(3) : '') + selected()
+      (en ? experience.process() + projectSequence(3) : '') + selected()
     )
   }
 
@@ -523,7 +524,7 @@ export function render(route) {
     return `<article class="wrap policy"><h1>${en ? (slug === 'privacy' ? 'Privacy' : 'Editorial policy') : esc(page.name)}</h1>${prose(slug === 'privacy' ? privacy : page.body)}</article>`
   }
   function main() {
-    if (!slug) return experience.home() + enquiry()
+    if (!slug) return experience.home() + cta()
     if (slug === 'about') return about()
     if (slug === 'contact') return enquiry() + selected()
     if (slug === 'services')

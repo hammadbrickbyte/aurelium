@@ -138,6 +138,27 @@ document.addEventListener('keydown', (e) => {
 })
 const loops = all('video.loop')
 const watching = new Set()
+// Match the artwork to the card shape, including live window resizing.
+const railVideos = loops.filter(v => v.dataset.landscape).map(v => ({
+  v, src:v.dataset.src, poster:v.poster,
+}))
+function frameServices() {
+  const landscape = innerWidth <= 740
+  for (const {v, src, poster} of railVideos) {
+    v.dataset.src = landscape ? v.dataset.landscape : src
+    v.poster = landscape ? v.dataset.cover : poster
+  }
+  syncClips()
+}
+frameServices()
+const railShape = matchMedia('(max-width:740px)')
+function onRailResize() {
+  if (!mast.isConnected) return
+  frameServices()
+}
+window.addEventListener('resize', () => {
+  if (railVideos.length && (railVideos[0].v.dataset.src === railVideos[0].v.dataset.landscape) !== railShape.matches) onRailResize()
+})
 function syncClips() {
   for (const v of loops) {
     const play =
@@ -364,6 +385,17 @@ if (one('.theatre')) {
     } else trailer.pause()
   }
   if (trailer) {
+    const originalPoster = trailer.poster
+    let portrait = innerWidth < 950
+    if (portrait && trailer.dataset.poster) trailer.poster = trailer.dataset.poster
+    window.addEventListener('resize', () => {
+      if (portrait === (innerWidth < 950)) return
+      portrait = innerWidth < 950
+      trailer.poster = portrait ? trailer.dataset.poster : originalPoster
+      trailer.removeAttribute('src')
+      trailer.load()
+      syncTrailer()
+    })
     trailer.muted = true
     document.addEventListener('enquirychange', syncTrailer)
     function position() {
@@ -980,13 +1012,14 @@ if (contactSection && typeof HTMLDialogElement !== 'undefined') {
     e.preventDefault()
     one('main').append(panel)
     panel.append(contactSection)
+    for (const el of all('.ready', contactSection)) el.classList.replace('ready', 'revealed')
     panel.showModal()
     panel.scrollTop = 0
     syncClips()
     document.dispatchEvent(new Event('enquirychange'))
   }
   for (const a of all('a[href$="#contact"]')) {
-    if (a.getAttribute('href').startsWith('#')) {
+    if (a.getAttribute('href') === '#' + pathHere + '#contact' || a.getAttribute('href') === '#contact') {
       a.setAttribute('aria-haspopup', 'dialog')
       a.addEventListener('click', openPanel)
     }
@@ -1001,6 +1034,25 @@ if (contactSection && typeof HTMLDialogElement !== 'undefined') {
     syncClips()
     document.dispatchEvent(new Event('enquirychange'))
   }
+}
+
+const serviceRail = one('#service-track')
+if (serviceRail) {
+  const items = all('.service-item', serviceRail)
+  const progress = one('.rail-progress')
+  const next = one('.next-service')
+  function shift() {
+    const max = serviceRail.scrollWidth - serviceRail.clientWidth
+    progress.style.setProperty('--shift', max > 0 ? clamp(serviceRail.scrollLeft / max) : 0)
+  }
+  next.onclick = () => {
+    const itemWidth = items[1].offsetLeft - items[0].offsetLeft
+    const index = (Math.round(serviceRail.scrollLeft / itemWidth) + 1) % items.length
+    serviceRail.scrollTo({ left:index * itemWidth, behavior:reduced.matches ? 'instant' : 'smooth' })
+  }
+  serviceRail.addEventListener('scroll', shift, {passive:true})
+  window.addEventListener('resize', shift)
+  shift()
 }
 
 const form = one('#project')

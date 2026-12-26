@@ -70,10 +70,10 @@ const translated = {
   en: [
     'Aurelium Studio',
     'Get found online.',
-    'Give people a reason to call.',
+    'Win more enquiries.',
     'Book a free call',
     'Explore work',
-    'Where are you losing customers?',
+    'Four ways we help customers find you and get in touch.',
     'What can we do for you?',
     'Connect',
     'Our work',
@@ -311,10 +311,13 @@ export function studio({
   function servicesBlock() {
     return `<section class="studio-services wide" id="services">
    <h2 class="extended" data-words>${esc(t[5])}</h2>
-   <div class="service-rail">${flat(
+   <button type="button" class="next-service" aria-label="${en ? 'Next service' : L.services}" aria-controls="service-track">
+     <svg viewBox="0 0 42 42" fill="none" stroke="currentColor" aria-hidden="true"><path pathLength="1" d="M3 4 Q25 9 34 35 M24 28 L34 35 L35 23"/></svg>
+   </button>
+   <div class="service-rail" id="service-track">${flat(
      services,
      (s, i) => `<a class="service-item" href="${href('services/' + s.slug)}" data-reveal>
-    <span class="sequence" aria-hidden="true">0${i + 1}</span><div class="service-image">${loop(formats[i])}</div>
+    <span class="sequence" aria-hidden="true">0${i + 1}</span><div class="service-image">${loop(formats[i], `data-landscape="/assets/${campaigns[s.example]}.mp4" data-cover="/assets/${campaigns[s.example]}-still.webp"`)}</div>
     <p class="category">${t[12]}</p><h3>${cardTitle(esc(en && i === 3 ? 'Web development' : sName(i)))}</h3><p class="summary">${esc(
       en
         ? [
@@ -327,15 +330,16 @@ export function studio({
     )}</p>
     <span class="button button-outline">${t[13]}</span></a>`,
    )}</div>
+   <div class="rail-progress" aria-hidden="true"></div>
    <div class="below-rail">${go('services', L.allServices)}</div>
   </section>`
   }
   function opening() {
     return `<section class="opening reel" aria-label="${L.studioFilm}">
-     <div class="cinema"><video class="trailer" aria-hidden="true" playsinline muted loop preload="none" poster="/assets/opening.webp" data-src="/assets/trailer.mp4" data-mobile="/assets/preview.mp4"></video></div>
+     <div class="cinema"><video class="trailer" aria-hidden="true" playsinline muted loop preload="none" poster="/assets/opening.webp" data-poster="/assets/mosaic.webp" data-src="/assets/trailer.mp4" data-mobile="/assets/preview.mp4"></video></div>
      <div class="promise"><h1><span class="firstline"><span class="topic">${t[0]}</span> <span class="line-clip"><span>${esc(t[1])}</span></span></span> <span class="line-clip"><span>${esc(t[2])}</span></span></h1>
       ${en ? '<p class="hero-summary">We build websites, help people find you on Google and in AI answers, and write the pages that turn visits into enquiries.</p>' : ''}
-      <div class="ctas">${en ? book() : tag('#contact', t[3], 'button')}${go('work', t[4])}</div>
+      <div class="ctas">${tag('#contact', en ? 'Let’s connect' : t[3], 'button')}${go('work', t[4])}</div>
      </div>
      ${scrollCue(L.services)}<div class="movie-controls"><span class="clock" aria-hidden="true">00:00</span><button class="trailer-toggle" data-play="${L.play}" data-pause="${L.pause}">${L.play}</button></div>
      ${film()}</section>`
@@ -384,32 +388,34 @@ export function studio({
     })}</div>`
   }
   function readingList() {
-    return `<section class="wide reading-list" id="insights"><div class="section-title"><h2 class="extended" data-words>${t[9]}</h2>${go('insights', L.guides)}</div>
+    return `<section class="wide reading-list" id="insights"><div class="section-title"><h2 class="extended" data-words>${t[9]}</h2></div>
     ${flat(reading, (p) => {
       const path = href('insights/' + p),
         d = pages[path]
       return guideRow([path, d], true)
-    })}</section>`
+    })}<div class="library-link">${go('insights', L.guides)}</div></section>`
   }
   function studioResult() {
     return `<section class="audit-lede" lang="en"><div><p class="category">In the studio</p><h2 class="extended" data-words>Did our old links survive the redesign?</h2></div></section>
     <section class="inhouse" lang="en"><div class="ticker" aria-hidden="true">${flat([0, 1, 2, 3], () => '<span>aurelium studio</span>')}</div><div class="inside">
      <div><p class="category">Aurelium Studio</p><h2><span data-count="374">374</span> of 374</h2><p>Original public URLs retained across six languages in this build.</p>${btn('/work/aurelium-studio', 'Explore the rebuild')}</div></div></section>`
   }
-  function home() {
-    return (
-      opening() +
-      servicesBlock() +
-      `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${book()}${tag('#contact', en ? 'Send a message' : L.contact, 'button button-outline')}</div></section>` +
-      feature() +
-      `<section class="wide highlights" id="work"><div class="section-title"><h2 class="extended" data-words>${t[8]}</h2>${go('work', L.allWork)}</div>${cards(['northfield-analytics', 'still-point-studio', 'patel-sons-heating'])}<p class="disclaimer">${t[14]}</p></section>` +
-      studioResult() +
-      (en ? `<section class="wide plan"><h2 class="extended" data-words>How we work.</h2><div>${flat([
+  function process() {
+    return `<section class="wide plan"><h2 class="extended" data-words>How we work.</h2><div>${flat([
         ['Review', 'Show us where visitors drop off. We check the page, the search results and what your competitors offer.'],
         ['Plan', 'Choose what to fix first. We set out the cost, timing and what we need from you.'],
         ['Build', 'Review the copy or try the new page on your phone before it goes live.'],
         ['Measure', 'Compare calls, bookings and useful enquiries. If something didn’t work, we look at why.']
-      ], ([title, text]) => `<div data-reveal><h3>${title}</h3><p>${text}</p></div>`)}</div></section>` : '') +
+      ], ([title, text]) => `<div data-reveal><h3>${title}</h3><p>${text}</p></div>`)}</div></section>`
+  }
+  function home() {
+    return (
+      opening() +
+      servicesBlock() +
+      `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${tag('#contact', en ? 'Reach out' : L.contact, 'button')}</div></section>` +
+      feature() +
+      `<section class="wide highlights" id="work"><div class="section-title"><h2 class="extended" data-words>${t[8]}</h2>${go('work', L.allWork)}</div>${cards(['northfield-analytics', 'still-point-studio', 'salt-anchor-inn'])}<p class="disclaimer">${t[14]}</p></section>` +
+      studioResult() +
       readingList()
     )
   }
@@ -464,5 +470,5 @@ export function studio({
     )}
     <small>We added a separate human-readable site map, bringing the new build to 375 pages across six languages.</small></div></section>`
   }
-  return { home, nav, loop, portfolio, outcome, evidence, film }
+  return { home, process, nav, loop, portfolio, outcome, evidence, film }
 }
