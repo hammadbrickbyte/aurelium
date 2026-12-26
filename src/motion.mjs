@@ -1,6 +1,8 @@
 // Original pen strokes. Paths are normalised so the timing stays the same for any word.
-export const ring = (word) =>
-  `<span class="ink-word${word.length > 5 ? ' long' : ''}">${word}<svg aria-hidden="true" focusable="false" viewBox="0 0 126 100" preserveAspectRatio="none"><path pathLength="1" d="${word.length > 5 ? 'M15 25 C34 4 88 1 110 18 C140 43 112 81 74 90 C35 100 -2 90 4 55 C10 22 59 1 98 14 Q119 20 123 44' : 'M14 28 C40 9 87 -3 104 13 C127 35 84 82 39 92 C6 99 -4 79 12 53 C31 23 78 2 106 18 Q121 26 122 46'}"/></svg></span>`
+export function ring(word) {
+  const wide = word.length > 4 || /^[A-Z]/.test(word)
+  return `<span class="ink-word${wide ? ' long' : ''}">${word}<svg aria-hidden="true" focusable="false" viewBox="0 0 126 100" preserveAspectRatio="none"><path pathLength="1" d="${wide ? 'M14 22 C34 8 92 1 111 14 C132 28 127 69 106 81 C84 94 27 99 10 82 C-6 66 2 34 21 22 C43 8 102 4 116 23 Q124 33 124 46' : 'M14 26 C47 4 96 0 113 17 C136 40 107 82 55 92 C13 101 -8 81 9 50 C25 21 78 4 106 15 Q123 21 124 44'}"/></svg></span>`
+}
 
 export const scrollCue = (name) => `<a class="scroll-cue" href="#services" aria-label="${name}">
 <svg aria-hidden="true" focusable="false" viewBox="0 0 96 136">

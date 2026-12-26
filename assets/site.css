@@ -3200,14 +3200,15 @@ body:has(dialog[open]) .mast {
   margin-bottom: 0.01em;
 }
 .ink-word {
-  display: inline-block;
+  display: inline;
+  margin-inline: 0.055em;
   position: relative;
   white-space: nowrap;
   line-height: inherit;
 }
 .ink-word svg {
-  width: calc(100% + 0.46em);
-  height: 1.63em;
+  width: calc(100% + 0.54em);
+  height: 1.47em;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -48%);
@@ -3216,8 +3217,7 @@ body:has(dialog[open]) .mast {
   overflow: visible;
 }
 .ink-word.long svg {
-  height: 1.44em;
-  transform: translate(-50%, -48%);
+  height: 1.36em;
 }
 .serif .ink-word svg {
   margin-top: -0.07em;
@@ -3253,11 +3253,11 @@ body:has(dialog[open]) .mast {
   translate: -50% 6px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .draw path {
+  .scroll-cue.draw path {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
   }
-  .draw.written path {
+  .scroll-cue.draw.written path {
     animation: trace 0.94s 0.27s cubic-bezier(0.58, 0.05, 0.28, 1) both;
   }
   .scroll-cue.written .hand path {
@@ -3271,8 +3271,23 @@ body:has(dialog[open]) .mast {
     animation-delay: 0.95s;
     animation-duration: 1.16s;
   }
-  .scroll-cue.written:hover .flourish,
-  .ink-word.written:hover path {
+  .ink-word.draw:not(.written) path {
+    visibility: hidden;
+  }
+  .ink-word.draw.written path {
+    animation: pencil 0.36s cubic-bezier(0.38, 0.04, 0.36, 1) backwards;
+  }
+  @keyframes pencil {
+    from {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 0;
+    }
+  }
+  .scroll-cue.written:hover .flourish {
     animation: repeat-trace 0.8s var(--ease) both;
   }
   @keyframes trace {
@@ -4149,8 +4164,10 @@ body:has(.lead-panel[open]) {
   .heading.wrap .intro {
     grid-column: 5/-1;
   }
+  .article .reader-head {
+    width: var(--wide);
+  }
   .panorama.expand,
-  .article .reader-head,
   .index-hero > a > div:last-child {
     width: 100%;
   }
@@ -5205,6 +5222,7 @@ body:has(.sorting[open]) {
 }
 .related h2,
 .more-projects h2 {
+  max-width: none;
   font: 900 var(--measure)/1.15 var(--ext);
   margin: 0 0 1.4em;
 }
@@ -5967,6 +5985,9 @@ body:has(.sorting[open]) {
     h1 {
     animation: lift-title 0.94s var(--snap) both;
   }
+  main h1:has(.ink-word) {
+    animation-duration: 0.52s;
+  }
   .article .reader-head .author,
   .service-head .intro,
   .issue time,
@@ -6056,9 +6077,8 @@ body:has(.sorting[open]) {
 .agency-hero .scroll-cue {
   color: var(--ink);
 }
-.agency-hero .question-line,
-.solution-film .service-head h1 {
-  max-width: 14.82em;
+.agency-hero .question-line {
+  max-width: calc(14.82 * var(--display));
 }
 .solution-film .service-head h1 {
   max-width: 13.4em;

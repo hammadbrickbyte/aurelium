@@ -761,15 +761,74 @@ for (const button of all('.button:not(.pause-scene, .openfilm, .fineprint .butto
   button.classList.add('exchange')
 }
 
+// Fit the heading only when a single word is wider than its entire column.
+// Measure the actual type (including editorial spans) after web fonts load.
+const longTitles = all('main h1, main h2, main h3').filter((el) =>
+  /[\p{L}\p{M}\d]{9,}/u.test(el.textContent),
+)
+function fitTitles() {
+  if (!longTitles[0]?.isConnected) return
+  for (const el of longTitles) el.style.removeProperty('font-size')
+  const range = new Range()
+  const changes = []
+  for (const el of longTitles) {
+    const width = el.clientWidth
+    if (!width) continue
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+    let widest = 0
+    while (walker.nextNode()) {
+      const node = walker.currentNode
+      for (const match of node.data.matchAll(/[\p{L}\p{M}\d]{9,}[.,?!:;]*/gu)) {
+        range.setStart(node, match.index)
+        range.setEnd(node, match.index + match[0].length)
+        const length = Array.from(range.getClientRects()).reduce((sum, r) => sum + r.width, 0)
+        widest = Math.max(widest, length)
+      }
+    }
+    if (widest > width - 1) {
+      const size = parseFloat(getComputedStyle(el).fontSize)
+      changes.push([el, size * (width - 2) / widest])
+    }
+  }
+  for (const [el, size] of changes) el.style.fontSize = size + 'px'
+}
+if (longTitles.length) {
+  document.fonts.ready.then(fitTitles)
+  let pending
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(pending)
+    pending = requestAnimationFrame(fitTitles)
+  })
+}
+
+// Keep the pen a constant thickness. Non-scaling strokes measure dashes in screen
+// pixels, so map the absolute control points to the rendered word before drawing.
+function drawRing(word) {
+  const svg = one('svg', word)
+  const path = one('path', svg)
+  const { width, height } = svg.getBoundingClientRect()
+  if (width && height) {
+    const scale = [width / svg.viewBox.baseVal.width, height / svg.viewBox.baseVal.height]
+    let i = 0
+    const d = path.getAttribute('d').replace(/-?\d+(?:\.\d+)?/g, (v) => v * scale[i++ % 2])
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height)
+    path.setAttribute('d', d)
+  }
+  word.classList.add('written')
+}
+
 const strokeTargets = all('.ink-word, .scroll-cue')
-if ('IntersectionObserver' in window && strokeTargets.length) {
-  const ink = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting } of entries)
+if (!reduced.matches && 'IntersectionObserver' in window && strokeTargets.length) {
+  const ink = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (target.matches('.scroll-cue')) {
         target.classList.toggle('written', isIntersecting)
-    },
-    { threshold: 0.6 },
-  )
+      } else if (isIntersecting && intersectionRatio >= 0.35) {
+        ink.unobserve(target)
+        drawRing(target)
+      }
+    }
+  }, { threshold: [0, 0.35] })
   strokeTargets.forEach((el) => {
     el.classList.add('draw')
     ink.observe(el)
