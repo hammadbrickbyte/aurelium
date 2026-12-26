@@ -30,10 +30,36 @@ export const services = [
     name: 'SEO',
     image: 'building',
     example: 'salt-anchor-inn',
-    short: 'Bring people looking for your services to the page where they can book or buy.',
-    headline: 'Show up when it matters.',
-    intro:
-      'When someone nearby searches for the exact service you sell, which page do they see? We find the gaps and fix the pages closest to a sale.',
+    short: 'Help people looking for your services find you on Google.',
+    headline: 'Get found by the right people.',
+    intro: 'People search for your service, but land on a competitor’s page. We check what Google can read, match each search to the right page and track the calls, bookings or purchases that follow.',
+    story: {
+      "title": "Can guests book without calling first?",
+      "name": "The Salt & Anchor Inn",
+      "copy": "Guests wanted to know about parking and pets. Putting those answers beside the room details gave visitors a way to choose a room, check dates and pay a deposit in one visit.",
+      "video": "stay",
+      "art": "seaside",
+      "inset": "coast",
+      "link": "Review the booking journey",
+      "process": "An example of the first 90 days",
+      "phases": [
+        [
+          "Days 1–30",
+          "Check indexing, mobile speed and tracking. Find which search terms already lead to enquiries."
+        ],
+        [
+          "Days 31–60",
+          "Improve the pages nearest to a sale. For a local business, check service areas and the Google Business Profile too."
+        ],
+        [
+          "Days 61–90",
+          "Publish the next priority pages and compare calls and forms with the starting point. Enquiries can take months to grow."
+        ]
+      ],
+      "question": "Is SEO right for you?",
+      "answer": "SEO makes sense if customers already search for your service. If you need sales this week, paid search may be a better fit. No agency controls Google’s rankings.",
+      "cost": "A small local site may need a few fixes. A large catalogue needs more research and page edits. The number of markets and the writing involved shape the monthly cost."
+    },
     steps: [
       [
         'Find the missed searches',
@@ -54,10 +80,36 @@ export const services = [
     name: 'GEO',
     image: 'light',
     example: 'northfield-analytics',
-    short: 'Make your expertise easier to find, verify and cite in AI answers.',
-    headline: 'Make the shortlist.',
-    intro:
-      'Customers ask AI tools which companies to consider. Generative engine optimisation helps those tools find accurate information about you and gives buyers a reason to look closer.',
+    short: 'Make your business easier for AI assistants to understand and cite.',
+    headline: 'What does AI say about you?',
+    intro: 'People ask ChatGPT and Google which companies to hire. Generative engine optimisation (GEO) helps these tools find accurate answers about your services, prices and location. We check what they say, trace the sources and fix the gaps on your site.',
+    story: {
+      "title": "What makes a source worth citing?",
+      "name": "Northfield Analytics",
+      "copy": "A retailer comparing analytics tools needed more than a feature list. In this project, the pricing page and a published retail benchmark gave buyers specific facts they could check.",
+      "video": "workshop",
+      "art": "office",
+      "inset": "blue",
+      "link": "See the research approach",
+      "process": "How we check AI answers",
+      "phases": [
+        [
+          "Start with a baseline",
+          "Choose a set of buyer questions. Record the date, tool, answer, brands and sources for each one."
+        ],
+        [
+          "Check your sources",
+          "Check access for search crawlers. Compare the service details on your site with the information in business listings."
+        ],
+        [
+          "Repeat the questions",
+          "Run the same checks after changes go live. Track mentions, inaccurate answers and referrals separately."
+        ]
+      ],
+      "question": "How is GEO different from SEO?",
+      "answer": "SEO helps search engines find and index your pages. GEO adds a check on what assistants say about you and where they get their facts. Answers vary by tool, person and date. A mention is never guaranteed.",
+      "cost": "The quote depends on how many questions, languages and markets you want to track, which tools we test and how many pages need work."
+    },
     steps: [
       [
         'Ask the questions buyers ask',
@@ -78,11 +130,36 @@ export const services = [
     name: 'Content creation',
     image: 'paper',
     example: 'still-point-studio',
-    short:
-      'Turn your team’s knowledge into stories, guides and product copy that help people decide.',
-    headline: 'Answer the question behind the click.',
-    intro:
-      'Your best sales conversations are full of material your website may be missing. We turn those conversations into clear, specific copy that sounds like you.',
+    short: 'Give buyers a useful answer before they call.',
+    headline: 'Answer the questions that hold up a sale.',
+    intro: 'When a buyer asks how long an installation takes, a list of product features won’t help. We interview your team and turn the answers into service pages, articles and case studies that help customers decide.',
+    story: {
+      "title": "What would a first-time visitor ask?",
+      "name": "Still Point Studio",
+      "copy": "New students were unsure which class they could join. A first-visit guide explained the pace of each class, what to bring and where to find a beginner session on the timetable.",
+      "video": "stillness",
+      "art": "yoga",
+      "inset": "paper",
+      "link": "Explore the class guide",
+      "process": "From interview to published page",
+      "phases": [
+        [
+          "Interview and research",
+          "Share a customer question and introduce us to someone who answers it every day. We check what is already on your site."
+        ],
+        [
+          "Draft and review",
+          "We write with your examples. Your team checks the facts, tone and claims before publication."
+        ],
+        [
+          "Publish and improve",
+          "Add headings, images and internal links. Review the enquiries the piece attracts and update answers as the product changes."
+        ]
+      ],
+      "question": "What should we write first?",
+      "answer": "Start with a question that comes up just before someone buys. If a clear example on an existing page can answer it, update that page first.",
+      "cost": "A short product page takes different work from a case study with interviews. We agree on the number of pieces, research, revision rounds and who publishes before quoting."
+    },
     steps: [
       [
         'Listen before writing',
@@ -103,11 +180,36 @@ export const services = [
     name: 'Web design and development',
     image: 'computer',
     example: 'aurelium-studio',
-    short:
-      'Give visitors a fast, intuitive route from their first impression to their first enquiry.',
-    headline: 'A website that earns the next click.',
-    intro:
-      'We plan the pages, write the copy and build the site around the decisions your customers make. You get a working prototype before development begins.',
+    short: 'Build a faster website with a clear way to enquire, book or buy.',
+    headline: 'Can a visitor book from a phone?',
+    intro: 'A slow page or a confusing form can cost you a booking. We build service websites, landing pages and online shops around the task your customer came to complete. You can try the key steps on a phone before launch.',
+    story: {
+      "title": "How do you redesign a site without losing its links?",
+      "name": "Aurelium Studio",
+      "copy": "We compared our new routes with the original site map. All 374 original addresses across six languages still resolve in this build. You can check them in our public site map.",
+      "video": "coding",
+      "art": "computer",
+      "inset": "design",
+      "link": "See our rebuild",
+      "process": "From the first call to launch",
+      "phases": [
+        [
+          "Discovery and design",
+          "Bring your priorities and current site. We agree on pages and features, then you review the key layouts."
+        ],
+        [
+          "Build and test",
+          "Try the site on a private link. We check speed, mobile layouts, forms and integrations while you confirm content."
+        ],
+        [
+          "Launch and handover",
+          "Approve the site before it goes live. We check redirects and enquiries again and show your team how to update the pages."
+        ]
+      ],
+      "question": "What affects the launch date?",
+      "answer": "Content approvals, product data and access to existing accounts can set the pace. We agree on an estimate after checking those dependencies. A simple landing page needs less time than a shop migration.",
+      "cost": "The quote depends on page templates, copy, checkout and integrations. We identify recurring costs such as hosting, domains and paid software separately."
+    },
     steps: [
       [
         'Map the buying journey',
@@ -161,6 +263,7 @@ export const workArt = {
   'saas-onboarding-activation': ['computer', 'Web development'],
 }
 export const faq = [
+  ['Can I hire you for one service?', 'Yes. We can start with one page, a search audit or a single booking form. Tell us what is going wrong so we can recommend the smallest useful change.'],
   [
     'Which service should I start with?',
     'Bring a page that should be generating enquiries and tell us what happens today. We’ll look at how people find it, what they read and where they can act. That usually tells us whether to start with search, copy or design.',

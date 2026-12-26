@@ -25,7 +25,7 @@ export const results = {
     period: 'Five months',
     before: 14,
     after: 20,
-    clip: 'retail',
+    clip: 'research',
     intro:
       'Retailers were asking AI assistants which analytics tools to use. Northfield rarely made the shortlist.',
     change:
@@ -68,12 +68,12 @@ export const results = {
 }
 const translated = {
   en: [
-    'Our Promise',
-    'Turning searches',
-    'into new customers.',
-    'Let’s connect',
+    'Aurelium Studio',
+    'Get found online.',
+    'Give people a reason to call.',
+    'Book a free call',
     'Explore work',
-    'Four ways to help customers find you and choose your business.',
+    'Where are you losing customers?',
     'What can we do for you?',
     'Connect',
     'Our work',
@@ -229,7 +229,7 @@ export function studio({
     const navGroups = [
       [
         L.services,
-        [['services', L.allServices], ...services.map((s, i) => ['services/' + s.slug, sName(i)])],
+        [['services', L.allServices], ...services.map((s, i) => ['services/' + s.slug, en && i === 3 ? 'Web development' : sName(i)])],
       ],
       ...(en
         ? [
@@ -237,7 +237,7 @@ export function studio({
               'Search marketing',
               [
                 ['services/seo', 'SEO'],
-                ['services/seo/geo', 'Generative engine optimisation'],
+                ['services/seo/geo', 'GEO and AI search'],
                 ['services/seo/local', 'Local SEO'],
                 ['services/seo/technical', 'Technical SEO'],
                 ['services/seo/aeo', 'Answer engine optimisation'],
@@ -249,7 +249,7 @@ export function studio({
                 ['services/content-creation', 'Content creation'],
                 ['services/content-creation/brand', 'Brand content'],
                 ['services/content-creation/e-commerce', 'E-commerce content'],
-                ['services/web-development', 'Website development'],
+                ['services/web-development', 'Web development'],
                 ['services/web-development/shopify', 'Shopify'],
                 ['services/web-development/wordpress', 'WordPress'],
               ],
@@ -327,7 +327,8 @@ export function studio({
     return `<section class="opening reel" aria-label="${L.studioFilm}">
      <div class="cinema"><video class="trailer" aria-hidden="true" playsinline muted loop preload="none" poster="/assets/opening.webp" data-src="/assets/trailer.mp4" data-mobile="/assets/preview.mp4"></video></div>
      <div class="promise"><h1><span class="firstline"><span class="topic">${t[0]}</span> <span class="line-clip"><span>${esc(t[1])}</span></span></span> <span class="line-clip"><span>${esc(t[2])}</span></span></h1>
-      <div class="ctas">${tag('#contact', t[3], 'button')}${go('work', t[4])}</div>
+      ${en ? '<p class="hero-summary">We build websites, help people find you on Google and in AI answers, and write the pages that turn visits into enquiries.</p>' : ''}
+      <div class="ctas">${en ? book() : tag('#contact', t[3], 'button')}${go('work', t[4])}</div>
      </div>
      ${scrollCue(L.services)}<div class="movie-controls"><span class="clock" aria-hidden="true">00:00</span><button class="trailer-toggle" data-play="${L.play}" data-pause="${L.pause}">${L.play}</button></div>
      ${film()}</section>`
@@ -335,8 +336,8 @@ export function studio({
   function feature() {
     const k = 'salt-anchor-inn'
     return `<section class="feature-intro wide">
-    <p class="topic">${t[15]}</p><div lang="en"><h2 class="extended" data-words>How an 11-room inn took back its bookings.</h2>
-    <p>For every room booked through a travel site, the Salt &amp; Anchor Inn paid up to 18% in commission. We rebuilt the booking process around the questions guests ask before they stay.</p>
+    <p class="topic">${t[15]}</p><div lang="en"><h2 class="extended" data-words>Could more guests book directly?</h2>
+    <p>For every room booked through a travel site, the Salt &amp; Anchor Inn paid up to 18% in commission. This example shows how answering questions about a stay can help guests book directly. The inn’s reported figures are unverified.</p>
     ${btn('/work/' + k, t[11])}</div></section>
     <section class="scenes" aria-label="Salt and Anchor Inn" lang="en">
      <div class="sequence-film"><div class="scene-frame">${loop('tide', 'data-stay="/assets/stay.mp4" data-ocean="/assets/ocean.mp4"')}
@@ -384,7 +385,7 @@ export function studio({
     })}</section>`
   }
   function studioResult() {
-    return `<section class="audit-lede" lang="en"><div><p class="category">In the studio</p><h2 class="extended" data-words>What happens to hundreds of search pages when you redesign a website?</h2></div></section>
+    return `<section class="audit-lede" lang="en"><div><p class="category">In the studio</p><h2 class="extended" data-words>Did our old links survive the redesign?</h2></div></section>
     <section class="inhouse" lang="en"><div class="ticker" aria-hidden="true">${flat([0, 1, 2, 3], () => '<span>aurelium studio</span>')}</div><div class="inside">
      <div><p class="category">Aurelium Studio</p><h2><span data-count="374">374</span> of 374</h2><p>Original public URLs retained across six languages in this build.</p>${btn('/work/aurelium-studio', 'Explore the rebuild')}</div></div></section>`
   }
@@ -396,6 +397,12 @@ export function studio({
       feature() +
       `<section class="wide highlights" id="work"><div class="section-title"><h2 class="extended" data-words>${t[8]}</h2>${go('work', L.allWork)}</div>${cards(['northfield-analytics', 'still-point-studio', 'patel-sons-heating'])}<p class="disclaimer">${t[14]}</p></section>` +
       studioResult() +
+      (en ? `<section class="wide plan"><h2 class="extended" data-words>How we work.</h2><div>${flat([
+        ['Review', 'Show us where visitors drop off. We check the page, the search results and what your competitors offer.'],
+        ['Plan', 'Choose what to fix first. We set out the cost, timing and what we need from you.'],
+        ['Build', 'Review the copy or try the new page on your phone before it goes live.'],
+        ['Measure', 'Compare calls, bookings and useful enquiries. If something didn’t work, we look at why.']
+      ], ([title, text]) => `<div data-reveal><h3>${title}</h3><p>${text}</p></div>`)}</div></section>` : '') +
       readingList()
     )
   }

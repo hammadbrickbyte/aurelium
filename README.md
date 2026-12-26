@@ -41,3 +41,7 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 ## Scope
 
 The preview does not change DNS, hosting, production analytics, calendars, existing lead records or account access. The original private workspace, authentication and AI assistant are outside the new public marketing application. The old journal index redirects to the new Insights library.
+
+## Enquiry flow
+
+The homepage and contact page use a single-page form. Inner pages guide visitors through one question at a time, with an editable review before submission. The referring source is optional and stored with the project notes. The Node server validates and saves submissions. Static previews only download a brief locally.

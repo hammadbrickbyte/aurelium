@@ -67,6 +67,7 @@ test('Preview, media ranges and contact processing', async (t) => {
     email: 'preview@example.com',
     service: ['seo', 'GEO'],
     project: 'Sample project',
+    referral: 'Google',
   }
   assert.equal((await post({ ...data, email: 'invalid' })).status, 422)
   assert.equal((await post({ ...data, website: 'spam' })).status, 400)
@@ -74,10 +75,11 @@ test('Preview, media ranges and contact processing', async (t) => {
   assert.equal((await post(data)).status, 201)
   assert.equal((await fetch(url + '/private/enquiries.sqlite')).status, 404)
   const db = new DatabaseSync(dir + '/enquiries.sqlite', { readOnly: true })
-  const row = db.prepare('SELECT email,service FROM enquiries').all()
+  const row = db.prepare('SELECT email,service,project FROM enquiries').all()
   assert.equal(row.length, 1)
   assert.equal(row[0].service, 'seo, GEO')
   assert.equal(row[0].email, data.email)
+  assert.match(row[0].project, /Referred by Google/)
   db.close()
 })
 test('Every entry in the source sitemaps has a page in this build', () => {
@@ -124,7 +126,7 @@ test('Motion on the home page, navigation and inner pages', () => {
     assert.match(title, /class="ink-word/, path)
     assert.match(title, /pathLength="1"/, path)
     assert.match(html, /class="submenu"/)
-    assert.equal((html.match(/id="project"/g) || []).length, path === '/contact' ? 1 : 0)
+    assert.equal((html.match(/id="project"/g) || []).length, 1)
   }
 })
 test('Project narratives and cover media remain linked to their own pages', () => {
@@ -183,4 +185,16 @@ test('Service and project arrows stay attached to the final word', () => {
   assert.equal((render('/work').match(/class="card-end"/g) || []).length, 29)
   assert.match(render('/work/estate-agent-valuation'), /class="ink-word long">seller<svg/)
   assert.match(render('/work/harlow-pike-legal'), /class="ink-word long">Partners<svg/)
+})
+
+test('Service pages separate the headline, explanation, example, costs and project brief', () => {
+  for (const slug of ['seo', 'seo/geo', 'web-development', 'content-creation']) {
+    const html = render('/services/' + slug)
+    const intro = html.match(/id="overview"><h2[^>]+>(.*?)<\/h2><p data-reveal>(.*?)<\/p>/)
+    assert.ok(intro && intro[1].length < 65 && intro[2].length > 100, slug)
+    for (const text of ['class="wide showcase"', 'What affects the price?', 'step-controls', 'review-brief', 'name="referral"']) {
+      assert.ok(html.includes(text), text)
+    }
+    assert.equal((html.match(/<form /g) || []).length, 1)
+  }
 })

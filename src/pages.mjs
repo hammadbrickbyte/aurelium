@@ -11,6 +11,12 @@ export const pages = Object.assign(
     JSON.parse(readFileSync(new URL('../content/' + l + '.json', import.meta.url))),
   ),
 )
+Object.assign(pages['/'], {
+  title: 'SEO, GEO, Content and Web Development | Aurelium Studio',
+  desc: 'Visitors leaving without getting in touch? Aurelium Studio helps customers find you on Google and in AI search, understand your offer and make an enquiry.',
+})
+pages['/services/seo/geo'].title = 'GEO Services for AI Search'
+pages['/services/seo/geo'].desc = 'See what AI assistants say when buyers ask about your business. Trace the sources, fix inaccurate details and measure changes over time.'
 pages['/sitemap'] = {
   title: 'Site map',
   desc: 'Browse all services, articles and projects from Aurelium Studio.',
@@ -128,8 +134,41 @@ export function render(route) {
  <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${tag(origin + '/login', 'Login')}${en ? tag('/editorial-policy', 'Editorial policy') + tag('/sitemap', 'Sitemap') : ''}</div>
  <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
  <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© ${new Date().getFullYear()}</span>${logo}</div></div></footer>`
-  const cta = () =>
-    `<section class="wide conversation"><h2 class="extended" data-words>${en ? 'What would you like your website to do better?' : L.start}</h2><div class="contact-choices" data-reveal><div class="speech">${en ? 'Pick a starting point for your project.' : L.type}</div><div class="replies">${flat(services, (service, i) => contact(sName(i), 'reply', '?service=' + encodeURIComponent(i === 1 ? 'GEO' : service.slug)))}</div><div class="ctas">${contact(L.contact)}${book('button button-outline')}</div></div></section>`
+  const [hello, back, next, review, sourceLabel] = {
+    en: ['Hi! Tell us a little about your project so we can get back to you.', 'Back', 'Next', 'Review your answers', 'How did you hear about us?'],
+    fr: ['Bonjour ! Parlez-nous de votre projet pour que nous puissions vous répondre.', 'Retour', 'Suivant', 'Vérifiez vos réponses', 'Comment nous avez-vous connus ?'],
+    de: ['Hallo! Erzählen Sie uns von Ihrem Projekt, damit wir uns bei Ihnen melden können.', 'Zurück', 'Weiter', 'Antworten prüfen', 'Wie haben Sie uns gefunden?'],
+    nl: ['Hallo! Vertel ons over je project, dan nemen we contact op.', 'Terug', 'Volgende', 'Controleer je antwoorden', 'Hoe heb je ons gevonden?'],
+    it: ['Ciao! Raccontaci il tuo progetto per permetterci di ricontattarti.', 'Indietro', 'Avanti', 'Controlla le risposte', 'Come ci hai trovato?'],
+    ru: ['Здравствуйте! Расскажите о проекте, и мы свяжемся с вами.', 'Назад', 'Далее', 'Проверьте ответы', 'Как вы нас нашли?'],
+  }[lang]
+  function briefForm(stepped) {
+    return `   <form id="project" action="/api/contact" method="post" data-error="${L.error}">
+   <label>${en && stepped ? 'First name' : L.name}<input autocomplete="name" required name="name" maxlength="100" pattern=".*\\S.*"></label>
+   <label>${L.email}<input autocomplete="email" type="email" name="email" maxlength="240" required></label>
+   <label>${en ? 'Website or company' : L.company} <small>${L.optional}</small><input autocomplete="organization" name="company" maxlength="200"></label>
+   <fieldset><legend>${L.type} <small>${L.optional}</small></legend><div class="options">${flat(['seo', 'GEO', 'content-creation', 'web-development', 'other'], (v, i) => `<label><input type="checkbox" name="service" value="${v}"><span>${i === 4 ? L.other : i === 3 && en ? 'Website' : sName(i)}</span></label>`)}</div></fieldset>
+   <label>${en ? 'What would you like to change?' : L.message}<textarea rows="3" required name="project" maxlength="4000"></textarea></label>
+   <label>${sourceLabel} <small>${L.optional}</small><input name="referral" maxlength="150"></label>
+   <input class="honey" tabindex="-1" aria-hidden="true" autocomplete="off" name="website">
+   <div class="send-brief"><p class="fineprint">${L.use} ${go('privacy', L.privacy)}</p>
+   <button type="submit" class="button">${L.submit}</button></div><p role="alert"></p></form>
+   <div id="sent" tabindex="-1" hidden><h2>${L.success}</h2><p>${L.thanks}</p>${go('work', L.allWork)}</div>`
+  }
+  const cta = () => {
+    const focus = slug.startsWith('services/seo/geo') ? 'GEO' : slug.split('/')[1]
+    const prompt = { seo: 'Which searches should lead to your website?', GEO: 'What should AI know about your business?', 'content-creation': 'What do buyers ask before they call?', 'web-development': 'What should visitors be able to do on your site?' }
+    return `<section class="wide conversation" id="contact">
+      <h2 class="extended" data-words>${en ? prompt[focus] || 'What would you like to fix first?' : L.start}</h2>
+      <div class="contact-choices" data-focus="${esc(focus || '')}" data-reveal>
+        <div class="speech"><span class="studio-badge" aria-hidden="true">aurelium</span>${hello}</div>
+        ${briefForm(true)}
+        <div class="step-controls" hidden><div class="progress-dots" role="progressbar" aria-label="${L.start}"></div>
+          <button type="button" class="back-step">${back}</button>
+          <button type="button" class="next-step" aria-label="${next}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor"/></svg></button></div>
+        <div class="review-brief" hidden tabindex="-1"><h3>${review}</h3><dl></dl></div>
+      </div></section>`
+  }
   const share = () =>
     `<div class="share"><button type="button" data-share>${{ en: 'Share', fr: 'Partager', it: 'Condividi', de: 'Teilen', nl: 'Delen', ru: 'Поделиться' }[lang]}</button><button type="button" data-copy data-url="${origin + route}" data-done="${{ en: 'Copied', fr: 'Copié', it: 'Copiato', de: 'Kopiert', nl: 'Gekopieerd', ru: 'Скопировано' }[lang]}">${{ en: 'Copy URL', fr: 'Copier le lien', it: 'Copia URL', de: 'URL kopieren', nl: 'Kopieer URL', ru: 'Копировать' }[lang]}</button></div>`
   const cue = (id) => scrollCue(L.what).replace('#services', '#' + id)
@@ -139,7 +178,7 @@ export function render(route) {
   function directory() {
     return `<section class="wrap block offerings" id="services"><div class="section-title"><h2 data-reveal>${en ? `What we ${ring('do')}.` : L.what}</h2>${slug !== 'services' ? go('services', L.allServices) : ''}</div>
   <div class="offer-content"><div class="offer-art" data-reveal>${flat(services, (s) => img(s.image))}</div>
-   <div class="offer-list">${flat(services, (s, i) => `<a data-image="${i}" href="${href('services/' + s.slug)}"><h3>${esc(sName(i))}</h3><p>${esc(en ? s.short : pages[href('services/' + s.slug)].lead)}</p></a>`)}</div>
+   <div class="offer-list">${flat(services, (s, i) => `<a data-image="${i}" href="${href('services/' + s.slug)}"><h3>${esc(sName(i))}</h3><p>${esc(en ? ['People search for our services but can’t find us on Google.', 'AI assistants leave us out or get our details wrong.', 'Visitors read the page but still have questions.', 'Our site is slow or hard to use on a phone.'][i] : pages[href('services/' + s.slug)].lead)}</p></a>`)}</div>
   </div></section>`
   }
   function workTile(k, large = false) {
@@ -170,6 +209,31 @@ export function render(route) {
       : ''
   const faqSection = (q = faq) =>
     section('Common <span class="accent">questions.</span>', questions(q), 'faqs')
+  function serviceExample(index) {
+    const { story: d, example } = services[index]
+    const video = d.video === 'stay'
+      ? `<video class="loop" muted playsinline loop aria-hidden="true" preload="none" poster="/assets/seaside.webp" data-src="/assets/stay.mp4"></video>`
+      : experience.loop(d.video)
+    return `<section class="wide showcase">
+      <div><h2 class="extended" data-words>${esc(d.title)}</h2>
+      <div class="story-media" data-reveal>${video}<button class="button pause-scene" data-play="Play" data-pause="Pause">Pause</button></div></div>
+      <div class="showcase-details"><div class="showcase-detail story-media" data-reveal>${img(d.inset)}</div>
+      <div data-reveal><p class="category">${index === 3 ? 'In-house project' : 'Project example'}</p>
+      <h3>${esc(d.name)}. <span class="serif">${esc(d.copy)}</span></h3>
+      ${tag('/work/' + example, d.link, 'button')}</div></div>
+    </section>`
+  }
+  function serviceStory(s, index) {
+    const d = s.story
+    return serviceExample(index) +
+      `<section class="process"><div class="wide"><h2 class="extended" data-words>${esc(d.process)}</h2>
+      <div class="process-steps">${flat(d.phases, ([title, text], i) =>
+        `<div data-reveal><span>0${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`)}</div></div></section>` +
+      `<section class="wide scope"><div class="story-media" data-reveal>${img(d.art)}</div><div>
+       <h2 class="extended" data-words>What’s included?</h2>${rows(s.steps)}</div></section>` +
+      `<section class="statement terms"><h2 class="extended" data-words>${esc(d.question)}</h2><p data-reveal>${esc(d.answer)}</p>
+      <h2 class="extended" data-words>What affects the price?</h2><p data-reveal>${esc(d.cost)}</p></section>`
+  }
   function servicePage() {
     const index = services.findIndex((s) => 'services/' + s.slug === slug),
       s = services[index]
@@ -180,17 +244,17 @@ export function render(route) {
     )
     const text = en && s ? s.intro : page.lead
     const control = contact(
-      L.start,
+      en ? ['Discuss your SEO', 'Check your AI visibility', 'Plan your content', 'Get a project estimate'][index] || 'Discuss your project' : L.start,
       'button',
       '?service=' + encodeURIComponent(index === 1 ? 'GEO' : group),
     )
     const title =
       en && s
         ? [
-            `Show up when your <span class="serif">next customer ${ring('searches')}.</span>`,
-            `Get your brand onto the <span class="serif">${ring('shortlist')} in AI search.</span>`,
-            `Answer the ${ring('question')} <span class="serif">behind the click.</span>`,
-            `A website that earns <span class="serif">the next ${ring('click')}.</span>`,
+            `Turn Google ${ring('searches')} <span class="serif">into enquiries.</span>`,
+            `Help AI assistants <span class="serif">describe your ${ring('business')} accurately.</span>`,
+            `Write for the ${ring('people')} <span class="serif">who buy from you.</span>`,
+            `A ${ring('website')} <span class="serif">that makes it easy to get in touch.</span>`,
           ][index]
         : headline(esc(page.name))
     const shots = [
@@ -201,20 +265,15 @@ export function render(route) {
     ]
     const intro = `<div class="intro"><p>${esc(text)}</p>${control}</div>`
     const main = s
-      ? `<header class="solution-film">${experience.loop(['tide', 'retail', 'editorial', 'studio'][index])}<div class="service-head"><p class="topic">${esc(sName(index))}</p><h1>${title}</h1>${control}</div>${cue('overview')}<button class="button pause-scene" data-play="${L.play}" data-pause="${L.pause}">${L.pause}</button></header>
-    <section class="statement" id="overview"><h2 class="extended" data-words>${esc(text)}</h2><p data-reveal>${esc(en ? s.short : page.name)}</p></section>`
+      ? `<header class="solution-film">${experience.loop(['workshop', 'research', 'filming', 'coding'][index])}<div class="service-head"><p class="topic">${esc(sName(index))}</p><h1>${title}</h1>${control}</div>${cue('overview')}<button class="button pause-scene" data-play="${L.play}" data-pause="${L.pause}">${L.pause}</button></header>
+    <section class="statement" id="overview"><h2 class="extended" data-words>${esc(en ? s.headline : page.name)}</h2><p data-reveal>${esc(text)}</p></section>`
       : `<header class="service-head floated"><div class="context-links">${go('services', L.services, '')}${go('services/' + group, sName(group === 'seo' ? 0 : group === 'content-creation' ? 2 : 3), '')}</div><div><h1>${title}</h1>${intro}</div>${cue('overview')}${gallery([art, ...shots[group === 'seo' ? 0 : group === 'content-creation' ? 2 : 3].filter((n) => n !== art).slice(0, 2)], img)}</header><div id="overview"></div>`
     return (
       main +
-      (en && s
-        ? section('What we’ll <span class="accent">do.</span>', rows(s.steps))
-        : `<div class="wrap reading service-copy"><aside>${go('services', L.allServices)}</aside>${prose(page.body)}</div>`) +
-      (page.deliverables?.length
-        ? section('What you <span class="accent">get.</span>', rows(page.deliverables))
-        : '') +
-      (s && en
-        ? section('In <span class="accent">practice.</span>', workTile(s.example, true))
-        : '') +
+      (en && s ? serviceStory(s, index) :
+        `<div class="wrap reading service-copy"><aside>${go('services', L.allServices)}</aside>${prose(page.body)}</div>` +
+        (page.deliverables?.length ? section(en ? 'What you get.' : L.services, rows(page.deliverables)) : '') +
+        (!s && en ? serviceExample(group === 'seo' ? 0 : group === 'content-creation' ? 2 : 3) : '')) +
       (more.length
         ? section(
             L.services,
@@ -338,7 +397,7 @@ export function render(route) {
         ]
       : page.about
     return (
-      `<section class="agency-hero"><div class="question-line"><p class="topic">${L.about}</p><h1>${en ? `Inside Aurelium ${ring('Studio')}. <span class="serif">How we turn searches into enquiries.</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><h2 class="extended" data-words>${en ? 'We’re an independent team working across search, editorial and web development.' : esc(page.lead)}</h2></div>` +
+      `<section class="agency-hero"><div class="question-line"><p class="topic">${L.about}</p><h1>${en ? `Meet Aurelium ${ring('Studio')}. <span class="serif">How we work with you.</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><h2 class="extended" data-words>${en ? 'We’re an independent team working across search, editorial and web development.' : esc(page.lead)}</h2></div>` +
       gallery(['studio', 'photoshoot', 'design'], img) +
       flat(content, ([title, paras]) =>
         section(
@@ -354,7 +413,7 @@ export function render(route) {
     const data = pages[href('contact')]
     const title = en
       ? slug
-        ? `We’d love to <span class="serif">hear from ${ring('you')}.</span>`
+        ? `Tell us what <span class="serif">${ring('you')} need.</span>`
         : `What’s your ${ring('next')} project?`
       : headline(esc(data.name))
     const hero = slug
@@ -365,16 +424,7 @@ export function render(route) {
       `<div class="wrap enquiry" id="contact"><div id="booking" data-reveal>${!slug ? `<h2>${title}</h2>` : en ? '<h2>Get in touch.</h2>' : ''}
    <p>${esc(en ? 'Tell us what you want your website to do better. We’ll reply with a starting point and what we’d need to quote for the work.' : data.lead)}</p>
    <div class="booking">${book('button button-outline')}<p>${esc(en ? 'Prefer a conversation? Choose a time for a free 30-minute call.' : data.booking)}</p></div></div>
-   <form id="project" action="/api/contact" method="post" data-error="${L.error}">
-   <div class="fields"><label>${L.name}<input autocomplete="name" required name="name" maxlength="100" pattern=".*\\S.*"></label>
-   <label>${L.email}<input autocomplete="email" type="email" name="email" maxlength="240" required></label></div>
-   <label>${L.company} <small>${L.optional}</small><input autocomplete="organization" name="company" maxlength="200"></label>
-   <fieldset><legend>${L.type} <small>${L.optional}</small></legend><div class="options">${flat(['seo', 'GEO', 'content-creation', 'web-development', 'other'], (v, i) => `<label><input type="checkbox" name="service" value="${v}"><span>${i === 4 ? L.other : i === 3 && en ? 'Website' : sName(i)}</span></label>`)}</div></fieldset>
-   <label>${L.message}<textarea rows="3" required name="project" maxlength="4000"></textarea></label>
-   <input class="honey" tabindex="-1" aria-hidden="true" autocomplete="off" name="website">
-   <p class="fineprint">${L.use} ${go('privacy', L.privacy)}</p>
-   <button type="submit" class="button">${L.submit}</button><p role="alert"></p></form>
-   <div id="sent" tabindex="-1" hidden><h2>${L.success}</h2><p>${L.thanks}</p>${go('work', L.allWork)}</div></div>`
+   ${briefForm(false)}</div>`
     )
   }
   function policy() {
@@ -395,7 +445,7 @@ export function render(route) {
         )
       )
     const privacy = en
-      ? `<h2>Project enquiries</h2><p>We use your name, email address, project details and any company information you provide to answer your enquiry. We store enquiries in a private database. Please keep sensitive details out of the form.</p><h2>Scheduling a call</h2><p>When you follow our booking link, Cal.com handles availability, booking details and confirmations under its <a href="https://cal.com/privacy">privacy policy</a>.</p><h2>Cookies and media</h2><p>This site serves its fonts and video from our own server. It uses no advertising or analytics cookies.</p><h2>Your information</h2><p>To ask about, update or delete a previous enquiry, contact us using the same email address so we can identify your message.</p>`
+      ? `<h2>Project enquiries</h2><p>We use your name, email address, project details and any company or referral information you provide to answer your enquiry. We store enquiries in a private database. Please keep sensitive details out of the form.</p><h2>Scheduling a call</h2><p>When you follow our booking link, Cal.com handles availability, booking details and confirmations under its <a href="https://cal.com/privacy">privacy policy</a>.</p><h2>Cookies and media</h2><p>This site serves its fonts and video from our own server. It uses no advertising or analytics cookies.</p><h2>Your information</h2><p>To ask about, update or delete a previous enquiry, contact us using the same email address so we can identify your message.</p>`
       : `<p>${esc(page.lead.split(/(?<=[.?!])\s+/)[0])}</p><p>${go('contact', L.contact)} &nbsp; ${tag('https://cal.com/privacy', 'Cal.com · ' + L.privacy, 'button button-outline')}</p>${tag('/privacy', L.readEn, 'button button-outline')}`
     return `<article class="wrap policy"><h1>${en ? (slug === 'privacy' ? 'Privacy' : 'Editorial policy') : esc(page.name)}</h1>${prose(slug === 'privacy' ? privacy : page.body)}</article>`
   }
@@ -405,7 +455,7 @@ export function render(route) {
     if (slug === 'contact') return enquiry() + selected()
     if (slug === 'services')
       return (
-        `<section class="agency-hero"><div class="question-line"><p class="topic">${L.services}</p><h1>${en ? `From a first search to a real enquiry. <span class="serif">Where can we help ${ring('you')}?</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><p data-reveal>${en ? 'Do the right people find you? Can they see why you’re a good fit? Is it easy to get in touch? We start with the question that’s costing you business.' : esc(page.lead)}</p></div>` +
+        `<section class="agency-hero"><div class="question-line"><p class="topic">${L.services}</p><h1>${en ? `Start with the problem <span class="serif">${ring('you')} want to solve.</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><p data-reveal>${en ? 'Do the right people find you? Can they see why you’re a good fit? Is it easy to get in touch? We start with the question that’s costing you business.' : esc(page.lead)}</p></div>` +
         directory() +
         (en ? faqSection() : '')
       )
@@ -474,10 +524,10 @@ export function render(route) {
  <meta name="description" content="${esc(page.desc)}"><meta name="theme-color" content="#eae8e4"><link rel="canonical" href="${canonical}">
  ${flat(otherRoutes, ([l]) => `<link rel="alternate" hreflang="${l}" href="${origin + linkFor(l, slug)}">`)}
  <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(page.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/assets/${art}.webp">
- <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="/assets/fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
  ${slug ? '' : '<link rel="preload" href="/assets/opening.webp" as="image">'}
  <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer blocking="render"></script><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>
- <body class="${!slug ? 'homepage' : 'inner'} ${en ? '' : 'international'} ${style}">${header}<main id="main" data-path="${esc(route)}">${main()}${!slug || slug === 'contact' || slug === 'missing' || page.kind === 'case' || slug === 'work' ? '' : cta()}</main>${footer}</body></html>`
+ <body class="${!slug ? 'homepage' : 'inner'} ${en ? '' : 'international'} ${style}">${header}<main id="main" data-path="${esc(route)}">${main()}${!slug || slug === 'contact' || slug === 'missing' || page.kind === 'case' ? '' : cta()}</main>${footer}</body></html>`
 }
 export const sitemap = () =>
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

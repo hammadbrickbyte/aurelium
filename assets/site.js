@@ -49,17 +49,21 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
 
 const mast = one('.mast')
 const pathHere = one('main').dataset.path
-let activeGroup
+// Several menus link to the same page. Only one top-level item owns the route.
+let owner, bestRank = -1
 for (const a of all('#navigation a,.mast .connect')) {
   const href = a.getAttribute('href').replace(/^#\//, '/')
-  if (href === pathHere || (href !== '/' && pathHere.startsWith(href + '/'))) {
-    if (href === pathHere) a.setAttribute('aria-current', 'page')
-    const trigger = a.closest('.dropdown')?.querySelector('.nav-trigger')
-    if (trigger) activeGroup = trigger
-    else a.classList.add('active')
+  const exact = href === pathHere
+  if (!exact && (href === '/' || !pathHere.startsWith(href + '/'))) continue
+  if (exact) a.setAttribute('aria-current', 'page')
+  const trigger = a.closest('.dropdown')?.querySelector('.nav-trigger')
+  const rank = (exact ? 1000 : 0) + (trigger ? 0 : 500) + href.length
+  if (rank > bestRank) {
+    owner = trigger || a
+    bestRank = rank
   }
 }
-activeGroup?.classList.add('active')
+owner?.classList.add('active')
 const triggers = all('.nav-trigger')
 function showDrop(selected) {
   for (const trigger of triggers) {
@@ -143,7 +147,7 @@ if ('IntersectionObserver' in window) {
   loops.forEach((v) => activator.observe(v))
 }
 for (const btn of all('.pause-scene')) {
-  const v = one('video', btn.closest('.scene-frame,.panorama,.solution-film'))
+  const v = one('video', btn.closest('.scene-frame,.panorama,.solution-film,.showcase .story-media'))
   const label = () => (btn.textContent = v.paused ? btn.dataset.play : btn.dataset.pause)
   label()
   v.addEventListener('pause', label)
@@ -804,6 +808,10 @@ if (entries.length) {
 
 const cutaway = one('.cutaway')
 const washes = one('.case-page,.agency-page,.contact-page,.topic-page')
+const projectFeature = one('.showcase')
+const topicTint = washes?.classList.contains('topic-page')
+  ? getComputedStyle(washes).getPropertyValue('--topic-tint').split(',').map(Number)
+  : null
 const heroVideo = one('.solution-film .loop')
 const portraits = all('.story-photo,.service-image,.story-media,.tile .picture')
 const spreads = all('.spread')
@@ -832,13 +840,18 @@ function editorialMotion(h, motion) {
     const hue = washes.classList.contains('case-page')
       ? [255, 204, 204]
       : washes.classList.contains('topic-page')
-        ? [222, 255, 149]
+        ? topicTint
         : washes.classList.contains('contact-page')
           ? [255, 222, 174]
           : [255, 185, 235]
     const base = [234, 232, 228]
     const color = hue.map((v, i) => Math.round(v + (base[i] - v) * mix))
     washes.style.backgroundColor = 'rgb(' + color.join(',') + ')'
+  }
+  if (projectFeature) {
+    const r = projectFeature.getBoundingClientRect()
+    const progress = motion ? clamp((h - r.top) / (h + r.height)) - .5 : 0
+    projectFeature.style.setProperty('--orbit', progress * 24 + '%')
   }
   if (heroVideo)
     heroVideo.style.transform = motion
@@ -925,6 +938,85 @@ if (form) {
     alert = one('[role=alert]', form)
   const selected = new URLSearchParams(location.search).get('service')
   for (const input of all('[name=service]', form)) if (input.value === selected) input.checked = true
+  const chat = form.closest('.contact-choices')
+  if (chat) {
+    for (const input of all(':scope > label input', form)) input.placeholder = ' '
+    const panels = all(':scope > label, :scope > fieldset, :scope > .send-brief', form)
+    const controls = one('.step-controls', chat)
+    const dots = one('.progress-dots', controls)
+    const next = one('.next-step', controls)
+    const back = one('.back-step', controls)
+    const review = one('.review-brief', chat)
+    const last = panels.length - 1
+    panels[last].prepend(review)
+    controls.hidden = false
+    form.noValidate = true
+    let current = 0
+    dots.setAttribute('aria-valuemin', '1')
+    dots.setAttribute('aria-valuemax', panels.length)
+    for (const step of panels) dots.append(document.createElement('span'))
+    for (const field of all('[name=service]', form)) {
+      if (field.value === chat.dataset.focus) field.checked = true
+    }
+    function showStep(step, focus = true) {
+      current = step
+      panels.forEach((panel, i) => {
+        panel.hidden = i !== current
+        dots.children[i].classList.toggle('now', i === current)
+      })
+      dots.setAttribute('aria-valuenow', step + 1)
+      back.hidden = !step
+      next.hidden = step === last
+      review.hidden = step !== last
+      alert.textContent = ''
+      const panel = panels[step]
+      if (step === last) {
+        const answers = one('dl', review)
+        answers.replaceChildren()
+        for (const part of panels.slice(0, last)) {
+          const value = part.matches('fieldset')
+            ? all('input:checked + span', part).map(el => el.textContent).join(', ')
+            : one('input,textarea', part).value.trim()
+          if (!value) continue
+          const label = document.createElement('dt'), answer = document.createElement('dd')
+          label.textContent = part.matches('fieldset') ? one('legend', part).firstChild.textContent : part.firstChild.textContent
+          answer.textContent = value
+          answers.append(label, answer)
+        }
+      }
+      if (!focus) return
+      if (!reduced.matches) panel.animate([{opacity:0,translate:'0 10px'}, {opacity:1,translate:'none'}], {duration:280})
+      ;(step === last ? review : one('input,textarea', panel)).focus({preventScroll:true})
+      if (panel.getBoundingClientRect().bottom > innerHeight - 100 || panel.getBoundingClientRect().top < 92)
+        panel.scrollIntoView({block:'center', behavior:reduced.matches ? 'instant' : 'smooth'})
+    }
+    function forward() {
+      const field = one('input,textarea', panels[current])
+      if (field?.required) field.value = field.value.trim()
+      if (current < last && (!field || field.reportValidity())) showStep(current + 1)
+    }
+    back.onclick = () => showStep(current - 1)
+    next.onclick = forward
+    form.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.isComposing && e.target.matches('input') && current < last) {
+        e.preventDefault()
+        forward()
+      }
+    })
+    form.onsubmit = (event) => {
+      const invalid = panels.findIndex(step => one(':invalid', step))
+      if (current !== last || invalid >= 0) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        if (current < last) forward()
+        else {
+          showStep(invalid)
+          one(':invalid', panels[invalid]).reportValidity()
+        }
+      }
+    }
+    showStep(0, false)
+  }
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
     if (submit.disabled) return
@@ -943,6 +1035,7 @@ if (form) {
       if (!response.ok || !(await response.json()).ok) throw Error('Could not save')
       form.reset()
       form.hidden = true
+      if (chat) one('.step-controls', chat).hidden = true
       const sent = one('#sent')
       sent.hidden = false
       sent.focus()

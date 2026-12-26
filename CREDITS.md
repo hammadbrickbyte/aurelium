@@ -65,7 +65,21 @@ Sources for the original collection stills and additional shots
 - Video by Nick Hawkes on Pexels · [Clip 19951366](https://www.pexels.com/video/19951366/)
 - Video by David Pickup | Advertising & Marketing 🇬🇧 on Pexels · [Clip 30555183](https://www.pexels.com/video/30555183/)
 - Video by Vision plug on Pexels · [Clip 35815160](https://www.pexels.com/video/35815160/)
+- Video by Pavel Danilyuk on Pexels · [Clip 6911857](https://www.pexels.com/video/6911857/)
+- Video by Ivan S on Pexels · [Clip 8125938](https://www.pexels.com/video/8125938/)
+- Video by Ivan S on Pexels · [Clip 8126007](https://www.pexels.com/video/8126007/)
+- Video by Jakub Zerdzicki on Pexels · [Clip 29237633](https://www.pexels.com/video/29237633/)
+- Video by Griffin Wooldridge on Pexels · [Clip 31026111](https://www.pexels.com/video/31026111/)
+- Video by Hamim Rony on Pexels · [Clip 32549876](https://www.pexels.com/video/32549876/)
+- Video by Ron Lach on Pexels · [Clip 8100342](https://www.pexels.com/video/8100342/)
+- Video by Jakub Zerdzicki on Pexels · [Clip 34268861](https://www.pexels.com/video/34268861/)
+- Video by Mikhail Nilov on Pexels · [Clip 7989682](https://www.pexels.com/video/7989682/)
+- Video by Adis Resic on Pexels · [Clip 30078588](https://www.pexels.com/video/30078588/)
+- Video by Pavel Danilyuk on Pexels · [Clip 6911828](https://www.pexels.com/video/6911828/)
+- Video by Mikael Blomkvist on Pexels · [Clip 6562012](https://www.pexels.com/video/6562012/)
+- Video by ZEEL DIGITAL on Pexels · [Clip 33874341](https://www.pexels.com/video/33874341/)
+- Video by Oniri Production on Pexels · [Clip 33362112](https://www.pexels.com/video/33362112/)
 
 ## Type
 
-Archivo Expanded, Manrope, Newsreader and DM Sans are provided under the SIL Open Font License. Copies are in assets/fonts.
+Schibsted Grotesk, Inter and Source Serif 4 are provided under the SIL Open Font License. Copies are in assets/fonts.

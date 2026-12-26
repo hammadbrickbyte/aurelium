@@ -60,6 +60,7 @@ async function submit(req, res) {
     email = field('email'),
     company = field('company'),
     project = field('project'),
+    referral = field('referral'),
     page = field('page').slice(0, 120)
   const services = data.service ?? []
   const allowed = ['seo', 'GEO', 'content-creation', 'web-development', 'other']
@@ -70,6 +71,7 @@ async function submit(req, res) {
     !name ||
     !project ||
     project.length > 4000 ||
+    referral.length > 150 ||
     name.length > 100 ||
     company.length > 200 ||
     email.length > 240 ||
@@ -82,7 +84,7 @@ async function submit(req, res) {
   const rate = limited.get(key) || { start: now, count: 0 }
   if (rate.count >= 5) return respond(429)
   limited.set(key, { start: rate.start, count: rate.count + 1 })
-  const enquiry = { name, email, company, project, page, service: [...new Set(services)].join(', ') }
+  const enquiry = { name, email, company, project: referral ? project + '\n\nReferred by ' + referral : project, page, service: [...new Set(services)].join(', ') }
   const id = store(enquiry)
   respond(201, true)
   if (process.env.ENQUIRY_WEBHOOK) {

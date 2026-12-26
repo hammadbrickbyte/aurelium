@@ -67,7 +67,7 @@ const scripts = read('site.js')
   .replaceAll('new IntersectionObserver(', 'observe(')
 const langCopy = {
   en: [
-    'Offline preview. Your details stay on this device. You can save a copy or open the live contact page to send an enquiry.',
+    'Preview mode. Save your answers on this device or open the live contact page to send an enquiry.',
     'Save brief',
     'Contact online',
   ],
@@ -138,12 +138,7 @@ const still = screens['/'].html
   .replace(/@@media\/([a-z-]+\.webp)/g, (_, id) => assets[id])
   .replace(/data-(?:src|mobile|portrait|stay|ocean)="@@media\/[^"]+"/g, '')
 const license =
-  read('fonts/newsreader-license.txt') + '\n' +
-  read('fonts/archivo-license.txt') +
-  '\n' +
-  read('fonts/manrope-license.txt') +
-  '\n' +
-  read('fonts/dm-sans-license.txt') +
+  ['schibsted', 'inter', 'source-serif'].map((font) => read('fonts/' + font + '-license.txt')).join('\n') +
   '\n' +
   readFileSync('CREDITS.md', 'utf8')
 const fallback = still.replace(
