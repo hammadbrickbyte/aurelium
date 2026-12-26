@@ -246,7 +246,7 @@ test('Homepages feature the studio film between the work and the reading list', 
 test('Interior motion and service navigation stay off every homepage', () => {
   for (const [path, page] of Object.entries(pages)) {
     const html = render(path)
-    const bands = html.match(/<section class="explore-services">.*?<\/section>/gs) || []
+    const bands = html.match(/<section class="explore-services" id="explore-services">.*?<\/section>/gs) || []
     if (!page.slug) {
       assert.equal(bands.length, 0, path)
       assert.match(html, /<body class="homepage/, path)
@@ -259,6 +259,32 @@ test('Interior motion and service navigation stay off every homepage', () => {
     if (page.kind === 'detail') {
       assert.match(html, /class="invitation"/, path)
       if (html.includes('class="solution-film"')) assert.match(html, /class="showcase-tail"/, path)
+    }
+  }
+})
+
+test('Each service uses matching portrait and landscape films and previews the other services', () => {
+  const films = [
+    ['seo', 'search', 'organic'],
+    ['seo/geo', 'discovery', 'answers'],
+    ['content-creation', 'production', 'creator'],
+    ['web-development', 'web', 'developer'],
+  ]
+  for (const prefix of ['', '/fr', '/de', '/it', '/nl', '/ru']) {
+    const home = render(prefix || '/')
+    for (const [slug, portrait, landscape] of films) {
+      const path = prefix + '/services/' + slug
+      const card = home.split('class="service-item" href="' + path + '"')[1].split('</video>')[0]
+      assert.ok(card.includes('data-src="/assets/' + portrait + '.mp4"'), path)
+      assert.ok(card.includes('data-landscape="/assets/' + landscape + '.mp4"'), path)
+      const page = render(path)
+      const header = page.split('class="solution-film"')[1].split('</header>')[0]
+      assert.ok(header.includes('data-src="/assets/' + landscape + '.mp4"'), path)
+      const backdrop = page.split('class="service-backdrop"')[1].split('</figure>')[0]
+      assert.ok(backdrop.includes('/assets/opening.webp'), path)
+      for (const [other, , file] of films) {
+        assert.equal(backdrop.includes('/assets/' + file + '-still.webp'), other !== slug, path)
+      }
     }
   }
 })

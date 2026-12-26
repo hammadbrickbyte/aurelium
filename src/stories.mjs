@@ -190,7 +190,9 @@ export const campaigns = {
   'aurelium-studio': 'folio',
 }
 const stories = ['salt-anchor-inn', 'northfield-analytics', 'still-point-studio']
+// Portrait cards and widescreen headers share each service's film.
 const formats = ['search', 'discovery', 'production', 'web']
+export const serviceFilms = ['organic', 'answers', 'creator', 'developer']
 const reading = [
   'seo/generative-engine-optimisation',
   'seo/local-seo-for-small-businesses',
@@ -317,7 +319,7 @@ export function studio({
    <div class="service-rail" id="service-track">${flat(
      services,
      (s, i) => `<a class="service-item" href="${href('services/' + s.slug)}" data-reveal>
-    <span class="sequence" aria-hidden="true">0${i + 1}</span><div class="service-image">${loop(formats[i], `data-landscape="/assets/${campaigns[s.example]}.mp4" data-cover="/assets/${campaigns[s.example]}-still.webp"`)}</div>
+    <span class="sequence" aria-hidden="true">0${i + 1}</span><div class="service-image">${loop(formats[i], `data-landscape="/assets/${serviceFilms[i]}.mp4" data-cover="/assets/${serviceFilms[i]}-still.webp"`)}</div>
     <p class="category">${t[12]}</p><h3>${cardTitle(esc(en && i === 3 ? 'Web development' : sName(i)))}</h3><p class="summary">${esc(
       en
         ? [

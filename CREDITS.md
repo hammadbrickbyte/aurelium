@@ -82,7 +82,7 @@ Sources for the original collection stills and additional shots
 
 ## Type
 
-Schibsted Grotesk, Inter and Source Serif 4 are provided under the SIL Open Font License. Copies are in assets/fonts.
+Manrope, DM Sans and Newsreader are provided under the SIL Open Font License. Copies are in assets/fonts.
 
 ## Project motion studies
 
@@ -93,3 +93,7 @@ The portrait home reel and its mosaic poster use these same motion studies and s
 ## How we work
 
 The 18-second silent studio film uses the Pexels clips 8089230, 29237633, 8126007, 31026111, 32549876, 8100342, 34268861 and 7989682 credited above, followed by the Aurelium motion study. The circular still is from Ron Lach’s clip 8089230. The people illustrate creative roles.
+
+## Service films
+
+The original silent SEO and GEO motion graphics illustrate organic search and AI source attribution. Their interfaces are illustrative. The content creation reel uses Pexels clips 2512876, 31026111, 8089230 and 32549876. The web development reel uses 34268861, 7989682 and 29237633. Contributors are credited above. Each service has a landscape master, a portrait crop and still frames for reduced motion. The service navigation uses the studio photograph from the existing collection.

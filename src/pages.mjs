@@ -1,5 +1,5 @@
 import { cardTitle, scrollCue, ring, headline, cover, gallery } from './motion.mjs'
-import { campaigns, studio, results } from './stories.mjs'
+import { campaigns, studio, results, serviceFilms } from './stories.mjs'
 import { readFileSync } from 'node:fs'
 import { languages, labels, services, workArt, faq } from './copy.mjs'
 
@@ -161,9 +161,11 @@ export function render(route) {
       en: 'Explore our services', de: 'Unsere Leistungen', it: 'Scopri i nostri servizi',
       fr: 'Découvrez nos services', nl: 'Ontdek onze diensten', ru: 'Наши услуги',
     }[lang]
-    const links = services.map((s, i) => [href('services/' + s.slug), sName(i)])
+    const links = services.map((s, i) => [href('services/' + s.slug), sName(i), serviceFilms[i]])
       .filter(([url]) => url !== route)
-    return `<section class="explore-services"><div class="wide">
+    return `<section class="explore-services" id="explore-services">
+      <figure class="service-backdrop" aria-hidden="true">${img('opening')}${flat(links, ([,,film]) => img(film + '-still'))}</figure>
+      <div class="wide">
       <h2 class="extended">${heading}</h2>
       <nav aria-label="${heading}">${flat(links, ([url, label]) =>
         `<a href="${url}"><span>${esc(label)}</span></a>`)}</nav>
@@ -322,7 +324,7 @@ export function render(route) {
     ]
     const intro = `<div class="intro"><p>${esc(text)}</p>${control}</div>`
     const main = s
-      ? `<header class="solution-film">${experience.loop(['workshop', 'data', 'filming', 'coding'][index])}<div class="service-head"><p class="topic">${esc(sName(index))}</p><h1>${title}</h1>${control}</div>${cue('overview')}<button class="button pause-scene" data-play="${L.play}" data-pause="${L.pause}">${L.pause}</button></header>
+      ? `<header class="solution-film"${index < 2 ? ' data-graphic="' + serviceFilms[index] + '"' : ''}>${experience.loop(serviceFilms[index])}<div class="service-head"><p class="topic">${esc(sName(index))}</p><h1>${title}</h1>${control}</div>${cue('overview')}<button class="button pause-scene" data-play="${L.play}" data-pause="${L.pause}">${L.pause}</button></header>
     <section class="statement" id="overview"><h2 class="extended" data-words>${esc(en ? s.headline : page.name)}</h2><p data-reveal>${esc(text)}</p></section>`
       : `<header class="service-head floated"><div class="context-links">${go('services', L.services, '')}${go('services/' + group, sName(group === 'seo' ? 0 : group === 'content-creation' ? 2 : 3), '')}</div><div><h1>${title}</h1>${intro}</div>${cue('overview')}${gallery([art, campaigns[services[focus].example], shots[focus].find((n) => n !== art)], (n, alt, high) => Object.values(campaigns).includes(n) ? experience.loop(n) : img(n, alt, high))}</header><div id="overview"></div>`
     return (
@@ -614,7 +616,7 @@ export function render(route) {
  <meta name="description" content="${esc(page.desc)}"><meta name="theme-color" content="#eae8e4"><link rel="canonical" href="${canonical}">
  ${flat(otherRoutes, ([l]) => `<link rel="alternate" hreflang="${l}" href="${origin + linkFor(l, slug)}">`)}
  <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(page.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/assets/${art}.webp">
- <link rel="preload" href="/assets/fonts/source-serif-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
  ${slug ? '' : '<link rel="preload" href="/assets/opening.webp" as="image">'}
  <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer blocking="render"></script><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>
  <body class="${!slug ? 'homepage' : 'inner'} ${en ? '' : 'international'} ${style}">${header}<main id="main" data-path="${esc(route)}">${main()}${!slug || slug === 'contact' || slug === 'missing' || page.kind === 'case' ? '' : cta()}</main>${footer}</body></html>`

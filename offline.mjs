@@ -138,7 +138,7 @@ const still = screens['/'].html
   .replace(/@@media\/([a-z-]+\.webp)/g, (_, id) => assets[id])
   .replace(/data-(?:src|mobile|portrait|stay|ocean)="@@media\/[^"]+"/g, '')
 const license =
-  ['schibsted', 'inter', 'source-serif'].map((font) => read('fonts/' + font + '-license.txt')).join('\n') +
+  ['manrope', 'dm-sans', 'newsreader'].map((font) => read('fonts/' + font + '-license.txt').replace(/[ \t]+$/gm, '')).join('\n') +
   '\n' +
   readFileSync('CREDITS.md', 'utf8')
 const fallback = still.replace(
