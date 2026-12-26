@@ -439,11 +439,13 @@ export function studio({
         ['Measure', 'Compare calls, bookings and useful enquiries. If something didn’t work, we look at why.']
       ], ([title, text]) => `<div data-reveal><h3>${title}</h3><p>${text}</p></div>`)}</div></section>`
   }
+  const invitation = () =>
+    `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${tag('#contact', en ? 'Reach out' : L.contact, 'button')}</div></section>`
   function home() {
     return (
       opening() +
       servicesBlock() +
-      `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${tag('#contact', en ? 'Reach out' : L.contact, 'button')}</div></section>` +
+      invitation() +
       feature() +
       `<section class="wide highlights" id="work"><div class="section-title"><h2 class="extended" data-words>${t[8]}</h2>${go('work', L.allWork)}</div>${cards(['northfield-analytics', 'still-point-studio', 'salt-anchor-inn'])}<p class="disclaimer">${t[14]}</p></section>` +
       studioFeature() +
@@ -501,5 +503,5 @@ export function studio({
     )}
     <small>We added a separate human-readable site map, bringing the new build to 375 pages across six languages.</small></div></section>`
   }
-  return { home, process, nav, loop, portfolio, outcome, evidence, film }
+  return { home, invitation, process, nav, loop, portfolio, outcome, evidence, film }
 }

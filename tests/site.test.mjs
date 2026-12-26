@@ -242,3 +242,23 @@ test('Homepages feature the studio film between the work and the reading list', 
   }
   for (const name of ['director.webp', 'process.mp4']) assert.ok(existsSync('assets/' + name))
 })
+
+test('Interior motion and service navigation stay off every homepage', () => {
+  for (const [path, page] of Object.entries(pages)) {
+    const html = render(path)
+    const bands = html.match(/<section class="explore-services">.*?<\/section>/gs) || []
+    if (!page.slug) {
+      assert.equal(bands.length, 0, path)
+      assert.match(html, /<body class="homepage/, path)
+      continue
+    }
+    assert.match(html, /<body class="inner/, path)
+    assert.equal(bands.length, 1, path)
+    const links = Array.from(bands[0].matchAll(/<a href="([^"]+)"/g), match => match[1])
+    assert.ok(links.length >= 3 && links.every(url => pages[url] && url !== path), path)
+    if (page.kind === 'detail') {
+      assert.match(html, /class="invitation"/, path)
+      if (html.includes('class="solution-film"')) assert.match(html, /class="showcase-tail"/, path)
+    }
+  }
+})

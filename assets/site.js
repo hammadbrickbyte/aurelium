@@ -40,7 +40,8 @@ window.addEventListener('resize', () => {
   if (!menu.offsetWidth) showMenu(false)
 })
 window.addEventListener('pageshow', () => showMenu(false))
-if (!reduced.matches && 'IntersectionObserver' in window) {
+const innerPage = document.body.classList.contains('inner')
+if (!innerPage && !reduced.matches && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) =>
       entries.forEach(({ target, isIntersecting }) => {
@@ -204,7 +205,7 @@ for (const title of all(
 )) {
   if (!title.children.length) title.dataset.words = ''
 }
-const typography = all('[data-words]').map((el) => {
+const typography = innerPage ? [] : all('[data-words]').map((el) => {
   const words = el.textContent.trim().split(/\s+/)
   el.textContent = ''
   const parts = words.map((word) => {
@@ -264,6 +265,7 @@ function layout() {
     showDrop(null)
   moveStages(h, motion)
   editorialMotion(h, motion)
+  scrollFeatures(h, motion)
   for (const { el, parts } of typography) {
     const b = el.getBoundingClientRect()
     if (b.bottom < 0 || b.top > h) continue
@@ -675,6 +677,7 @@ if (search) {
 for (const arrow of all('[data-dir]')) {
   arrow.onclick = () => {
     const rail = arrow.parentElement.nextElementSibling
+    rail.classList.add('manual')
     const step = rail.children[1]
       ? rail.children[1].offsetLeft - rail.children[0].offsetLeft
       : rail.clientWidth
@@ -745,10 +748,7 @@ for (const button of all('.button:not(.pause-scene, .openfilm, .fineprint .butto
 
 // Use inline words so the line breaking, selectable text and pencil marks
 // stay the same at every viewport and at higher text zoom.
-function enterPage() {
-  const title = one('main h1')
-  if (!title || title.closest('.promise,.issue') || reduced.matches) return
-  title.classList.add('entrance')
+function splitWords(title) {
   const words = []
   function split(el) {
     for (const node of [...el.childNodes]) {
@@ -768,17 +768,94 @@ function enterPage() {
         node.replaceWith(fragment)
       } else if (node.nodeType === Node.ELEMENT_NODE) {
         if (node.matches('.ink-word')) words.push(node)
-        else if (!node.matches('svg,.topic')) split(node)
+        else if (!node.matches('svg,.topic,.studio-badge,[aria-hidden],.issue h1 strong')) split(node)
       }
     }
   }
   split(title)
-  words.forEach((word, i) => {
-    word.classList.add('enter-word')
-    word.style.setProperty('--entry', (260 + i * Math.min(42, 430 / words.length)) + 'ms')
-  })
+  return words
 }
-enterPage()
+// Keep semantic headings, text selection and natural line wrapping intact.
+function stageCopy() {
+  if (!innerPage || reduced.matches || !('IntersectionObserver' in window)) return
+  const observer = new IntersectionObserver((changes) => {
+    for (const {target, isIntersecting} of changes) {
+      if (!isIntersecting) continue
+      target.classList.add('in-view')
+      observer.unobserve(target)
+    }
+  }, { rootMargin: '0px 0px -7% 0px' })
+  function register(el, name) {
+    el.classList.add(name)
+    observer.observe(el)
+  }
+  for (const title of all('main h1, main h2, .showcase-copy h3, .speech, .service-head .topic, .question-line .topic')) {
+    if (title.closest('form, dialog, .review-brief, [hidden]')) continue
+    const words = splitWords(title)
+    if (!words.length) continue
+    const first = title.matches('h1')
+    const pace = Math.min(first ? 42 : 46, 510 / words.length)
+    words.forEach((word, index) => {
+      word.classList.add('rise-word')
+      word.style.setProperty('--delay', (first ? 180 : 30) + pace * index + 'ms')
+    })
+    register(title, 'staged-title')
+  }
+  const blocks = 'main [data-reveal], .prose p, .prose blockquote, .questions details, .project-row, .journal-row, .explore-services a, .showcase-copy .button, .studio-badge, .invitation .ctas, .contact-choices form, .step-controls, .deck-controls, .offer-list a, .process-steps > div, .policy > p, .enquiry form'
+  for (const el of all(blocks)) {
+    if (el.matches('.staged-title, .showcase .story-media, .contact-choices, .question-line') ||
+        el.closest('dialog, .showcase-detail, .project-track')) continue
+    register(el, 'staged-block')
+  }
+}
+stageCopy()
+
+// A rail follows the first part of the page scroll. Hand it over to the
+// reader as soon as they drag, use the keyboard or operate a rail button.
+const serviceDeck = one('.service-deck')
+const serviceTrack = one('.service-deck .directory-links')
+if (serviceTrack) {
+  const takeControl = () => serviceTrack.classList.add('manual')
+  for (const event of ['pointerdown', 'focusin', 'keydown'])
+    serviceDeck.addEventListener(event, takeControl)
+  serviceTrack.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) takeControl()
+  }, {passive:true})
+}
+const nextServices = one('.explore-services')
+const triptychs = all('.story-grid, .featured-row .work-highlights, .work-grid')
+const colourSection = serviceDeck || one('.related .story-grid, .more-projects, .featured-row, .editor-choice, .work-grid')
+function scrollFeatures(h, motion) {
+  if (!innerPage) return
+  if (nextServices) {
+    const rect = nextServices.getBoundingClientRect()
+    const enter = clamp((h - rect.top) / Math.min(h * .48, rect.height * .88))
+    const exit = clamp(rect.bottom / Math.min(h * .38, rect.height * .8))
+    const fraction = motion ? Math.min(enter, exit) : 1
+    nextServices.style.setProperty('--iris', (1 - (1 - fraction) ** 2) * 74 + '%')
+  }
+  if (colourSection) {
+    const box = colourSection.getBoundingClientRect()
+    const amount = motion ? clamp(Math.min(h * .82 - box.top, box.bottom - h * .03) / (h * .47)) : 0
+    if (amount > 0) {
+      const rgb = [234 - 14 * amount, 232 - 46 * amount, 228 + 27 * amount]
+      document.body.style.backgroundColor = 'rgb(' + rgb.join(',') + ')'
+    } else if (!washes) document.body.style.removeProperty('background-color')
+  }
+  if (serviceTrack && innerWidth > 740 && !serviceTrack.classList.contains('manual')) {
+    const deck = serviceDeck.getBoundingClientRect()
+    if (deck.top < h && deck.bottom > 0) {
+      const progress = motion ? clamp((h * .46 - deck.top) / (h * .73)) : 0
+      serviceTrack.scrollLeft = (serviceTrack.scrollWidth - serviceTrack.clientWidth) * progress
+    }
+  }
+  for (const gallery of triptychs) {
+    const r = gallery.getBoundingClientRect()
+    if (r.top >= h || r.bottom < 0) continue
+    gallery.style.setProperty('--approach', motion ? clamp((r.top - h * .16) / (h * .84)) : 0)
+  }
+}
+
 const sequenceStages = all('.project-sequence').map((section) => ({
   section, stage: one('.project-stage', section), track: one('.project-track', section),
 }))
@@ -945,7 +1022,6 @@ const projectFeature = one('.showcase')
 const topicTint = washes?.classList.contains('topic-page')
   ? getComputedStyle(washes).getPropertyValue('--topic-tint').split(',').map(Number)
   : null
-const heroVideo = one('.solution-film .loop')
 const portraits = all('.story-photo,.service-image,.story-media,.tile .picture')
 const spreads = all('.spread')
 const expanding = all('.expand')
@@ -983,16 +1059,9 @@ function editorialMotion(h, motion) {
   }
   if (projectFeature) {
     const r = projectFeature.getBoundingClientRect()
-    const progress = motion ? clamp((h - r.top) / (h + r.height)) - .5 : 0
-    projectFeature.style.setProperty('--orbit', progress * 24 + '%')
-  }
-  if (heroVideo) {
-    const exit = motion ? clamp(y / h) : 0
-    heroVideo.parentElement.style.setProperty('--departure', -exit * 138 + 'px')
-    heroVideo.parentElement.style.setProperty('--visibility', 1 - clamp(exit * 1.85))
-    heroVideo.style.transform = motion
-      ? 'translateY(' + Math.min(y, h) * 0.23 + 'px) scale(' + (1 + 0.12 * clamp(y / h)) + ')'
-      : ''
+    // The three project frames meet at different speeds as the example comes into view.
+    const distance = motion ? clamp((r.top + r.height * .36 - h * .23) / (h * .87)) : 0
+    projectFeature.style.setProperty('--approach', distance * distance)
   }
   for (const shot of portraits) {
     const rect = shot.getBoundingClientRect()

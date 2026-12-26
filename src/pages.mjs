@@ -156,10 +156,24 @@ export function render(route) {
    <button type="submit" class="button">${L.submit}</button></div><p role="alert"></p></form>
    <div id="sent" tabindex="-1" hidden><h2>${L.success}</h2><p>${L.thanks}</p>${go('work', L.allWork)}</div>`
   }
+  function exploreServices() {
+    const heading = {
+      en: 'Explore our services', de: 'Unsere Leistungen', it: 'Scopri i nostri servizi',
+      fr: 'Découvrez nos services', nl: 'Ontdek onze diensten', ru: 'Наши услуги',
+    }[lang]
+    const links = services.map((s, i) => [href('services/' + s.slug), sName(i)])
+      .filter(([url]) => url !== route)
+    return `<section class="explore-services"><div class="wide">
+      <h2 class="extended">${heading}</h2>
+      <nav aria-label="${heading}">${flat(links, ([url, label]) =>
+        `<a href="${url}"><span>${esc(label)}</span></a>`)}</nav>
+    </div></section>`
+  }
+
   const cta = () => {
     const focus = slug.startsWith('services/seo/geo') ? 'GEO' : slug.split('/')[1]
     const prompt = { seo: 'Which searches should lead to your website?', GEO: 'What should AI know about your business?', 'content-creation': 'What do buyers ask before they call?', 'web-development': 'What should visitors be able to do on your site?' }
-    return `<section class="wide conversation" id="contact">
+    return `${slug ? exploreServices() : ''}<section class="wide conversation" id="contact">
       <h2 class="extended" data-words>${en ? prompt[focus] || (!slug ? 'What can we build together?' : 'What would you like to fix first?') : L.start}</h2>
       <div class="contact-choices" data-focus="${esc(focus || '')}" data-reveal>
         <div class="speech"><span class="studio-badge" aria-hidden="true">aurelium</span>${hello}</div>
@@ -216,12 +230,13 @@ export function render(route) {
       ? `<video class="loop" muted playsinline loop aria-hidden="true" preload="none" poster="/assets/seaside.webp" data-src="/assets/stay.mp4"></video>`
       : experience.loop(d.video)
     return `<section class="wide showcase">
-      <div><h2 class="extended" data-words>${esc(d.title)}</h2>
-      <div class="story-media" data-reveal>${video}<button class="button pause-scene" data-play="Play" data-pause="Pause">Pause</button></div></div>
+      <div><h2 class="extended" data-words>${esc(en ? d.title : L.selected)}</h2>
+      <div class="story-media" data-reveal>${video}<button class="button pause-scene" data-play="${L.play}" data-pause="${L.pause}">${L.pause}</button></div></div>
       <div class="showcase-details"><div class="showcase-detail story-media" data-reveal>${experience.loop(campaigns[example])}</div>
-      <div data-reveal><p class="category">${index === 3 ? 'In-house project' : 'Project example'}</p>
-      <h3>${esc(d.name)}. <span class="serif">${esc(d.copy)}</span></h3>
-      ${tag('/work/' + example, d.link, 'button')}</div></div>
+      <div class="showcase-copy"><p class="category">${en ? (index === 3 ? 'In-house project' : 'Project example') : sName(index)}</p>
+      <h3>${esc(d.name)}${en ? ` <span aria-hidden="true">•</span> <span class="serif">${esc(d.copy)}</span>` : ''}</h3>
+      ${tag('/work/' + example, en ? d.link : L.work, 'button')}</div></div>
+      <div class="showcase-tail" aria-hidden="true">${img(d.inset)}</div>
     </section>`
   }
   function serviceStory(s, index) {
@@ -315,11 +330,12 @@ export function render(route) {
       (en && s ? serviceStory(s, index) :
         `<div class="wrap reading service-copy"><aside>${go('services', L.allServices)}</aside>${prose(page.body)}</div>` +
         (page.deliverables?.length ? section(en ? 'What you get.' : L.services, rows(page.deliverables)) : '') +
-        (!s && en ? projectSequence(focus) : '')) +
+        (s ? serviceExample(index) : en ? projectSequence(focus) : '')) +
+      experience.invitation() +
       (more.length
         ? section(
             L.services,
-            `<div class="deck-controls"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div><div class="directory-links">${flat(more, ([url, d]) => `<a href="${url}"><span>${esc(shorten(d.name))}</span>${img(cover(d.slug))}</a>`)}</div>`,
+            `<div class="deck-controls"><svg aria-hidden="true" viewBox="0 0 50 41"><path pathLength="1" d="M3 2Q31 6 44 35M31 26 44 35 43 18"/></svg><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div><div class="directory-links">${flat(more, ([url, d]) => `<a href="${url}"><span>${esc(shorten(d.name))}</span>${img(cover(d.slug))}</a>`)}</div>`,
             'service-deck',
           )
         : '') +
@@ -526,7 +542,7 @@ export function render(route) {
   function main() {
     if (!slug) return experience.home() + cta()
     if (slug === 'about') return about()
-    if (slug === 'contact') return enquiry() + selected()
+    if (slug === 'contact') return enquiry() + selected() + exploreServices()
     if (slug === 'services')
       return (
         `<section class="agency-hero"><div class="question-line"><p class="topic">${L.services}</p><h1>${en ? `Start with the problem <span class="serif">${ring('you')} want to solve.</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><p data-reveal>${en ? 'Do the right people find you? Can they see why you’re a good fit? Is it easy to get in touch? We start with the question that’s costing you business.' : esc(page.lead)}</p></div>` +
