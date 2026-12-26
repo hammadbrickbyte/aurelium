@@ -1,0 +1,141 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import { server } from '../server.mjs'
+import { pages, render, sitemap } from '../src/pages.mjs'
+
+test('All pages have one title, a canonical URL, a single heading and resolvable internal links', () => {
+  const titles = new Set()
+  const xml = sitemap()
+  for (const path of Object.keys(pages)) {
+    const page = render(path)
+    assert.equal((page.match(/<h1[> ]/g) || []).length, 1, path)
+    assert.ok(page.includes('rel="canonical" href="https://aureliumstudio.com' + path + '"'), path)
+    assert.ok(xml.includes('https://aureliumstudio.com' + path + '</loc>'))
+    const title = page.match(/<title>(.+?)<\/title>/)[1]
+    assert.ok(!titles.has(title), title)
+    titles.add(title)
+    JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
+    for (const [, url] of page.matchAll(
+      /(?:href|src|poster|data-mobile|data-src|data-portrait)="(\/[^"]+)"/g,
+    )) {
+      const target = url.split(/[?#]/)[0]
+      if (target.startsWith('/assets/'))
+        assert.ok(existsSync(new URL('..' + target, import.meta.url)), target)
+      else assert.ok(Object.hasOwn(pages, target), path + ' links to ' + url)
+    }
+  }
+})
+test('Typography stays upright and the secondary actions use visible buttons', () => {
+  const css = readFileSync(new URL('../assets/site.css', import.meta.url), 'utf8')
+  assert.doesNotMatch(css, /\b(italic|oblique|underline)\b/i)
+  assert.match(css, /font-synthesis:\s*none/)
+  assert.match(css, /\.button-outline\s*\{[^}]*border-color:/)
+  const home = render('/')
+  for (const label of ['Explore work', 'View all work', 'All services', 'Send a message']) {
+    assert.ok(home.includes('class="button button-outline">' + label + '</a>'), label)
+  }
+  for (const path of Object.keys(pages)) {
+    assert.doesNotMatch(render(path), /<(?:em|i|u)\b|class="textlink/, path)
+  }
+})
+test('Preview, media ranges and contact processing', async (t) => {
+  const dir = mkdtempSync(
+    process.env.TMPDIR ? process.env.TMPDIR + '/studio-test-' : '/tmp/studio-test-',
+  )
+  process.env.DATA_DIRECTORY = dir
+  delete process.env.ENQUIRY_WEBHOOK
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => server.close())
+  const url = 'http://127.0.0.1:' + server.address().port
+  const post = (data) =>
+    fetch(url + '/api/contact', {
+      method: 'POST',
+      body: JSON.stringify(data),
+      headers: { 'Content-Type': 'application/json' },
+    })
+  assert.equal((await fetch(url + '/unknown')).status, 404)
+  const range = await fetch(url + '/assets/film.mp4', { headers: { range: 'bytes=0-45' } })
+  assert.equal(range.status, 206)
+  assert.equal((await range.arrayBuffer()).byteLength, 46)
+  const data = {
+    name: 'Preview',
+    email: 'preview@example.com',
+    service: ['seo', 'GEO'],
+    project: 'Sample project',
+  }
+  assert.equal((await post({ ...data, email: 'invalid' })).status, 422)
+  assert.equal((await post({ ...data, website: 'spam' })).status, 400)
+  assert.equal((await post({ ...data, project: ' ' })).status, 422)
+  assert.equal((await post(data)).status, 201)
+  assert.equal((await fetch(url + '/private/enquiries.sqlite')).status, 404)
+  const db = new DatabaseSync(dir + '/enquiries.sqlite', { readOnly: true })
+  const row = db.prepare('SELECT email,service FROM enquiries').all()
+  assert.equal(row.length, 1)
+  assert.equal(row[0].service, 'seo, GEO')
+  assert.equal(row[0].email, data.email)
+  db.close()
+})
+test('Every entry in the source sitemaps has a page in this build', () => {
+  const original = JSON.parse(readFileSync(new URL('source-paths.json', import.meta.url), 'utf8'))
+  assert.equal(Object.keys(original).length, 374)
+  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/sitemap'].sort())
+  for (const path of Object.keys(original)) {
+    assert.equal(
+      { services: 'services', work: 'work', insights: 'articles' }[pages[path].slug.split('/')[0]] ||
+        'core',
+      original[path],
+    )
+  }
+})
+test('Results, illustrations and in-house work are distinguished', () => {
+  const portfolio = render('/work')
+  assert.equal((portfolio.match(/<small>Reported case study/g) || []).length, 4)
+  assert.equal((portfolio.match(/<small>Illustrative case study/g) || []).length, 6)
+  assert.equal((portfolio.match(/<small>Studio concept/g) || []).length, 15)
+  assert.equal((portfolio.match(/<small>In-house project/g) || []).length, 1)
+  assert.match(render('/'), /Reported figures have not been independently verified/)
+  assert.match(render('/work/salt-anchor-inn'), /Share of direct bookings/)
+})
+
+test('Motion on the home page, navigation and inner pages', () => {
+  const home = render('/')
+  assert.match(home, /class="scroll-cue" href="#services"/)
+  assert.match(home, /What can we do for <span class="ink-word">you<svg/)
+  assert.equal((home.match(/class="nav-trigger"/g) || []).length, 5)
+  assert.equal((home.match(/class="sub-list"/g) || []).length, 5)
+  assert.equal((home.match(/class="guide-link journal-row"/g) || []).length, 6)
+  for (const path of [
+    '/contact',
+    '/work',
+    '/services',
+    '/about',
+    '/insights',
+    '/services/seo/geo',
+    '/work/salt-anchor-inn',
+    '/insights/seo/generative-engine-optimisation',
+  ]) {
+    const html = render(path)
+    const title = html.match(/<h1>(.*?)<\/h1>/s)[1]
+    assert.match(title, /class="ink-word/, path)
+    assert.match(title, /pathLength="1"/, path)
+    assert.match(html, /class="submenu"/)
+    assert.equal((html.match(/id="project"/g) || []).length, path === '/contact' ? 1 : 0)
+  }
+})
+test('Project narratives and cover media remain linked to their own pages', () => {
+  for (const [url, p] of Object.entries(pages)) {
+    if (p.kind === 'case') {
+      const html = render(url)
+      assert.match(html, /class="wrap reading narrative"/)
+      for (const section of p.body.split('</section>').filter(Boolean))
+        assert.ok(html.includes(section), url)
+    }
+    if (p.kind === 'guide') {
+      const html = render(url)
+      assert.match(html, /class="panorama expand"/)
+      assert.ok(html.includes(p.body), url)
+    }
+  }
+})

@@ -1,0 +1,8 @@
+private/
+dist/
+node_modules/
+.env*
+*.sqlite*
+
+.preview-media/
+Aurelium-Cinematic.html

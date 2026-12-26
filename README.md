@@ -1,0 +1,41 @@
+# Aurelium Studio
+
+The rebuilt marketing site uses server-rendered HTML, local fonts, responsive video and a small Node.js contact service. All 374 URLs from the original public XML sitemaps are represented, plus a human-readable site map. The public website is separate from the original private client workspace.
+
+## Run locally
+
+Use Node.js 24 LTS or a newer supported Node.js version. The site has no package dependencies. From this directory run `npm start` and open http://localhost:3000/. Set `PORT` to select a different port.
+
+- `npm test` checks page metadata, internal links, public file references, video byte ranges, invalid form handling and database writes. It uses a temporary test database with outgoing notifications disabled.
+- `npm run dev` watches server modules for changes.
+- `npm run build` writes the static public pages, sitemap and assets to `dist`. Static hosting still needs the Node endpoint at `/api/contact`. The simplest complete deployment runs `npm start` directly.
+- `npm run --silent leads` prints saved enquiries as JSON to an authorised terminal. Keep this output private.
+
+## Offline review
+
+Run `npm run preview-file` from this folder with FFmpeg available to export a single-file preview. Open the resulting `Aurelium-Cinematic.html` in a browser. This portable version compresses the footage and photos, embeds the public pages and fonts, and lets reviewers download an enquiry as a text file. The online contact and scheduling buttons use the existing external sites and need connectivity. Use the Node server to handle enquiries. The offline file is for review only.
+
+## Launch
+
+1. Run the Node server behind an HTTPS reverse proxy with a persistent, backed-up directory for SQLite. Point `DATA_DIRECTORY` at a private writable directory outside the site's public files. It defaults to `private` beside the server. Keep this directory out of source control and web hosting roots.
+2. Keep the existing authenticated workspace running. The Login link points to https://aureliumstudio.com/login. Route this path and the workspace’s supporting assets and API routes to the existing application, or change the footer link to its dedicated host. The new form uses its own storage and a different request schema from the old contact endpoint.
+3. The booking links already point to https://cal.com/aureliumstudio/30min. A booking is confirmed by Cal.com. To get CRM or email notifications from form submissions, optionally configure `ENQUIRY_WEBHOOK` on the server with a trusted HTTPS automation URL that accepts JSON. The request includes id, name, email, company, service, project and page. A notification failure is logged with the saved record ID. The database remains the source of truth. No outside recipient is configured in this package.
+4. Confirm the site's business claims, project permissions, privacy language, retention schedule and localised text before publishing. The English home and service pages use new sales copy. The 240 guide pages and translated material draw from the existing public site. The imagery is illustrative. Keep the disclosures about studio concepts and reported results.
+5. Check the old URL list, homepage, booking route, forms, canonical URLs, redirects and backing up the leads database on the actual production host. Enable HTTPS, request limits and spam filtering at the proxy. Only set `PUBLIC_SITE=1` once the domain is ready to index. Without this flag the Node server sends an X-Robots-Tag noindex header. For a static staging host, set that header in the hosting platform too.
+6. After launch, submit `/sitemap.xml` to Search Console. Compare qualified enquiries, booked calls and organic landing page clicks against the same period before launch. No advertising or analytics tags are included. Confirm tracking and consent requirements before adding any.
+
+## Edit the site
+
+- `src/copy.mjs` holds the core service pitches, portfolio order, text labels and timed film captions.
+- `src/motion.mjs` builds the hand-drawn headings, scroll cue, article covers and photographic layouts.
+- `src/pages.mjs` contains the page templates, metadata, forms and page assembly.
+- `src/stories.mjs` contains the homepage, menus, portfolio, project metrics and scroll chapters. The English case material is used on the international sites too. Four Aurelium write-ups have reported figures and six have illustrative figures. The library includes fifteen separate fictional concepts and one in-house build.
+- `tests/source-paths.json` records each URL from the four public Aurelium XML sitemaps. The test suite checks these paths against the built page list and checks internal page destinations. Traffic and enquiries after launch must be measured separately.
+- `content/*.json` contains route-specific content. Treat it as trusted editorial source because article bodies contain HTML.
+- `assets/site.css` and `assets/site.js` control layout, transitions, filters, the film and form.
+- `assets/trailer.mp4` is the silent homepage loop. `film.mp4`, `mobile.mp4` and `portrait.mp4` are the full edits. The film tells the Salt & Anchor Inn booking story using licensed stock footage and an original instrumental soundtrack. Captions, including the data disclosure, are part of the website player. The opening montage uses the lighter preview.mp4 on small screens. Short silent videos pause when out of view. See CREDITS.md.
+- `server.mjs` handles public routes, video range requests and form storage. Restart after changing templates or content.
+
+## Scope
+
+The preview does not change DNS, hosting, production analytics, calendars, existing lead records or account access. The original private workspace, authentication and AI assistant are outside the new public marketing application. The old journal index redirects to the new Insights library.
