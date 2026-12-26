@@ -15,6 +15,16 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.mast') || e.target.closest('.mast a')) showMenu(false)
 })
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && navigation.classList.contains('is-open')) {
+    const first = navigation.querySelector('button, a')
+    if (!e.shiftKey && e.target === menu) {
+      e.preventDefault()
+      first.focus()
+    } else if (e.shiftKey && e.target === first) {
+      e.preventDefault()
+      menu.focus()
+    }
+  }
   if (e.key === 'Escape' && one('.nav-trigger[aria-expanded=true]')) {
     const trigger = one('.nav-trigger[aria-expanded=true]')
     showDrop(null)
@@ -48,6 +58,13 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
 }
 
 const mast = one('.mast')
+if (!reduced.matches && !menu.offsetWidth) {
+  mast.classList.add('arriving')
+  const endEntrance = () => mast.classList.remove('arriving')
+  navigation.addEventListener('pointerenter', endEntrance, { once: true })
+  navigation.addEventListener('focusin', endEntrance, { once: true })
+  setTimeout(endEntrance, 900)
+}
 const pathHere = one('main').dataset.path
 // Several menus link to the same page. Only one top-level item owns the route.
 let owner, bestRank = -1
@@ -58,7 +75,7 @@ for (const a of all('#navigation a,.mast .connect')) {
   if (exact) a.setAttribute('aria-current', 'page')
   const trigger = a.closest('.dropdown')?.querySelector('.nav-trigger')
   const rank = (exact ? 1000 : 0) + (trigger ? 0 : 500) + href.length
-  if (rank > bestRank) {
+  if (rank > bestRank && !a.matches('.mobile-contact')) {
     owner = trigger || a
     bestRank = rank
   }
@@ -162,7 +179,7 @@ document.addEventListener('visibilitychange', syncClips)
 reduced.addEventListener('change', syncClips)
 const clamp = (n) => Math.max(0, Math.min(1, n))
 for (const title of all(
-  '.narrative .prose section > h2,.service-copy .prose section > h2,.columns:not(.related) > h2,.report h2',
+  '.prose section > h2,.columns:not(.related) > h2,.report h2',
 )) {
   if (!title.children.length) title.dataset.words = ''
 }
@@ -224,6 +241,7 @@ function layout() {
   lastY = y
   if (Math.abs(change) > 4 && !menu.offsetWidth && one('.nav-trigger[aria-expanded=true]'))
     showDrop(null)
+  moveStages(h, motion)
   editorialMotion(h, motion)
   for (const { el, parts } of typography) {
     const b = el.getBoundingClientRect()
@@ -659,8 +677,57 @@ for (const button of all('.button:not(.pause-scene, .openfilm, .fineprint .butto
   button.classList.add('exchange')
 }
 
-// Fit the heading only when a single word is wider than its entire column.
-// Measure the actual type (including editorial spans) after web fonts load.
+// Use inline words so the line breaking, selectable text and pencil marks
+// stay the same at every viewport and at higher text zoom.
+function enterPage() {
+  const title = one('main h1')
+  if (!title || title.closest('.promise,.issue') || reduced.matches) return
+  title.classList.add('entrance')
+  const words = []
+  function split(el) {
+    for (const node of [...el.childNodes]) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const fragment = document.createDocumentFragment()
+        for (const token of node.data.split(/(\s+)/)) {
+          if (!token) continue
+          if (/^\s+$/.test(token)) {
+            fragment.append(token)
+            continue
+          }
+          const part = document.createElement('span')
+          part.textContent = token
+          fragment.append(part)
+          words.push(part)
+        }
+        node.replaceWith(fragment)
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        if (node.matches('.ink-word')) words.push(node)
+        else if (!node.matches('svg,.topic')) split(node)
+      }
+    }
+  }
+  split(title)
+  words.forEach((word, i) => {
+    word.classList.add('enter-word')
+    word.style.setProperty('--entry', (260 + i * Math.min(42, 430 / words.length)) + 'ms')
+  })
+}
+enterPage()
+const sequenceStages = all('.project-sequence').map((section) => ({
+  section, stage: one('.project-stage', section), track: one('.project-track', section),
+}))
+function moveStages(height, motion) {
+  for (const {section, stage, track} of sequenceStages) {
+    const r = section.getBoundingClientRect()
+    if (r.top > height || r.bottom < 0) continue
+    const distance = r.height - stage.offsetHeight
+    const progress = motion && distance > 1 ? clamp(-r.top / distance) : 0
+    stage.style.setProperty('--position', progress)
+    track.style.setProperty('--travel', -progress * Math.max(0, track.scrollWidth - stage.clientWidth) + 'px')
+  }
+}
+
+// Measure the actual type after web fonts load, including mixed-font titles.
 const longTitles = all('main h1, main h2, main h3').filter((el) =>
   el.querySelector('.card-end') || /[\p{L}\p{M}\d]{9,}/u.test(el.textContent),
 )
@@ -853,10 +920,14 @@ function editorialMotion(h, motion) {
     const progress = motion ? clamp((h - r.top) / (h + r.height)) - .5 : 0
     projectFeature.style.setProperty('--orbit', progress * 24 + '%')
   }
-  if (heroVideo)
+  if (heroVideo) {
+    const exit = motion ? clamp(y / h) : 0
+    heroVideo.parentElement.style.setProperty('--departure', -exit * 138 + 'px')
+    heroVideo.parentElement.style.setProperty('--visibility', 1 - clamp(exit * 1.85))
     heroVideo.style.transform = motion
       ? 'translateY(' + Math.min(y, h) * 0.23 + 'px) scale(' + (1 + 0.12 * clamp(y / h)) + ')'
       : ''
+  }
   for (const shot of portraits) {
     const rect = shot.getBoundingClientRect()
     if (rect.bottom < 0 || rect.top > h) continue
@@ -872,7 +943,7 @@ function editorialMotion(h, motion) {
     const rect = box.getBoundingClientRect()
     const progress = motion ? clamp((rect.top - h * 0.04) / (h * 0.71)) : 0
     box.style.setProperty('--zoom', 1 + progress * 0.255)
-    box.style.setProperty('--inset', progress * (box.closest('.case-head,.article') ? 0 : 4) + '%')
+    box.style.setProperty('--inset', progress * (box.closest('.case-head,.article') ? 9 : 6) + '%')
   }
   if (article) {
     const read = one('.reading', article).getBoundingClientRect()

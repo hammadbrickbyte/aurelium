@@ -182,6 +182,13 @@ const translated = {
     'Результаты',
   ],
 }
+// Illustrated campaigns share a still and a moving version throughout the site.
+export const campaigns = {
+  'salt-anchor-inn': 'inn',
+  'northfield-analytics': 'field',
+  'still-point-studio': 'calm',
+  'aurelium-studio': 'folio',
+}
 const stories = ['salt-anchor-inn', 'northfield-analytics', 'still-point-studio']
 const formats = ['search', 'discovery', 'production', 'web']
 const reading = [
@@ -258,7 +265,7 @@ export function studio({
         : []),
     ]
     const group = ([name, opts], i) =>
-      `<div class="dropdown"><button type="button" class="nav-trigger" aria-controls="sub-${i}" aria-expanded="false">${esc(name)}</button><div class="submenu" id="sub-${i}"><div class="sub-list">${flat(opts, ([s, n]) => go(s, n, ''))}</div></div></div>`
+      `<div class="dropdown"><button type="button" class="nav-trigger" aria-controls="sub-${i}" aria-expanded="false"><span>${esc(name)}</span></button><div class="submenu" id="sub-${i}"><div class="sub-list">${flat(opts, ([s, n]) => `<a href="${href(s)}"><span>${esc(n)}</span></a>`)}</div></div></div>`
     return (
       flat(navGroups, group) +
       go('work', L.work, '') +
@@ -371,7 +378,7 @@ export function studio({
   function cards(keys = stories) {
     return `<div class="work-highlights">${flat(keys, (k, i) => {
       const d = results[k]
-      return `<a class="story-tile" data-reveal href="/work/${k}" lang="en"><div class="story-media">${d.clip ? loop(d.clip) : img(workArt[k][0])}<strong>${label(k)}</strong></div>
+      return `<a class="story-tile" data-reveal href="/work/${k}" lang="en"><div class="story-media">${campaigns[k] ? loop(campaigns[k]) : img(workArt[k][0])}<strong>${label(k)}</strong></div>
      <p class="category">${t[16]}</p><h3>${cardTitle(label(k))}</h3><p class="outcome">${d.metric} grew from ${d.before}${d.unit || ''} to ${d.after}${d.unit || ''}.</p>
      <span class="button button-outline">${t[11]}</span></a>`
     })}</div>`
@@ -426,7 +433,7 @@ export function studio({
      <div class="listing project-index" id="industry-case-studies" lang="en"><div class="index-label"><span>Project</span><span>Focus</span><span>Services</span><span></span></div>
       ${flat(order, (k) => {
         const [photo, service, line] = workArt[k]
-        return `<a class="project-row" data-focus="${esc(service)}" href="/work/${k}" data-type="${concept(k) ? 'concept' : 'case'}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(results[k]?.title || line || project(k).name)}</p><span>${cardTitle(esc(service))}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(photo)}</div></a>`
+        return `<a class="project-row" data-focus="${esc(service)}" href="/work/${k}" data-type="${concept(k) ? 'concept' : 'case'}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(results[k]?.title || line || project(k).name)}</p><span>${cardTitle(esc(service))}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(campaigns[k] ? campaigns[k] + '-still' : photo)}</div></a>`
       })}</div>
      <button class="button show-projects">${en ? 'Load more' : L.allWork}</button><p class="disclaimer">${t[14]} ${en ? 'Six case studies use illustrative figures. Studio concepts are fictional briefs.' : ''}</p>
     </div>`

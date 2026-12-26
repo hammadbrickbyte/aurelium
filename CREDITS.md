@@ -83,3 +83,7 @@ Sources for the original collection stills and additional shots
 ## Type
 
 Schibsted Grotesk, Inter and Source Serif 4 are provided under the SIL Open Font License. Copies are in assets/fonts.
+
+## Project motion studies
+
+The Salt & Anchor room picker, Northfield retail dashboard, Still Point class posters and Aurelium website sequence are original animated design studies. They use the typefaces and licensed photography credited above. They illustrate possible interfaces and campaign materials. Graphs and schedules in the clips are illustrative. The opening film combines these designs with studio, coastline and movement footage. All four loops and the opening edit are silent.

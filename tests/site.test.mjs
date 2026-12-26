@@ -198,3 +198,20 @@ test('Service pages separate the headline, explanation, example, costs and proje
     assert.equal((html.match(/<form /g) || []).length, 1)
   }
 })
+
+test('All motion studies and their reduced motion posters resolve locally', () => {
+  const files = new Set()
+  for (const [url, page] of Object.entries(pages)) {
+    const html = render(url)
+    if (page.kind === 'case') assert.ok(html.includes('panorama expand cutaway'), url)
+    if (page.kind === 'detail' && page.lang === 'en' && html.includes('service-head floated')) {
+      assert.match(html, /class="project-track"/, url)
+      assert.equal((html.match(/<figcaption>/g) || []).length, 3, url)
+    }
+    for (const match of html.matchAll(/\/assets\/([a-z-]+\.(?:mp4|webp))/g)) files.add(match[1])
+  }
+  for (const file of files) assert.ok(existsSync('assets/' + file), file)
+  for (const title of ['field', 'calm', 'inn', 'folio', 'data']) {
+    assert.ok(files.has(title + '.mp4') && files.has(title + '-still.webp'), title)
+  }
+})
