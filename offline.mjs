@@ -218,7 +218,12 @@ window.addEventListener('hashchange',()=>{
     incoming=document.querySelector('.case-head .panorama,.article .panorama,.solution-film')
     if(item&&incoming)incoming.style.viewTransitionName='editorial-media'
   })
-  animation.ready.catch(()=>{})
+  // Chromium may restore part of the old offset when it swaps the snapshots.
+  // Only reset new interior routes, leaving anchors and the homepage alone.
+  animation.ready.then(()=>requestAnimationFrame(()=>{
+    if(previous===next && location.hash==='#'+next && document.body.classList.contains('inner'))
+      window.scrollTo({top:0,behavior:'instant'})
+  }),()=>{})
   animation.finished.then(()=>{incoming?.style.removeProperty('view-transition-name')})
  }
  else load()

@@ -82,8 +82,11 @@ for (const a of all('#navigation a,.mast .connect')) {
   }
 }
 owner?.classList.add('active')
+let lastY = scrollY
 const triggers = all('.nav-trigger')
 function showDrop(selected) {
+  // A route change can leave a scroll frame pending when the pointer enters.
+  if (selected && innerPage) lastY = Math.max(0, scrollY)
   for (const trigger of triggers) {
     const open = trigger === selected
     trigger.setAttribute('aria-expanded', String(open))
@@ -247,8 +250,7 @@ const promise = one('.promise'),
   stage = one('.scene-frame'),
   shots = all('.beat'),
   studioScroll = one('.studio-scroll')
-let lastY = scrollY,
-  request = 0,
+let request = 0,
   previousScene = -1
 function layout() {
   request = 0
