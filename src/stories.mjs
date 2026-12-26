@@ -211,6 +211,7 @@ export function studio({
   concept,
   origin,
   guideRow,
+  panel,
 }) {
   const t = translated[lang]
   const project = (k) => pages['/work/' + k]
@@ -406,16 +407,21 @@ export function studio({
       ...projects.filter((k) => !results[k] && k !== 'aurelium-studio'),
     ]
     return `<div class="wide collection">
-     <div class="invitation"><div class="question-line"><p class="topic">${t[8]}</p><h1>${en ? `From the first ${ring('search')} <span class="serif">to the first booking.</span>` : esc(pages[href('work')].name)}</h1></div></div>
+     <div class="invitation"><div class="question-line"><p class="topic">${t[8]}</p><h1>${en ? `From the first ${ring('search')} to a booked room, <span class="serif">a class or a sales call.</span>` : esc(pages[href('work')].name)}</h1></div></div>
      <div class="index-bar"><p>${en ? 'Showing' : ' '} <span data-total>26</span> ${en ? 'projects' : L.work}</p>
-     <nav class="filters" aria-label="Filter work" lang="en"><button data-filter="all" aria-pressed="true">All work</button><button data-filter="case" aria-pressed="false">Case studies</button><button data-filter="concept" aria-pressed="false">Studio concepts</button></nav></div>
+     ${panel(
+       'Filters',
+       `<nav class="filters" aria-label="Filter work" lang="en"><button data-filter="all" aria-pressed="true">All work</button><button data-filter="case" aria-pressed="false">Case studies</button><button data-filter="concept" aria-pressed="false">Studio concepts</button></nav>
+     <nav class="disciplines">${['SEO', 'GEO', 'Content', 'Web', 'E-commerce'].map((label) => `<button data-discipline="${label}" aria-pressed="false">${label}</button>`).join('')}</nav>`,
+       en ? 'See work' : L.work,
+     )}</div>
      <div class="featured-row" data-type="case"><p>${L.selected}</p>${cards()}</div>
      <div class="listing project-index" id="industry-case-studies" lang="en"><div class="index-label"><span>Project</span><span>Focus</span><span>Services</span><span></span></div>
       ${flat(order, (k) => {
         const [photo, service, line] = workArt[k]
-        return `<a class="project-row" href="/work/${k}" data-type="${concept(k) ? 'concept' : 'case'}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(results[k]?.title || line || project(k).name)}</p><span>${esc(service)}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(photo)}</div></a>`
+        return `<a class="project-row" data-focus="${esc(service)}" href="/work/${k}" data-type="${concept(k) ? 'concept' : 'case'}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(results[k]?.title || line || project(k).name)}</p><span>${esc(service)}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(photo)}</div></a>`
       })}</div>
-     <p class="disclaimer">${t[14]} ${en ? 'Six case studies use illustrative figures. Studio concepts are fictional briefs.' : ''}</p>
+     <button class="button show-projects">${en ? 'Load more' : L.allWork}</button><p class="disclaimer">${t[14]} ${en ? 'Six case studies use illustrative figures. Studio concepts are fictional briefs.' : ''}</p>
     </div>`
   }
   function outcome(k) {

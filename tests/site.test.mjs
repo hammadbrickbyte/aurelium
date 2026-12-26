@@ -139,3 +139,27 @@ test('Project narratives and cover media remain linked to their own pages', () =
     }
   }
 })
+
+test('Each page family provides its navigation, interactions and motion targets', () => {
+  for (const [url, page] of Object.entries(pages)) {
+    const html = render(url)
+    assert.match(html, /class="site-end"/, url)
+    assert.match(html, /data-top/, url)
+    if (page.slug === 'work') {
+      assert.match(html, /class="sorting"/, url)
+      assert.equal((html.match(/class="project-row"/g) || []).length, 26)
+      assert.match(html, /data-discipline="SEO"/, url)
+    }
+    if (page.slug === 'contact') assert.match(html, /canvas aria-hidden="true" data-land=/, url)
+    if (page.kind === 'case' || page.kind === 'guide') {
+      assert.ok(html.includes('data-url="https://aureliumstudio.com' + url + '"'), url)
+      assert.match(html, /class="panorama expand"/, url)
+    }
+    if (page.kind === 'detail')
+      assert.match(html, /class="(solution-film|service-head floated)"/, url)
+    if (page.kind !== 'guide' && page.slug.startsWith('insights')) {
+      assert.match(html, /class="editor-choice"/, url)
+      assert.match(html, /id="search"/, url)
+    }
+  }
+})

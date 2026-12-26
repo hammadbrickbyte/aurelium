@@ -2,9 +2,10 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { pages, render } from './src/pages.mjs'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readdirSync } from 'node:fs'
+const localFiles = process.argv.includes('--folder')
 const cache = '.preview-media/'
-mkdirSync(cache, { recursive: true })
-for (const name of readdirSync('assets')) {
+if(!localFiles) mkdirSync(cache, { recursive: true })
+for (const name of localFiles ? [] : readdirSync('assets')) {
   const still = name.endsWith('.webp')
   if (!still && (!name.endsWith('.mp4') || ['film.mp4', 'preview.mp4'].includes(name))) continue
   const [width, crf] =
@@ -48,6 +49,7 @@ for (const name of readdirSync('assets')) {
 }
 const read = (path) => readFileSync('assets/' + path, 'utf8')
 const dataURL = (name, type) => {
+  if(localFiles) return './assets/'+name
   const file = existsSync(cache + name) ? cache + name : 'assets/' + name
   return 'data:' + type + ';base64,' + readFileSync(file).toString('base64')
 }
@@ -92,7 +94,7 @@ const langCopy = {
 const assets = {},
   screens = {}
 const assetName = (name) =>
-  name === 'film.mp4' ? 'mobile.mp4' : name === 'preview.mp4' ? 'trailer.mp4' : name
+  localFiles ? name : name === 'film.mp4' ? 'mobile.mp4' : name === 'preview.mp4' ? 'trailer.mp4' : name
 for (const [path, meta] of Object.entries(pages)) {
   const html = render(path)
   const [, cls, body] = html.match(/<body class="([^"]*)">([\s\S]+)<\/body>/)
@@ -159,7 +161,7 @@ const local={}
 function mediaLink(name){
  if(local[name])return local[name]
  const data=media[name]
- if(!name.endsWith('.mp4'))return data
+ if(!data.startsWith('data:video/'))return data
  const binary=atob(data.split(',')[1])
  const bytes=new Uint8Array(binary.length)
  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i)
@@ -208,14 +210,26 @@ function load(){
 }
 window.addEventListener('hashchange',()=>{
  const next=location.hash.slice(1).split('#')[0]
- if(document.startViewTransition&&previous!==next&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(load)
+ if(document.startViewTransition&&previous!==next&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const art = Array.from(document.querySelectorAll('main a')).find(a=>a.getAttribute('href')==='#'+next&&a.getBoundingClientRect().top<innerHeight&&a.getBoundingClientRect().bottom>0&&a.querySelector('.story-media,.story-photo,.picture,.service-image'))
+  const item=art?.querySelector('.story-media,.story-photo,.picture,.service-image')
+  if(item)item.style.viewTransitionName='editorial-media'
+  let incoming
+  const animation=document.startViewTransition(()=>{
+    load()
+    incoming=document.querySelector('.case-head .panorama,.article .panorama,.solution-film')
+    if(item&&incoming)incoming.style.viewTransitionName='editorial-media'
+  })
+  animation.ready.catch(()=>{})
+  animation.finished.then(()=>{incoming?.style.removeProperty('view-transition-name')})
+ }
  else load()
 })
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 load()
 `
 const output = `<!doctype html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eae8e4"><title>Aurelium Studio</title><style>${css} #site{display:contents}</style></head><body class="homepage"><div id="site">${fallback}</div><script type="text/plain" id="licences">${license}</script><script>${boot}</script></body></html>`
-writeFileSync('Aurelium-Cinematic.html', output)
+writeFileSync(localFiles?'index.html':'Aurelium-Cinematic.html',output)
 console.log(
   Object.keys(screens).length,
   'pages',

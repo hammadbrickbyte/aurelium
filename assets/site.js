@@ -48,6 +48,18 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
 }
 
 const mast = one('.mast')
+const pathHere = one('main').dataset.path
+let activeGroup
+for (const a of all('#navigation a,.mast .connect')) {
+  const href = a.getAttribute('href').replace(/^#\//, '/')
+  if (href === pathHere || (href !== '/' && pathHere.startsWith(href + '/'))) {
+    if (href === pathHere) a.setAttribute('aria-current', 'page')
+    const trigger = a.closest('.dropdown')?.querySelector('.nav-trigger')
+    if (trigger) activeGroup = trigger
+    else a.classList.add('active')
+  }
+}
+activeGroup?.classList.add('active')
 const triggers = all('.nav-trigger')
 function showDrop(selected) {
   for (const trigger of triggers) {
@@ -130,8 +142,8 @@ if ('IntersectionObserver' in window) {
   )
   loops.forEach((v) => activator.observe(v))
 }
-for (const btn of all('.pause-scene')) {
-  const v = one('video', btn.closest('.scene-frame,.panorama'))
+for (const btn of all('.pause-scene:not(.globe-toggle)')) {
+  const v = one('video', btn.closest('.scene-frame,.panorama,.solution-film'))
   const label = () => (btn.textContent = v.paused ? btn.dataset.play : btn.dataset.pause)
   label()
   v.addEventListener('pause', label)
@@ -145,6 +157,11 @@ for (const btn of all('.pause-scene')) {
 document.addEventListener('visibilitychange', syncClips)
 reduced.addEventListener('change', syncClips)
 const clamp = (n) => Math.max(0, Math.min(1, n))
+for (const title of all(
+  '.narrative .prose section > h2,.service-copy .prose section > h2,.columns:not(.related) > h2,.report h2',
+)) {
+  if (!title.children.length) title.dataset.words = ''
+}
 const typography = all('[data-words]').map((el) => {
   const words = el.textContent.trim().split(/\s+/)
   el.textContent = ''
@@ -198,31 +215,28 @@ function layout() {
     w = innerWidth,
     motion = !reduced.matches
   const change = y - lastY
-  if (y < 110 || (change > 5 && !menu.matches('[aria-expanded=true]')))
-    mast.classList.remove('pinned')
-  else if (change < -3 && y > h * 0.68) mast.classList.add('pinned')
+  if (y < 94 || (change > 2 && !menu.matches('[aria-expanded=true]'))) mast.classList.remove('pinned')
+  else if (change < -2 && y > 105) mast.classList.add('pinned')
   lastY = y
   if (Math.abs(change) > 4 && !menu.offsetWidth && one('.nav-trigger[aria-expanded=true]'))
     showDrop(null)
   editorialMotion(h, motion)
+  for (const { el, parts } of typography) {
+    const b = el.getBoundingClientRect()
+    if (b.bottom < 0 || b.top > h) continue
+    const count = motion
+      ? clamp((h * 0.98 - b.top) / (h * 0.27 + b.height * 0.58)) * parts.length
+      : parts.length
+    parts.forEach((part, i) => {
+      const alpha = motion ? 0.23 + 0.77 * clamp((count - i) * 0.7 + 0.3) : 1
+      part.style.opacity = alpha
+    })
+  }
   if (!promise) return
   const fraction = motion ? clamp(y / h) : 0
   cinema.style.translate = '0 ' + fraction * 21 + '%'
   promise.style.translate = '0 ' + -fraction * 120 + 'px'
   promise.style.opacity = 1 - clamp(fraction * 1.85)
-  for (const { el, parts } of typography) {
-    const b = el.getBoundingClientRect()
-    const count = motion
-      ? clamp((0.99 * h - b.top) / (0.26 * h + b.height * 0.38)) * parts.length
-      : parts.length
-    for (let i = 0; i < parts.length; i++) {
-      const shade = i < count ? '' : '#888783'
-      if (shade !== parts[i].dataset.shade) {
-        parts[i].style.color = shade
-        parts[i].dataset.shade = shade
-      }
-    }
-  }
   const box = sequence.getBoundingClientRect()
   const narrow = w <= 740
   let i = 0
@@ -235,6 +249,29 @@ function layout() {
     if (!footage.dataset.first) footage.dataset.first = footage.dataset.src
     const file = [footage.dataset.first, footage.dataset.stay, footage.dataset.ocean][i]
     if (file && file !== footage.dataset.src) {
+      if (motion && !footage.paused && footage.readyState >= 2) {
+        // Keep the outgoing frame until the new clip can paint.
+        const hold = document.createElement('canvas')
+        hold.className = 'outgoing'
+        hold.width = Math.min(1200, footage.videoWidth)
+        hold.height = Math.round((hold.width * footage.videoHeight) / footage.videoWidth)
+        hold.getContext('2d').drawImage(footage, 0, 0, hold.width, hold.height)
+        hold.style.transform = footage.style.transform
+        one('.outgoing', stage)?.remove()
+        footage.after(hold)
+        footage.addEventListener(
+          'loadeddata',
+          () => {
+            if (!hold.isConnected) return
+            hold.animate([{ opacity: 1 }, { opacity: 0 }], {
+              duration: 460,
+              easing: 'ease-out',
+            }).onfinish = () => hold.remove()
+          },
+          { once: true },
+        )
+        setTimeout(() => hold.remove(), 2600)
+      }
       footage.dataset.src = file
       if (watching.has(footage) && !reduced.matches && footage.dataset.state !== 'pause') {
         footage.src = file
@@ -250,9 +287,11 @@ function layout() {
     label.classList.add('changing')
     previousScene = i
   }
+  const introFrame = motion && w > 900 && h > 550 ? clamp(box.top / (h * 0.7)) : 0
+  stage.style.setProperty('--arrival', introFrame)
   if (motion && box.top < h && box.bottom > 0) {
     const shrink = clamp(box.top / h)
-    stage.style.transform = 'scale(' + (1 - 0.16 * shrink) + ')'
+    stage.style.transform = 'scale(' + (1 - 0.05 * shrink) + ')'
     one('video', stage).style.transform =
       'scale(' + (1.02 + 0.13 * clamp(-box.top / box.height)) + ')'
   } else stage.style.transform = ''
@@ -410,37 +449,304 @@ for (const link of all('.offer-list a')) {
   link.addEventListener('pointerenter', change)
   link.addEventListener('focus', change)
 }
-const filters = all('[data-filter]')
-function filterWork(filter) {
-  const total = one('[data-total]')
-  if (total)
-    total.textContent = all('.project-row').filter(
-      (a) => filter === 'all' || a.dataset.type === filter,
-    ).length
 
-  for (const button of filters)
-    button.setAttribute('aria-pressed', String(button.dataset.filter === filter))
-  for (const item of all('[data-type]'))
-    item.hidden = filter !== 'all' && item.dataset.type !== filter
-}
-for (const button of filters) button.onclick = () => filterWork(button.dataset.filter)
-if (location.hash === '#interface-studies' && filters.length) {
-  filterWork('concept')
-  one('.listing').scrollIntoView()
-}
-const search = one('#search')
-if (search) {
-  const links = all('.library .guide-link')
-  const normal = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
-  const update = () => {
-    const term = normal(search.value)
-    for (const row of links)
-      row.hidden = !normal(row.textContent + ' ' + row.dataset.topic).includes(term)
-    one('#empty').hidden = links.some((row) => !row.hidden)
+// Full-page filters use a draft selection. Escape cancels pending edits.
+const sorting = one('.sorting')
+if (sorting) {
+  const open = one('.open-filters')
+  const reset = one('.reset-filter')
+  const apply = one('.apply-filter')
+  const rows = all('.project-row')
+  const more = one('.show-projects')
+  const count = one('[data-filter-count]')
+  const controls = all('[data-filter],[data-discipline]', sorting)
+  let applied = [],
+    draft = [],
+    limit = 12
+  const base = one('[data-filter=all]')
+  function matches(row) {
+    const kind = draft.find((b) => b.dataset.filter)?.dataset.filter
+    const focuses = draft.filter((b) => b.dataset.discipline)
+    return (
+      (!kind || kind === row.dataset.type) &&
+      (!focuses.length ||
+        focuses.some((b) =>
+          row.dataset.focus.toLowerCase().includes(b.dataset.discipline.toLowerCase()),
+        ))
+    )
   }
-  search.oninput = update
-  window.addEventListener('pageshow', update)
+  function preview() {
+    controls.forEach((c) =>
+      c.setAttribute(
+        'aria-pressed',
+        String(c === base ? !draft.some((b) => b.dataset.filter) : draft.includes(c)),
+      ),
+    )
+    one('[data-matches]').textContent = ' (' + rows.filter(matches).length + ')'
+  }
+  function commit() {
+    applied = draft.slice()
+    const matchesList = rows.filter(matches)
+    count.textContent = applied.length
+    one('[data-total]').textContent = matchesList.length
+    let index = 0
+    for (const row of rows) {
+      row.hidden = !matches(row) || ++index > limit
+    }
+    more.hidden = matchesList.length <= limit
+    one('.featured-row').hidden = applied.length > 0
+  }
+  open.onclick = () => {
+    if (rows.length) {
+      draft = applied.slice()
+      preview()
+    }
+    sorting.showModal()
+    sorting.scrollTop = 0
+    syncClips()
+  }
+  sorting.onclose = syncClips
+  one('.dismiss', sorting).onclick = () => sorting.close()
+  if (rows.length) {
+    for (const button of controls)
+      button.onclick = () => {
+        if (button === base) draft = draft.filter((b) => !b.dataset.filter)
+        else if (draft.includes(button)) draft = draft.filter((b) => b !== button)
+        else {
+          if (button.dataset.filter) draft = draft.filter((b) => !b.dataset.filter)
+          draft.push(button)
+        }
+        preview()
+      }
+    reset.onclick = () => {
+      draft = []
+      preview()
+    }
+    apply.onclick = () => {
+      limit = draft.length ? rows.length : 12
+      commit()
+      sorting.close()
+      one('.index-bar').scrollIntoView({ block: 'start' })
+    }
+    more.onclick = () => {
+      const was = limit
+      limit += 12
+      commit()
+      rows[was]?.focus({ preventScroll: true })
+    }
+    if (location.hash === '#interface-studies') {
+      draft = [one('[data-filter=concept]')]
+      limit = rows.length
+      one('.listing').scrollIntoView()
+    }
+    commit()
+  } else {
+    const group = one('.topic-filter .current')
+    count.textContent = group === one('.topic-filter a') ? '0' : '1'
+    reset.onclick = () => one('.topic-filter a').click()
+    apply.onclick = () => {
+      sorting.close()
+      one('.library').scrollIntoView()
+    }
+    const now = new Date()
+    one('.issue time').dateTime = now.toISOString().slice(0, 10)
+    one('.issue time').textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(now)
+  }
 }
+const search = one('.library input#search')
+if (search) {
+  const links = all('.library .guide-link'),
+    more = one('.show-guides')
+  let limit = 8
+  const normalize = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+  const refresh = () => {
+    const term = normalize(search.value)
+    let n = 0
+    for (const row of links) {
+      const include = normalize(one('h3', row).textContent + ' ' + row.dataset.topic).includes(term)
+      row.hidden = !include || (++n > limit && !term)
+    }
+    one('#empty').hidden = !!n
+    more.hidden = !!term || n <= limit
+  }
+  search.oninput = refresh
+  more.onclick = () => {
+    const next = links[limit]
+    limit += 8
+    refresh()
+    next?.focus({ preventScroll: true })
+  }
+  window.addEventListener('pageshow', refresh)
+  refresh()
+}
+for (const arrow of all('[data-dir]')) {
+  arrow.onclick = () => {
+    const rail = arrow.parentElement.nextElementSibling
+    const step = rail.children[1]
+      ? rail.children[1].offsetLeft - rail.children[0].offsetLeft
+      : rail.clientWidth
+    const direction = Number(arrow.dataset.dir)
+    const max = rail.scrollWidth - rail.clientWidth
+    rail.scrollTo({
+      left:
+        direction < 0 && rail.scrollLeft < 1
+          ? max
+          : direction > 0 && rail.scrollLeft >= max - 1
+            ? 0
+            : rail.scrollLeft + step * direction,
+      behavior: reduced.matches ? 'instant' : 'smooth',
+    })
+  }
+}
+for (const copy of all('[data-copy]')) {
+  const label = copy.textContent
+  const url = copy.dataset.url
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(url)
+      copy.textContent = copy.dataset.done
+      setTimeout(() => (copy.textContent = label), 1800)
+    } catch {
+      window.prompt(label, url)
+    }
+  }
+  one('[data-share]', copy.parentElement).onclick = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url })
+      } catch (e) {
+        if (e.name !== 'AbortError') copy.click()
+      }
+    } else copy.click()
+  }
+}
+one('[data-top]').onclick = () => {
+  window.scrollTo({ top: 0 })
+  one('.mast .logo').focus({ preventScroll: true })
+}
+for (const faq of all('.questions details')) {
+  faq.addEventListener('toggle', () => {
+    if (faq.open && !reduced.matches)
+      one('p', faq).animate(
+        [
+          { opacity: 0, transform: 'translateY(-10px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 430, easing: 'ease-out' },
+      )
+  })
+}
+// An orthographic globe built from land samples. The screen position controls rotation.
+const planet = one('.planet')
+if (planet) {
+  const canvas = one('canvas', planet),
+    context = canvas.getContext('2d')
+  const toggle = one('.globe-toggle')
+  const pictures = all('img', planet)
+  const points = []
+  for (const [lat, n, ...pairs] of JSON.parse(canvas.dataset.land)) {
+    const phi = (lat * Math.PI) / 180
+    for (let i = 0; i < pairs.length; i += 2) {
+      for (let k = pairs[i]; k < pairs[i + 1]; k++) {
+        const a = ((k + (lat % 2) * 0.35) * 2 * Math.PI) / n - Math.PI
+        points.push([Math.sin(a) * Math.cos(phi), Math.sin(phi), Math.cos(a) * Math.cos(phi)])
+      }
+    }
+  }
+  let angle = 0,
+    drag = 0,
+    playing = !reduced.matches,
+    active = false,
+    frame = 0,
+    then = 0
+  function renderGlobe(t) {
+    frame = 0
+    if (!canvas.isConnected || !active || document.hidden) return
+    if (playing && t - then < 35) {
+      schedule()
+      return
+    }
+    if (playing) angle += Math.min(t - then, 80) * 0.00013
+    then = t
+    const rect = canvas.getBoundingClientRect()
+    const size = Math.min(1600, Math.round(rect.width * devicePixelRatio))
+    if (canvas.width !== size) canvas.height = canvas.width = size
+    const r = size * 0.49
+    const progress = clamp((innerHeight - rect.y) / (innerHeight + rect.height))
+    const spin = angle + drag - 0.5 + (reduced.matches ? 0 : (progress - 0.4) * 2.4)
+    const cs = Math.cos(spin),
+      sn = Math.sin(spin)
+    function project([x, y, z]) {
+      const depth = z * cs - x * sn
+      return [x * cs + z * sn, depth * 0.4 - y * 0.9165, depth * 0.9165 + y * 0.4]
+    }
+    context.setTransform(r, 0, 0, r, size / 2, size / 2)
+    context.clearRect(-2, -2, 4, 4)
+    context.fillStyle = '#082644'
+    for (const p of points) {
+      const [x, y, z] = project(p)
+      if (z < 0) continue
+      context.fillRect(x, y, 0.011, 0.011)
+    }
+    context.lineWidth = 0.0014
+    context.strokeStyle = '#0c2f51a0'
+    let prev
+    pictures.forEach((img, i) => {
+      const a = i * 1.27 - 0.77,
+        lat = [0.68, -0.27, 0.49, -0.51, 0.28][i]
+      const loc = project([Math.sin(a) * Math.cos(lat), Math.sin(lat), Math.cos(a) * Math.cos(lat)])
+      const [x, y, z] = loc
+      img.style.transform = 'translate(-50%,-50%) scale(' + (z < -0.15 ? 0.47 : 0.78 + 0.36 * z) + ')'
+      img.style.left = 50 + x * 49 + '%'
+      img.style.top = 50 + y * 49 + '%'
+      img.style.opacity = clamp((z + 0.28) * 4)
+      if (prev && prev[2] > -0.18 && z > -0.18) {
+        context.beginPath()
+        context.moveTo(prev[0], prev[1])
+        context.quadraticCurveTo((x + prev[0]) * 0.61, (y + prev[1]) * 0.61, x, y)
+        context.stroke()
+      }
+      prev = loc
+    })
+    if (playing) schedule()
+  }
+  function schedule() {
+    if (!frame && active) frame = requestAnimationFrame(renderGlobe)
+  }
+  const setPlaying = (v) => {
+    playing = v
+    toggle.textContent = playing ? toggle.dataset.pause : toggle.dataset.play
+    schedule()
+  }
+  toggle.onclick = () => setPlaying(!playing)
+  setPlaying(playing)
+  let start
+  canvas.onpointerdown = (e) => {
+    start = e.clientX
+    canvas.setPointerCapture(e.pointerId)
+  }
+  canvas.onpointermove = (e) => {
+    if (canvas.hasPointerCapture(e.pointerId)) {
+      drag += (e.clientX - start) * 0.006
+      start = e.clientX
+      schedule()
+    }
+  }
+  new IntersectionObserver((entries) => {
+    active = entries[0].isIntersecting
+    schedule()
+  }).observe(planet)
+  document.addEventListener('visibilitychange', schedule)
+  reduced.addEventListener('change', () => setPlaying(!reduced.matches))
+  window.addEventListener('resize', schedule)
+  window.addEventListener('scroll', schedule, { passive: true })
+}
+
 // Split the pill and two end caps so the pointer stays on the same link during the exchange.
 for (const button of all('.button:not(.pause-scene, .openfilm, .fineprint .button)')) {
   const label = document.createElement('span')
@@ -471,7 +777,7 @@ if ('IntersectionObserver' in window && strokeTargets.length) {
 }
 
 // A small, shared, non-interactive preview follows the pointer across the index.
-const entries = all('.journal-row, .project-row')
+const entries = all('.reading-list .journal-row, .project-row, .related .journal-row')
 if (entries.length) {
   const preview = document.createElement('div')
   preview.className = 'cursor-photo'
@@ -530,6 +836,10 @@ if (entries.length) {
   window.addEventListener('blur', clear)
 }
 
+const cutaway = one('.cutaway')
+const washes = one('.case-page,.agency-page,.contact-page,.topic-page')
+const heroVideo = one('.solution-film .loop')
+const portraits = all('.story-photo,.service-image,.story-media,.tile .picture')
 const spreads = all('.spread')
 const expanding = all('.expand')
 const article = one('.article')
@@ -543,16 +853,47 @@ for (const item of all('.prose section, .prose > h2, .prose > blockquote')) {
   item.classList.add('passage')
 }
 function editorialMotion(h, motion) {
+  const y = Math.max(scrollY, 0)
+  if (washes) {
+    const returnColor = cutaway
+      ? 1 -
+        clamp(
+          Math.abs(cutaway.getBoundingClientRect().top + cutaway.offsetHeight / 2 - h / 2) /
+            (h * 0.81),
+        )
+      : 0
+    const mix = motion ? Math.min(1 - returnColor, clamp(y / (h * 0.93))) : 1
+    const hue = washes.classList.contains('case-page')
+      ? [255, 204, 204]
+      : washes.classList.contains('topic-page')
+        ? [222, 255, 149]
+        : washes.classList.contains('contact-page')
+          ? [255, 222, 174]
+          : [255, 185, 235]
+    const base = [234, 232, 228]
+    const color = hue.map((v, i) => Math.round(v + (base[i] - v) * mix))
+    washes.style.backgroundColor = 'rgb(' + color.join(',') + ')'
+  }
+  if (heroVideo)
+    heroVideo.style.transform = motion
+      ? 'translateY(' + Math.min(y, h) * 0.23 + 'px) scale(' + (1 + 0.12 * clamp(y / h)) + ')'
+      : ''
+  for (const shot of portraits) {
+    const rect = shot.getBoundingClientRect()
+    if (rect.bottom < 0 || rect.top > h) continue
+    const delta = motion ? clamp((h - rect.top) / (h + rect.height)) - 0.5 : 0
+    shot.style.setProperty('--drift', delta * 14 + '%')
+  }
   for (const strip of spreads) {
     const rect = strip.getBoundingClientRect()
-    const progress = motion ? clamp((h * 0.64 - rect.top) / (Math.min(h, rect.height) + h * 0.36)) : 0
+    const progress = motion ? clamp((h * 0.7 - rect.top) / (h * 0.98)) : 0
     strip.style.setProperty('--separation', progress)
   }
   for (const box of expanding) {
     const rect = box.getBoundingClientRect()
     const progress = motion ? clamp((rect.top - h * 0.04) / (h * 0.71)) : 0
     box.style.setProperty('--zoom', 1 + progress * 0.255)
-    box.style.setProperty('--inset', progress * 5 + '%')
+    box.style.setProperty('--inset', progress * (box.closest('.case-head,.article') ? 0 : 4) + '%')
   }
   if (article) {
     const read = one('.reading', article).getBoundingClientRect()
@@ -656,7 +997,35 @@ function onPageChange(event) {
       if (!['AbortError', 'InvalidStateError'].includes(error.name)) throw error
     })
   }
-  if (reduced.matches) animation.skipTransition()
+  if (reduced.matches) {
+    animation.skipTransition()
+    return
+  }
+  const out = event.type === 'pageswap'
+  const target = out ? event.activation?.entry?.url : window.navigation?.activation?.from?.url
+  if (!target) return
+  const other = new URL(target).pathname
+  const cover = one('.case-head .panorama,.article .panorama,.solution-film')
+  const link = all('main a').find(
+    (a) =>
+      a.pathname === other &&
+      a.getBoundingClientRect().top < innerHeight &&
+      a.getBoundingClientRect().bottom > 0 &&
+      one('.story-media,.story-photo,.picture,.service-image', a),
+  )
+  const media = link ? one('.story-media,.story-photo,.picture,.service-image', link) : cover
+  if (
+    media &&
+    media.getBoundingClientRect().top < innerHeight &&
+    media.getBoundingClientRect().bottom > 0
+  ) {
+    // Only pair gallery covers when moving between a listing and its detail.
+    const list = ['/work', '/', '/insights', '/services', '/about'].includes(other)
+    if (!link && !list) return
+    media.style.viewTransitionName = 'editorial-media'
+    const clean = () => media.style.removeProperty('view-transition-name')
+    animation.finished.then(clean, clean)
+  }
 }
 window.addEventListener('pageswap', onPageChange)
 window.addEventListener('pagereveal', onPageChange)

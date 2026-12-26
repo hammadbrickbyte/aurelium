@@ -13,6 +13,8 @@ Use Node.js 24 LTS or a newer supported Node.js version. The site has no package
 
 ## Offline review
 
+Open `index.html` from the extracted GitHub download in a modern browser. Keep `assets/` alongside it. This preview runs locally. Its form saves a project brief on the viewer’s device. Run `node offline.mjs --folder` to refresh the preview after changing source files.
+
 Run `npm run preview-file` from this folder with FFmpeg available to export a single-file preview. Open the resulting `Aurelium-Cinematic.html` in a browser. This portable version compresses the footage and photos, embeds the public pages and fonts, and lets reviewers download an enquiry as a text file. The online contact and scheduling buttons use the existing external sites and need connectivity. Use the Node server to handle enquiries. The offline file is for review only.
 
 ## Launch
@@ -27,6 +29,7 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 ## Edit the site
 
 - `src/copy.mjs` holds the core service pitches, portfolio order, text labels and timed film captions.
+- `src/land.mjs` contains latitude samples for the interactive globe. The data source is listed in CREDITS.md.
 - `src/motion.mjs` builds the hand-drawn headings, scroll cue, article covers and photographic layouts.
 - `src/pages.mjs` contains the page templates, metadata, forms and page assembly.
 - `src/stories.mjs` contains the homepage, menus, portfolio, project metrics and scroll chapters. The English case material is used on the international sites too. Four Aurelium write-ups have reported figures and six have illustrative figures. The library includes fifteen separate fictional concepts and one in-house build.
