@@ -85,7 +85,7 @@ test('Preview, media ranges and contact processing', async (t) => {
 test('Every entry in the source sitemaps has a page in this build', () => {
   const original = JSON.parse(readFileSync(new URL('source-paths.json', import.meta.url), 'utf8'))
   assert.equal(Object.keys(original).length, 374)
-  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/sitemap', '/cookie-policy', '/accessibility'].sort())
+  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
   for (const path of Object.keys(original)) {
     assert.equal(
       { services: 'services', work: 'work', insights: 'articles' }[pages[path].slug.split('/')[0]] ||
@@ -334,4 +334,21 @@ test('Policies, preference controls and service checks can be reached', () => {
       assert.ok(pages['/work/' + page.review.example], url)
     }
   }
+})
+
+test('The nine pricing options and enquiry links agree across all six languages', () => {
+  for (const prefix of ['', '/de', '/fr', '/ru', '/nl', '/it']) {
+    const html = render(prefix + '/pricing')
+    const contact = render(prefix + '/contact')
+    assert.deepEqual(html.match(/\$\d+/g), ['$125','$235','$395','$180','$325','$540','$110','$200','$325'])
+    const keys = [...html.matchAll(/href="([^"]*?)\/contact\?plan=([^"]+)"/g)]
+    assert.equal(new Set(keys.map(m=>m[2])).size, 9)
+    for (const [,locale,key] of keys) {
+      assert.equal(locale, prefix)
+      assert.ok(contact.includes(key), key)
+    }
+    assert.ok(/50\s*%/.test(html))
+    assert.ok(html.includes('id="terms"'))
+  }
+  assert.equal(render('/contact').match(/Get in touch/g)?.length, 1)
 })

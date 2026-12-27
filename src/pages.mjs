@@ -1,3 +1,4 @@
+import { addPricing, pricingPage, pricingLabel, planChoices } from './pricing.mjs'
 import { browserChoices, addPolicies, noticePage } from './policies.mjs'
 import { cardTitle, scrollCue, ring, headline, cover, gallery } from './motion.mjs'
 import { studio, serviceFilms } from './stories.mjs'
@@ -13,6 +14,7 @@ export const pages = Object.assign(
   ),
 )
 addPolicies(pages)
+addPricing(pages)
 Object.assign(pages['/'], {
   title: 'SEO, GEO, Content and Web Development | Aurelium Studio',
   desc: 'Visitors leaving without getting in touch? Aurelium Studio helps customers find you on Google and in AI search, understand your offer and make an enquiry.',
@@ -121,6 +123,7 @@ export function render(route) {
     projects,
     concept,
     projectType,
+    pricing:pricingLabel(lang),
     origin,
   })
   const login = tag('https://auth.aureliumstudio.com/internal/login', 'Login', 'login-link')
@@ -132,7 +135,7 @@ export function render(route) {
     nl: 'Kies je taal', it: 'Scegli la lingua', ru: 'Выбрать язык',
   }[lang]
   const footer = `<footer class="site-end"><div class="wide">
- <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('contact', en ? 'Connect' : L.contact, '')}${login}</nav>
+ <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('pricing', pricingLabel(lang), '')}${go('contact', en ? 'Connect' : L.contact, '')}${login}</nav>
  <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${tag('/cookie-policy',browser.policy)}<button type="button" data-preferences>${browser.settings}</button>${tag('/editorial-policy', 'Editorial policy') + tag('/accessibility', 'Accessibility') + tag('/sitemap', 'Sitemap')}</div>
  <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
  <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© 2027</span>${logo}</div></div></footer>`
@@ -341,11 +344,13 @@ export function render(route) {
     const d = page.review
     if (!d) return ''
     const project = pages['/work/' + d.example]
+    const rateId = {seo:'seo-geo', 'web-development':'web', 'content-creation':'content'}[slug.split('/')[1]]
     return `<section class="brief-check wide"><div><p class="topic">${reviewLabels[0]}</p>
       <h2 data-words>${esc(d.title)}</h2></div><div>
       <h3>${reviewLabels[1]}</h3><p>${esc(d.bring)}</p>
       <h3>${reviewLabels[2]}</h3><p>${esc(d.accept)}</p>
-      ${tag('/work/' + d.example,!en ? reviewLabels[3] : project.study ? 'Try the ' + project.label.toLowerCase().replace(/^(a |an )/,'') + ' prototype' : 'See the website checks','button button-outline')}</div></section>`
+      ${tag('/work/' + d.example,!en ? reviewLabels[3] : project.study ? 'Try the ' + project.label.toLowerCase().replace(/^(a |an )/,'') + ' prototype' : 'See the website checks','button button-outline')}
+      ${tag(href('pricing') + '#' + rateId,pricingLabel(lang),'rate-link')}</div></section>`
   }
   const agreement = () => en ? section('Before you commit.', rows([
     ['A first conversation','Bring one page and a customer question. A free 30-minute call is enough to decide whether a small edit, an audit or a build is the right next step.'],
@@ -505,17 +510,11 @@ export function render(route) {
 
   function enquiry() {
     const data = pages[href('contact')]
-    const title = en
-      ? slug
-        ? `Tell us what <span class="serif">${ring('you')} need.</span>`
-        : `What’s your ${ring('next')} project?`
-      : headline(esc(data.name))
-    const hero = slug
-      ? `<header class="contact-hero wide"><div class="question-line"><p class="topic">${en ? 'Connect' : L.contact}</p><h1>${title}</h1></div>${tag('#contact', en ? 'Get in touch' : L.start, 'button')}</header>`
-      : ''
+    const title = en ? `Tell us what <span class="serif">${ring('you')} need.</span>` : headline(esc(data.name))
+    const hero = `<header class="contact-hero wide"><div class="question-line"><p class="topic">${en ? 'Connect' : L.contact}</p><h1>${title}</h1></div>${tag('#contact', en ? 'Get in touch' : L.start, 'button')}</header>`
     return (
       hero +
-      `<div class="wrap enquiry"><div id="booking" data-reveal>${!slug ? `<h2>${title}</h2>` : en ? '<h2>Get in touch.</h2>' : ''}
+      `<div class="wrap enquiry"><div id="booking" data-reveal><div class="chosen-plan" hidden data-plans="${esc(JSON.stringify(planChoices(lang)))}"><strong></strong>${go('pricing',pricingLabel(lang),'')}</div>
    <p>${esc(en ? 'Tell us what you want your website to do better. We’ll reply with a starting point and what we’d need to quote for the work.' : data.lead)}</p>
    <div class="booking">${book('button button-outline')}<p>${esc(en ? 'Prefer a conversation? Choose a time for a free 30-minute call.' : data.booking)}</p></div></div>
    <div id="contact">${briefForm(false)}</div></div>`
@@ -550,12 +549,13 @@ export function render(route) {
   }
   function main() {
     if (!slug) return experience.home() + cta()
+    if (slug === 'pricing') return pricingPage(lang, href, ring)
     if (slug === 'about') return about()
     if (slug === 'contact') return enquiry() + selected() + exploreServices()
     if (slug === 'services')
       return (
         `<section class="agency-hero"><div class="question-line"><p class="topic">${L.services}</p><h1>${en ? `Start with the problem <span class="serif">${ring('you')} want to solve.</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><p data-reveal>${en ? 'Do the right people find you? Can they see why you’re a good fit? Is it easy to get in touch? We start with the question that’s costing you business.' : esc(page.lead)}</p></div>` +
-        directory() + agreement() +
+        directory() + `<div class="wrap compare-link">${go('pricing', pricingLabel(lang),'button')}</div>` + agreement() +
         (en ? faqSection() : '')
       )
     if (slug === 'work') return experience.portfolio()

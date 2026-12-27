@@ -71,7 +71,7 @@ export function noticePage(slug, ring) {
 const words = {
   "en": [
     "Cookie settings",
-    "We use essential storage to remember your choice. With permission, we can also remember your video preferences. No analytics or advertising cookies.",
+    "We save your choice. Remembering video settings is optional.",
     "Essential only",
     "Allow preferences",
     "Cookie policy",
@@ -84,7 +84,7 @@ const words = {
   ],
   "de": [
     "Cookie-Einstellungen",
-    "Wir speichern Ihre Auswahl. Mit Ihrer Zustimmung merken wir uns auch die Videowiedergabe. Keine Analyse- oder Werbe-Cookies.",
+    "Wir speichern Ihre Auswahl. Die Videopräferenz ist optional.",
     "Nur notwendige",
     "Präferenzen erlauben",
     "Cookie-Richtlinie",
@@ -97,7 +97,7 @@ const words = {
   ],
   "it": [
     "Impostazioni cookie",
-    "Salviamo la tua scelta. Con il tuo consenso ricordiamo anche le preferenze video. Nessun cookie di analisi o pubblicità.",
+    "Salviamo la tua scelta. Ricordare le impostazioni video è facoltativo.",
     "Solo essenziali",
     "Consenti preferenze",
     "Informativa sui cookie",
@@ -110,7 +110,7 @@ const words = {
   ],
   "nl": [
     "Cookie-instellingen",
-    "We bewaren je keuze. Met toestemming onthouden we ook je videovoorkeur. Geen analyse- of advertentiecookies.",
+    "We bewaren je keuze. Je videovoorkeur opslaan is optioneel.",
     "Alleen noodzakelijk",
     "Voorkeuren toestaan",
     "Cookiebeleid",
@@ -123,7 +123,7 @@ const words = {
   ],
   "fr": [
     "Paramètres des cookies",
-    "Nous conservons votre choix. Avec votre accord, nous mémorisons aussi la lecture vidéo. Aucun cookie publicitaire ou de mesure d’audience.",
+    "Nous gardons votre choix. Mémoriser la lecture vidéo est facultatif.",
     "Essentiels uniquement",
     "Accepter les préférences",
     "Politique de cookies",
@@ -136,7 +136,7 @@ const words = {
   ],
   "ru": [
     "Настройки cookie",
-    "Мы сохраняем ваш выбор, а с разрешения — настройки видео. Мы не используем рекламные или аналитические cookie.",
+    "Мы сохраняем ваш выбор. Запоминать настройки видео необязательно.",
     "Только необходимые",
     "Разрешить настройки",
     "Политика cookie",

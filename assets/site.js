@@ -1194,8 +1194,17 @@ const form = one('#project')
 if (form) {
   const submit = one('[type=submit]', form),
     alert = one('[role=alert]', form)
-  const selected = new URLSearchParams(location.search).get('service')
-  for (const input of all('[name=service]', form)) if (input.value === selected) input.checked = true
+  const params = new URLSearchParams(location.search)
+  const summary = one('[data-plans]')
+  const plan = summary && JSON.parse(summary.dataset.plans).find(p => p.key === params.get('plan'))
+  const services = plan?.services ?? [params.get('service')]
+  for (const input of all('[name=service]', form)) if (services.includes(input.value)) input.checked = true
+  if (plan) {
+    summary.hidden = false
+    one('strong', summary).textContent = plan.text
+    const message = one('textarea[name=project]', form)
+    if (!message.value) message.value = plan.text + '\n'
+  }
   const chat = form.closest('.contact-choices')
   if (chat) {
     for (const input of all(':scope > label input', form)) input.placeholder = ' '

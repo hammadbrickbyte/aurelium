@@ -1,6 +1,6 @@
 # Aurelium Studio
 
-The rebuilt marketing site uses server-rendered HTML, local fonts, responsive video and a small Node.js contact service. All 374 URLs from the original public XML sitemaps are represented, plus a human-readable site map, cookie policy and accessibility statement. The public website is separate from the original private client workspace.
+The rebuilt marketing site uses server-rendered HTML, local fonts, responsive video and a small Node.js contact service. All 374 URLs from the original public XML sitemaps are represented, plus a human-readable site map, cookie policy, accessibility statement and pricing in six languages. The public website is separate from the original private client workspace.
 
 ## Run locally
 
@@ -30,6 +30,7 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 
 - `src/copy.mjs` holds the core service pitches, portfolio order, text labels and timed film captions.
 - `src/motion.mjs` builds the hand-drawn headings, scroll cue, article covers and photographic layouts.
+- `src/pricing.mjs` contains the nine packages, payment terms and contact form summaries. Prices are in US dollars.
 - `src/policies.mjs` contains the notices and preference controls. No analytics or advertising tag is installed. Verify the operator details, applicable law, storage periods, hosting logs and any enabled webhook with the site owner before production use.
 - `src/pages.mjs` contains the page templates, metadata, forms and page assembly.
 - `src/stories.mjs` contains the homepage, menus, portfolio and scroll chapters. The English portfolio has one studio rebuild, 15 working in-house studies with illustrative data and 10 sample briefs. No client performance claims are made.

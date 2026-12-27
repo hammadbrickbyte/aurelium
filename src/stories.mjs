@@ -142,6 +142,7 @@ export function studio({
   projects,
   concept,
   projectType,
+  pricing,
   origin,
   guideRow,
   panel,
@@ -189,6 +190,7 @@ export function studio({
     return (
       flat(navGroups, group) +
       go('work', L.work, '') +
+      go('pricing', pricing, '') +
       group(
         [
           en ? 'About us' : L.about,
@@ -393,9 +395,9 @@ export function studio({
         ['Insights pages', 'articles'],
       ],
       ([a, v]) =>
-        `<p class="comparison-row"><span>${a}</span><span>${Object.values(pages).filter((p) => !['sitemap','cookie-policy','accessibility'].includes(p.slug) && ({ services: 'services', work: 'work', insights: 'articles' }[p.slug.split('/')[0]] || 'core') === v).length}</span>${tag(origin + '/sitemap-' + v + '.xml', 'Source', 'button button-outline')}</p>`,
+        `<p class="comparison-row"><span>${a}</span><span>${Object.values(pages).filter((p) => !['sitemap','cookie-policy','accessibility','pricing'].includes(p.slug) && ({ services: 'services', work: 'work', insights: 'articles' }[p.slug.split('/')[0]] || 'core') === v).length}</span>${tag(origin + '/sitemap-' + v + '.xml', 'Source', 'button button-outline')}</p>`,
     )}
-    <small>These counts cover the original addresses. The new site map, cookie policy and accessibility statement are additional pages.</small></div></section>`
+    <small>These counts cover the original addresses. The new site map, pricing pages, cookie policy and accessibility statement are additional pages.</small></div></section>`
   }
   return { home, invitation, process, nav, loop, portfolio, evidence, film }
 }

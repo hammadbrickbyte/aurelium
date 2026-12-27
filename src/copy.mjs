@@ -274,7 +274,7 @@ export const faq = [
   ],
   [
     'How much does a project cost?',
-    'The scope depends on how many pages, markets and integrations are involved. After the free call, we’ll describe the work, timing and price so you can decide before committing.',
+    'Web development starts at $180 per project. Monthly plans start at $125 for SEO + GEO and $110 for content creation. We’ll confirm the scope and any separate costs before you commit.',
   ],
   [
     'Do you work with other agencies?',
