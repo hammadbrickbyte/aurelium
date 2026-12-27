@@ -1,5 +1,5 @@
 import { cover, cardTitle, ring, headline, scrollCue } from './motion.mjs'
-import { clients, casesFor, caseSummary } from './client-work.mjs'
+import { clients as originals, casesFor, caseSummary } from './client-work.mjs'
 import { services } from './copy.mjs'
 
 const translated = {
@@ -114,6 +114,8 @@ export function studio({
   guideRow,
 }) {
   const t = translated[lang]
+  const localProject = d => pages[href(d.slug)]
+  const clients = originals.map(localProject)
   function nav() {
     const navGroups = [
       [
@@ -157,7 +159,7 @@ export function studio({
           en ? 'About us' : L.about,
           [
             ['about', en ? 'Our studio' : L.about],
-            ...(en ? [['editorial-policy', 'Editorial policy']] : []),
+            ['editorial-policy',pages[href('editorial-policy')].name],
             ['contact', L.contact],
           ],
         ],
@@ -211,7 +213,7 @@ export function studio({
     return `<section class="opening reel" aria-label="${L.studioFilm}">
      <div class="cinema"><video class="trailer" aria-hidden="true" playsinline muted loop preload="none" poster="/assets/studio-open.webp" data-poster="/assets/studio-vertical.webp" data-src="/assets/trailer.mp4" data-mobile="/assets/preview.mp4"></video></div>
      <div class="promise"><h1><span class="firstline"><span class="topic">${t[0]}</span> <span class="line-clip"><span>${esc(t[1])}</span></span></span> <span class="line-clip"><span>${esc(t[2])}</span></span></h1>
-      ${en ? '<p class="hero-summary">We check how people find your business in Google and AI search, write the pages they need and build websites that make it easy to get in touch.</p>' : ''}
+      ${en ? '<p class="hero-summary">We check how people find your business in Google and AI search, write the pages they need and build websites that make it easy to get in touch.</p>' : `<p class="hero-summary">${esc(pages[href('')].lead)}</p>`}
       <div class="ctas">${contact(en ? 'Let’s connect' : t[3])}${go('work', t[4])}</div>
      </div>
      ${scrollCue(L.services)}
@@ -243,8 +245,8 @@ export function studio({
         <div class="studio-frame">
           <div class="studio-mark">
             <div class="studio-type" aria-hidden="true">
-              <span>how we work how we <b>w</b></span>
-              <span><b>rk</b> how we work how we work</span>
+              ${en ? `<span>how we work how we <b>w</b></span>
+              <span><b>rk</b> how we work how we work</span>` : `<span>${title} · ${title}</span><span>${title} · ${title}</span>`}
             </div>
             <button class="studio-play" aria-label="${watch} · ${title} · 00:18" aria-haspopup="dialog" aria-controls="studio-player">
               <img loading="lazy" src="/assets/director.webp" alt="" width="768" height="768">
@@ -303,18 +305,18 @@ export function studio({
     'work/dannijopro-seo-audit': auditText,
   }
   function clientWork() {
-    const featured = flat(clients, (d) => `<a class="story-tile client-tile" data-reveal href="/${d.slug}">
+    const featured = flat(clients, (d) => `<a class="story-tile client-tile" data-reveal href="${href(d.slug)}">
       <div class="story-media">${img(cover(d.slug))}</div>
       <p class="category">${category} <span aria-hidden="true">·</span> ${esc(d.clientName)}</p>
-      <h3 lang="en">${cardTitle(esc(d.label))}</h3><p class="outcome">${esc(excerpts[d.slug])}</p>
+      <h3>${cardTitle(esc(d.label))}</h3><p class="outcome">${esc(excerpts[d.slug])}</p>
     </a>`)
     const feedback = flat(clients, (d) => {
       const { quote, summary, photo, credit } = d.feedback
       return `<figure class="client-voice" data-reveal>
-        ${quote ? `<blockquote lang="en">“${esc(quote)}”</blockquote>` : `<p lang="en">${esc(summary)}</p>`}
-        <figcaption>${img(photo)}<div lang="en"><strong>${esc(d.clientName)}</strong>
+        ${quote ? `<blockquote>“${esc(quote)}”</blockquote>` : `<p>${esc(summary)}</p>`}
+        <figcaption>${img(photo)}<div><strong>${esc(d.clientName)}</strong>
           <span>${esc(d.label)}</span><small>${esc(credit.replace(d.label + ' · ', ''))}</small></div>
-          <a href="/${d.slug}" aria-label="${esc(read)} — ${esc(d.label)}">${read}</a>
+          <a href="${href(d.slug)}" aria-label="${esc(read)} — ${esc(d.label)}">${read}</a>
         </figcaption>
       </figure>`
     })
@@ -345,23 +347,23 @@ export function studio({
   }
   function quote(d) {
     const {quote, summary, credit} = d.feedback
-    return `<figure class="work-quote" lang="en">
+    return `<figure class="work-quote">
       ${quote ? `<blockquote>“${esc(quote)}”</blockquote>` : `<p>${esc(summary)}</p>`}
       <figcaption><strong>${esc(d.clientName)}</strong><span>${esc(credit.replace(d.label + ' · ', ''))}</span></figcaption>
     </figure>`
   }
   const summary = (d, slug) => en ? caseSummary(d, slug) : excerpts[d.slug]
   function linkedCases(slug, {featured = false, listing = false} = {}) {
-    const items = listing ? clients : casesFor(slug).slice(featured ? 1 : 0)
+    const items = listing ? clients : casesFor(slug).slice(featured ? 1 : 0).map(localProject)
     if (!items.length) return ''
     const heading = featured && en ? 'More client work' : L.selected
     return `<section class="wide client-list" id="${listing ? 'industry-case-studies' : 'related-work'}" aria-label="${esc(L.work)}">
       ${listing ? '' : `<div class="section-title"><h2 class="extended" data-words>${esc(heading)}</h2>${go('work',L.allWork)}</div>`}
       <div class="client-grid">${flat(items,d => `<article class="client-entry" data-reveal>
-        <a href="/${d.slug}" data-type="client">
+        <a href="${href(d.slug)}" data-type="client">
           <div class="story-media">${img(cover(d.slug),d.alt)}</div>
           <p class="category">${esc(category)}</p>
-          <h3 lang="en">${esc(d.label)}</h3>
+          <h3>${esc(d.label)}</h3>
           <p class="work-blurb">${esc(summary(d, slug))}</p>
           <span class="button button-outline">${esc(read)}</span>
         </a>
@@ -370,16 +372,16 @@ export function studio({
     </section>`
   }
   function serviceExample(slug) {
-    const [d] = casesFor(slug)
+    const [d] = casesFor(slug).map(localProject)
     return `<section class="wide showcase" id="client-story">
       <div><h2 class="extended" data-words>${esc(d.label)}</h2>
-        <a class="story-media" href="/${d.slug}" aria-label="${esc(read)} — ${esc(d.label)}">${img(cover(d.slug), d.alt)}</a>
+        <a class="story-media" href="${href(d.slug)}" aria-label="${esc(read)} — ${esc(d.label)}">${img(cover(d.slug), d.alt)}</a>
       </div>
       <div class="showcase-details"><div class="showcase-detail story-media" aria-hidden="true">${img(d.feedback.photo)}</div>
         <div class="showcase-copy"><p class="category">${esc(category)}</p>
           <h3>${esc(summary(d,slug))}</h3>
           ${quote(d)}
-          ${tag('/'+d.slug, read, 'button')}
+          ${tag(href(d.slug), read, 'button')}
         </div>
       </div>
     </section>`

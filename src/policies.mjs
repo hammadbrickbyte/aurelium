@@ -5,7 +5,7 @@ const notices = {
     lead: 'You can read our guides and case studies without giving us your name. Here’s what changes when you contact Aurelium Studio, book a call or save a preference.',
     sections: [
       ['Who handles your data', 'This notice covers the public Aurelium Studio website. Aurelium Studio handles project enquiries. The private sign-in area and the booking service have their own data flows. This notice only covers what happens on these public pages.'],
-      ['When you visit', 'Your browser sends a request for the page and its files. The host can see technical details such as your IP address, browser, requested address and request time. These details help deliver the site and investigate errors or abuse.', 'We serve our fonts, photographs and films with the website. The public pages do not load advertising pixels, analytics trackers or embedded booking calendars. The interactive work studies calculate results in your browser. Their inputs stay there.'],
+      ['When you visit', 'Your browser sends a request for the page and its files. The host can see technical details such as your IP address, browser, requested address and request time. These details help deliver the site and investigate errors or abuse.', 'We serve our fonts, photographs and films with the website. The public pages do not load advertising pixels, analytics trackers or embedded booking calendars.'],
       ['When you get in touch', 'The live enquiry form asks for your name, email address and project description. You may also give a company, service preferences and how you found us. The form includes the page you used. We use these details to understand the request, discuss a quote and follow up with you.', 'Please leave out passwords, financial records, patient information and confidential client files. A public page address and a short description are enough to start.', 'On the preview and in the downloaded site, Save brief creates a text file on your device. It sends nothing to the studio. Use Contact online to reach the live site.'],
       ['Why we use it', 'For people covered by UK or EU data protection rules, answering a request for a quote may be a step you ask us to take before entering a contract. We rely on our legitimate interests in answering other business enquiries and keeping the site secure. We ask for your permission before saving optional playback preferences. You can withdraw it in Cookie settings.'],
       ['Who else is involved', 'People handling an enquiry need its details. Hosting and technical providers may process data to run and support the site. If an enquiry integration is enabled, the application also forwards a copy to the configured service. We do not sell the information you enter or use the enquiry form to subscribe you to marketing.', 'Book a free call takes you to <a href="https://cal.com/privacy">Cal.com</a>. Once you follow the link, its service processes the details needed to arrange the meeting. Providers may handle information outside your country. Ask us about the provider and transfer arrangements relevant to your request.'],
@@ -71,7 +71,7 @@ export function noticePage(slug, ring) {
 const words = {
   "en": [
     "Cookie settings",
-    "We save your choice. Remembering video settings is optional.",
+    "We save your choice for 180 days. May we also remember your video settings?",
     "Essential only",
     "Allow preferences",
     "Cookie policy",
@@ -150,18 +150,19 @@ const words = {
 }
 export function browserChoices(lang) {
   const [settings, description, essential, allow, policy, save, remember, autoplay, close, skip, note] = words[lang]
+  const policyUrl = (lang==='en' ? '' : '/' + lang) + '/cookie-policy'
   return {
     settings, policy, skip,
     html: `<section class="choice-bar" aria-label="${settings}" hidden>
-      <p>${description} <a href="/cookie-policy">${policy}</a></p>
-      <div><button type="button" data-preferences>${settings}</button><button type="button" data-essential>${essential}</button><button type="button" data-allow>${allow}</button></div>
+      <p>${description}<span><a href="${policyUrl}">${policy}</a><button type="button" data-preferences>${settings}</button></span></p>
+      <div><button type="button" data-essential>${essential}</button><button type="button" data-allow>${allow}</button></div>
     </section>
     <dialog class="choice-box" aria-labelledby="choice-heading">
       <button type="button" data-dismiss aria-label="${close}">×</button>
       <h2 id="choice-heading">${settings}</h2><p>${note}</p>
       <label><input type="checkbox" data-playback>${autoplay}</label>
       <label><input type="checkbox" data-remember>${remember}</label>
-      <div><button type="button" data-store>${save}</button><a href="/cookie-policy">${policy}</a></div>
+      <div><button type="button" data-store>${save}</button><a href="${policyUrl}">${policy}</a></div>
     </dialog>`,
   }
 }

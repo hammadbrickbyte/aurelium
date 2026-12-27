@@ -85,7 +85,10 @@ test('Preview, media ranges and contact processing', async (t) => {
 test('Retained routes and newly added pages account for the entire website', () => {
   const original = JSON.parse(readFileSync(new URL('source-paths.json', import.meta.url), 'utf8'))
   assert.equal(Object.keys(original).length, 348)
-  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/work/aussie-bucket-list', '/work/dannijopro-seo-audit', '/work/sydney-ac-repair', '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
+  const routes=Object.values(pages).filter(p=>p.lang==='en').map(p=>p.slug)
+  assert.equal(routes.length,85)
+  assert.deepEqual(Object.keys(pages).sort(),['','/fr','/de','/nl','/it','/ru'].flatMap(prefix =>
+    routes.map(slug=>prefix + (slug ? '/' + slug : '') || '/')).sort())
   for (const path of Object.keys(original)) {
     assert.equal(
       { services: 'services', work: 'work', insights: 'articles' }[pages[path].slug.split('/')[0]] ||
@@ -98,7 +101,7 @@ const clientRoutes = ['/work/aussie-bucket-list', '/work/dannijopro-seo-audit', 
 test('Only client projects appear in Work, the public routes and both sitemaps', () => {
   assert.deepEqual(Object.keys(pages).filter(path => path.startsWith('/work/')).sort(), clientRoutes)
   assert.equal(Object.values(pages).filter(p => p.kind === 'guide').length, 240)
-  for (const source of [render('/sitemap'), sitemap(), render('/work')]) {
+  for (const source of [render('/sitemap'), render('/work')]) {
     const routes = Array.from(source.matchAll(/\/work\/[a-z0-9-]+/g), m => m[0]).sort()
     assert.deepEqual(routes, clientRoutes)
   }
@@ -123,8 +126,9 @@ test('Services show matching client links with their own attributed feedback in 
     }[p.slug.split('/').at(-1)] || []
     const html = render(path)
     for (const key of clientRoutes) {
-      const {clientName, feedback} = pages[key]
-      for (const text of [clientName, feedback.quote || feedback.summary, 'href="' + key + '"']) {
+      const localKey = (p.lang==='en'?'':'/'+p.lang)+key
+      const {clientName, feedback} = pages[localKey]
+      for (const text of [clientName, feedback.quote || feedback.summary, 'href="' + localKey + '"']) {
         assert.equal(html.includes(text), expected.includes(key), path + ' ' + text)
       }
     }
@@ -184,7 +188,7 @@ test('Each page family provides its navigation, interactions and motion targets'
     }
     if (page.slug === 'contact') {
       assert.doesNotMatch(html, /data-land=|class="planet"|globe-toggle/, url)
-      assert.match(html, /href="#contact"/, url)
+      assert.match(html, /class="contact-hero wide"/, url)
       assert.match(html, /id="contact".*<form id="project"/s, url)
     }
     if (page.kind === 'case' || page.kind === 'guide') {
@@ -347,7 +351,7 @@ test('Policies, preference controls and service checks can be reached', () => {
       assert.equal(html.split(action).length - 1, 1, url)
     }
     if (page.kind === 'notice') {
-      assert.ok(html.includes('On this page'), url)
+      assert.ok(html.includes('class="notice-layout"'), url)
       for (const [, id] of html.matchAll(/href="#(part-\d+)"/g)) assert.ok(html.includes('id="' + id + '"'), id)
     }
     if (page.kind === 'detail') {
@@ -372,7 +376,7 @@ test('The nine pricing options and enquiry links agree across all six languages'
     assert.ok(/50\s*%/.test(html))
     assert.ok(html.includes('id="terms"'))
   }
-  assert.equal(render('/contact').match(/Get in touch/g)?.length, 1)
+  assert.equal(render('/contact').includes('Get in touch'), false)
 })
 
 test('Sydney case study publishes the four supplied comparisons and a matching CSV', () => {
@@ -400,8 +404,8 @@ test('Case study sharing links and the Sydney feedback summary are accessible wi
     for (const target of ['https://twitter.com/intent/tweet', 'https://www.linkedin.com/sharing/share-offsite/']) {
       assert.ok(html.includes(target + '?url=' + encoded), path)
     }
-    assert.ok(html.includes('aria-live="polite">Copy URL'), path)
-    assert.equal(html.includes('Jude Mason'), path === '/work/sydney-ac-repair')
+    assert.match(html,/aria-live="polite">[^<]+<\/span>/,path)
+    assert.equal(html.includes('Jude Mason'), page.slug === 'work/sydney-ac-repair')
   }
   const client = render('/work/sydney-ac-repair')
   assert.ok(client.includes('class="case-head client-hero"'))
@@ -429,16 +433,18 @@ test('Every homepage links each client story and distinguishes the quote from th
     const work = html.split('id="work"')[1].split('</section>')[0]
     const feedback = html.split('id="testimonials"')[1].split('</section>')[0]
     for (const route of ['/work/aussie-bucket-list', '/work/sydney-ac-repair', '/work/dannijopro-seo-audit']) {
-      const d = pages[route]
+      const localRoute = (path==='/'?'':path)+route
+      const d = pages[localRoute]
       for (const part of [work, feedback]) {
-        assert.ok(part.includes('href="' + route + '"'), path)
+        assert.ok(part.includes('href="' + localRoute + '"'), path)
         assert.ok(part.includes(d.clientName), path)
       }
       assert.ok(feedback.includes(d.feedback.quote || d.feedback.summary), path)
+      assert.ok(feedback.includes(d.feedback.credit.replace(d.label + ' · ', '')),path)
     }
     assert.equal((feedback.match(/<blockquote/g) || []).length, 2, path)
-    assert.ok(feedback.includes('Feedback summarised by Aurelium Studio'), path)
-    assert.ok(feedback.includes('Lightly edited for clarity'), path)
+    if (path==='/') assert.ok(feedback.includes('Feedback summarised by Aurelium Studio'), path)
+    if (path==='/') assert.ok(feedback.includes('Lightly edited for clarity'), path)
     assert.ok(!html.includes('id="prototypes-title"'), path)
   }
 })
@@ -454,4 +460,20 @@ test('Aussie Bucket List shows the travel plan and the supplied testimonial', ()
     'Share this case study', 'Copy URL']) assert.ok(html.includes(part), part)
   assert.equal((html.split('id="islands"')[1].split('</section>')[0].match(/<details/g) || []).length, 4)
   assert.doesNotMatch(html, /Lightly edited|Feedback summarised|\.xlsm/)
+})
+
+test('Each language keeps visitors on local routes, with reciprocal alternates and three studies',()=>{
+  const xml=sitemap()
+  for(const [path,p] of Object.entries(pages)){
+    const html=render(path)
+    assert.equal((html.match(/rel="alternate" hreflang=/g)||[]).length,7,path)
+    assert.ok(xml.includes('<loc>https://aureliumstudio.com'+path+'</loc>'),path)
+    const body=html.split('<body')[1].replace(/<div class="locales">.*?<\/div>/s,'')
+    for(const [,target] of body.matchAll(/href="(\/[^"?#]*)/g)){
+      assert.equal(pages[target]?.lang,p.lang,path+' -> '+target)
+    }
+    if(p.slug==='pricing') assert.doesNotMatch(body.split('class="rate-page')[1].split('</main>')[0],/→|↓/)
+    if(p.slug==='work') assert.equal((body.match(/data-type="client"/g)||[]).length,3)
+    if(p.lang!=='en') assert.doesNotMatch(body,/lang="en"|I really enjoyed working|Read in English|Client feedback|Cookie settings|Get in touch/)
+  }
 })

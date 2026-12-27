@@ -73,13 +73,30 @@ export function addPricing(pages) {
     }
   }
 }
+const plans = {
+  en:['Growth','Business','Premium','Professional','Online store','3-month total'],
+  fr:['Croissance','Entreprise','Premium','Pro','Boutique en ligne','Total sur 3 mois'],
+  de:['Wachstum','Business','Premium','Profi','Onlineshop','Gesamt für 3 Monate'],
+  it:['Crescita','Impresa','Premium','Professionale','Negozio online','Totale per 3 mesi'],
+  nl:['Groei','Zakelijk','Premium','Professioneel','Webwinkel','Totaal voor 3 maanden'],
+  ru:['Рост','Бизнес','Премиум','Профи','Интернет-магазин','Итого за 3 месяца'],
+}
+const guidance = {
+  en:'Choose a plan to discuss it with us. You’ll see the scope and fees before you commit.',
+  fr:'Sélectionnez une formule pour en discuter. Nous précisons les prestations et le tarif avant votre accord.',
+  de:'Wählen Sie ein Paket für Ihre Anfrage. Umfang und Kosten klären wir vor der Beauftragung.',
+  it:'Scegli un piano per parlarne con noi. Concordiamo attività e costi prima della conferma.',
+  nl:'Kies een pakket voor je aanvraag. We bespreken de inhoud en kosten voordat je akkoord gaat.',
+  ru:'Выберите пакет для обсуждения. До начала работы мы согласуем состав услуг и стоимость.',
+}
+const displayName = (lang,group,i) => plans[lang][group.id==='web' ? [1,3,4][i] : i]
 const planKey = (group, i) => group.id + '-' + group.names[i].toLowerCase().replace(' ', '-')
 export function planChoices(lang) {
   const t = copy[lang]
   return groups.flatMap((group,g) => group.names.map((name,i) => {
     const amount = '$' + group.prices[i]
     const price = g === 1 ? t.from + ' ' + amount + ' · ' + t.once : amount + ' · ' + t.month
-    return { key:planKey(group,i), services:group.services, text:headings(t)[g] + ' — ' + name + ' · ' + price }
+    return { key:planKey(group,i), services:group.services, text:headings(t)[g] + ' — ' + displayName(lang,group,i) + ' · ' + price }
   }))
 }
 export function pricingPage(lang, href, ring) {
@@ -91,30 +108,31 @@ export function pricingPage(lang, href, ring) {
     [[12,16,24],[3,5,8],['—',4,8]],
   ]
   const rowLabels = [t.seo, [t.included], t.posts]
-  const jump = (id, name) => `<a href="#${id}">${name}<span aria-hidden="true">↓</span></a>`
+  const jump = (id, name) => `<a href="#${id}">${name}</a>`
   function pick(group,g,i) {
-    const label = [t.select,names[g],group.names[i]].join(' ')
-    return `<a class="rate-pick" href="${href('contact')}?plan=${planKey(group,i)}" aria-label="${label}">${t.select}<span aria-hidden="true">→</span></a>`
+    const label = [t.select,names[g],displayName(lang,group,i)].join(' ')
+    return `<a class="rate-pick" href="${href('contact')}?plan=${planKey(group,i)}" aria-label="${label}">${t.select}</a>`
   }
   function section(group,g) {
     const cycle = g===1 ? t.once : t.month
     if (g === 1) return `<section class="rate-group rate-web" id="web" aria-labelledby="title-web">
       <header><h2 id="title-web">${t.web}</h2><p>${cycle} · USD</p></header>
-      <div class="rate-sites">${group.names.map((name,i)=>`<div><h3>${name}</h3>
+      <div class="rate-sites">${group.names.map((name,i)=>`<div><h3>${displayName(lang,group,i)}</h3>
         <p><small>${t.from} </small>$${group.prices[i]}</p>${values[g][0][i]}${pick(group,g,i)}</div>`).join('')}</div>
     </section>`
     return `<section class="rate-group rate-${group.id}" id="${group.id}" aria-labelledby="title-${group.id}">
       <header><h2 id="title-${group.id}">${names[g]}</h2><p>${cycle}${g===0?' · '+t.minimum:''}</p></header>
       <table aria-labelledby="title-${group.id}">
-        <thead><tr><th scope="col">USD</th>${group.names.map((name,i)=>`<th scope="col">${name}<span>$${group.prices[i]}</span></th>`).join('')}</tr></thead>
-        <tbody>${values[g].map((cells,j)=>`<tr><th scope="row">${rowLabels[g][j]}</th>${cells.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody>
-        <tfoot><tr><td></td>${group.names.map((name,i)=>`<td><small aria-hidden="true">${name}</small>${pick(group,g,i)}</td>`).join('')}</tr></tfoot>
+        <thead><tr><th scope="col">USD</th>${group.names.map((name,i)=>`<th scope="col">${displayName(lang,group,i)}<span>$${group.prices[i]}</span></th>`).join('')}</tr></thead>
+        <tbody>${values[g].map((cells,j)=>`<tr><th scope="row">${rowLabels[g][j]}</th>${cells.map(cell=>`<td>${cell}</td>`).join('')}</tr>`).join('')}${g===0 ? `<tr class="rate-total"><th scope="row">${plans[lang][5]}</th>${group.prices.map(price=>`<td>${price*3} USD</td>`).join('')}</tr>` : ''}</tbody>
+        <tfoot><tr><td></td>${group.names.map((name,i)=>`<td><small aria-hidden="true">${displayName(lang,group,i)}</small>${pick(group,g,i)}</td>`).join('')}</tr></tfoot>
       </table></section>`
   }
   return `<div class="rate-page wide">
     <header class="rate-title"><h1>${ring(t.name)}</h1>
       <nav aria-label="${t.name}">${groups.map((group,i)=>jump(group.id,names[i])).join('')}${jump('terms',t.terms)}</nav>
     </header>
+    <p class="rate-help">${guidance[lang]}</p>
     ${groups.map(section).join('')}
     <section class="rate-terms" id="terms"><h2>${t.terms}</h2>
        <ul>${t.rules.map(rule=>`<li>${rule}</li>`).join('')}</ul></section>

@@ -155,7 +155,7 @@ const readChoice = () => {
   } catch {}
   return null
 }
-const preferences = readChoice() || window.aureliumChoice
+const preferences = window.aureliumChoice || readChoice()
 let autoPlay = preferences?.play ?? true
 let rememberPlayback = preferences?.allow ?? false
 bar.hidden = !!preferences
@@ -921,7 +921,7 @@ if (serviceRail) {
   shift()
 }
 
-// These checks only use illustrative values on the page. They never submit a form.
+// Preselect services only from recognised options. Keep selections across language changes.
 const form = one('#project')
 if (form) {
   const submit = one('[type=submit]', form),
@@ -931,6 +931,11 @@ if (form) {
   const plan = summary && JSON.parse(summary.dataset.plans).find(p => p.key === params.get('plan'))
   const services = plan?.services ?? [params.get('service')]
   for (const input of all('[name=service]', form)) if (services.includes(input.value)) input.checked = true
+  const service = all('[name=service]', form).find(input=>input.checked)
+  const selection = plan ? 'plan='+plan.key : service ? 'service='+encodeURIComponent(service.value) : ''
+  if (summary && selection) {
+    for (const link of all('.locales a')) link.setAttribute('href',link.getAttribute('href')+'?'+selection)
+  }
   if (plan) {
     summary.hidden = false
     one('strong', summary).textContent = plan.text

@@ -1,6 +1,6 @@
 # Aurelium Studio
 
-The rebuilt marketing site uses server-rendered HTML, local fonts, responsive video and a small Node.js contact service. The 360 pages include three client case studies and 240 guides. The public website is separate from the original private client workspace.
+The rebuilt marketing site uses server-rendered HTML, local fonts, responsive video and a small Node.js contact service. The 510 pages cover 85 routes in each of six languages, including three client case studies and 40 guides per language. The public website is separate from the original private client workspace.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 1. Run the Node server behind an HTTPS reverse proxy with a persistent, backed-up directory for SQLite. Point `DATA_DIRECTORY` at a private writable directory outside the site's public files. It defaults to `private` beside the server. Keep this directory out of source control and web hosting roots.
 2. Keep the existing authenticated workspace running. The Login link points to https://auth.aureliumstudio.com/internal/login. Route this path and the workspace’s supporting assets and API routes to the existing application, or change the footer link to its dedicated host. The new form uses its own storage and a different request schema from the old contact endpoint.
 3. The booking links already point to https://cal.com/aureliumstudio/30min. A booking is confirmed by Cal.com. To get CRM or email notifications from form submissions, optionally configure `ENQUIRY_WEBHOOK` on the server with a trusted HTTPS automation URL that accepts JSON. The request includes id, name, email, company, service, project and page. A notification failure is logged with the saved record ID. The database remains the source of truth. No outside recipient is configured in this package.
-4. Confirm the site's business claims, project permissions, privacy language, retention schedule and localised text before publishing. The English home and service pages use new sales copy. The 240 guide pages and translated material draw from the existing public site. The imagery is illustrative. Keep the distinction between in-house prototypes, example data and any future verified client work.
+4. Confirm the site's business claims, project permissions, privacy language, retention schedule and localised text before publishing. The English home and service pages use new sales copy. The 240 guide pages and translated material draw from the existing public site. The imagery is illustrative. Keep the distinction between client feedback, attributed summaries, measured outcomes and suggested changes.
 5. Check the old URL list, homepage, booking route, forms, canonical URLs, redirects and backing up the leads database on the actual production host. Enable HTTPS, request limits and spam filtering at the proxy. Only set `PUBLIC_SITE=1` once the domain is ready to index. Without this flag the Node server sends an X-Robots-Tag noindex header. For a static staging host, set that header in the hosting platform too.
 6. After launch, submit `/sitemap.xml` to Search Console. Compare qualified enquiries, booked calls and organic landing page clicks against the same period before launch. No advertising or analytics tags are included. Confirm tracking and consent requirements before adding any.
 
@@ -32,6 +32,7 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 - `src/motion.mjs` builds the hand-drawn headings, scroll cue, article covers and photographic layouts.
 - `src/pricing.mjs` contains the nine packages, payment terms and contact form summaries. Prices are in US dollars.
 - `src/policies.mjs` contains the notices and preference controls. No analytics or advertising tag is installed. Verify the operator details, applicable law, storage periods, hosting logs and any enabled webhook with the site owner before production use.
+- `src/local.mjs` and `src/specialties.mjs` supply localised case studies, policies, navigation labels and specialist services.
 - `src/pages.mjs` contains the page templates, metadata, forms and page assembly.
 - `src/stories.mjs` contains the homepage, menus, portfolio and scroll chapters. `src/client-work.mjs` connects each service to relevant client work and feedback. `src/aussie.mjs` covers a 48-brief editorial plan for Aussie Bucket List. `src/dannijopro.mjs` presents an audit and an edited excerpt from client feedback. The monthly figures in `src/sydney.mjs` were supplied in the project brief. No independent audit or year-on-year figures were provided.
 - `tests/source-paths.json` lists the retained original URLs. The test suite checks these paths against the built page list and checks internal page destinations. Traffic and enquiries after launch must be measured separately.
