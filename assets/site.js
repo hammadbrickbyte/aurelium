@@ -1046,51 +1046,6 @@ function editorialMotion(h, motion) {
   }
 }
 
-// Reuse the real enquiry form in the home page overlay. There is only one form and one draft.
-const contactSection = one('.homepage #contact')
-if (contactSection && typeof HTMLDialogElement !== 'undefined') {
-  const panel = document.createElement('dialog')
-  panel.className = 'lead-panel'
-  const close = document.createElement('button')
-  close.className = 'lead-close'
-  close.textContent = menu.dataset.close
-  close.autofocus = true
-  const marker = document.createComment('enquiry')
-  contactSection.before(marker)
-  panel.append(close)
-
-  const title = one('h2', contactSection)
-  title.id = 'enquiry-title'
-  panel.setAttribute('aria-labelledby', title.id)
-  function openPanel(e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    e.preventDefault()
-    one('main').append(panel)
-    panel.append(contactSection)
-    for (const el of all('.ready', contactSection)) el.classList.replace('ready', 'revealed')
-    panel.showModal()
-    panel.scrollTop = 0
-    syncClips()
-    document.dispatchEvent(new Event('enquirychange'))
-  }
-  for (const a of all('a[href$="#contact"]')) {
-    if (a.getAttribute('href') === '#' + pathHere + '#contact' || a.getAttribute('href') === '#contact') {
-      a.setAttribute('aria-haspopup', 'dialog')
-      a.addEventListener('click', openPanel)
-    }
-  }
-  close.onclick = () => panel.close()
-  panel.addEventListener('click', (e) => {
-    if (e.target === panel && e.clientX < panel.getBoundingClientRect().left) panel.close()
-  })
-  panel.onclose = () => {
-    marker.after(contactSection)
-    panel.remove()
-    syncClips()
-    document.dispatchEvent(new Event('enquirychange'))
-  }
-}
-
 const serviceRail = one('#service-track')
 if (serviceRail) {
   const items = all('.service-item', serviceRail)

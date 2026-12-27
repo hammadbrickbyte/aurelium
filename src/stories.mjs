@@ -258,7 +258,7 @@ export function studio({
      <div class="cinema"><video class="trailer" aria-hidden="true" playsinline muted loop preload="none" poster="/assets/studio-open.webp" data-poster="/assets/studio-vertical.webp" data-src="/assets/trailer.mp4" data-mobile="/assets/preview.mp4"></video></div>
      <div class="promise"><h1><span class="firstline"><span class="topic">${t[0]}</span> <span class="line-clip"><span>${esc(t[1])}</span></span></span> <span class="line-clip"><span>${esc(t[2])}</span></span></h1>
       ${en ? '<p class="hero-summary">We check how people find your business in Google and AI search, write the pages they need and build websites that make it easy to get in touch.</p>' : ''}
-      <div class="ctas">${tag('#contact', en ? 'Let’s connect' : t[3], 'button')}${go('work', t[4])}</div>
+      <div class="ctas">${contact(en ? 'Let’s connect' : t[3])}${go('work', t[4])}</div>
      </div>
      ${scrollCue(L.services)}
      ${film()}</section>`
@@ -347,7 +347,7 @@ export function studio({
       ], ([title, text]) => `<div data-reveal><h3>${title}</h3><p>${text}</p></div>`)}</div></section>`
   }
   const invitation = () =>
-    `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${tag('#contact', en ? 'Reach out' : L.contact, 'button')}</div></section>`
+    `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${contact(en ? 'Reach out' : L.contact)}</div></section>`
   function home() {
     return (
       opening() +

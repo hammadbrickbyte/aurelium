@@ -288,3 +288,21 @@ test('Each service uses a dedicated photo and film and previews the other servic
     }
   }
 })
+
+test('Every footer uses 2027 and home links go to the full contact page in the current language', () => {
+  for (const [url, page] of Object.entries(pages)) {
+    const html = render(url)
+    const footer = html.split('<footer')[1].split('</footer>')[0]
+    assert.equal(footer.match(/© 2027/g)?.length, 1, url)
+    assert.ok(!footer.includes('© 2026'), url)
+    if (page.slug !== '') continue
+    const target = (url === '/' ? '' : url) + '/contact'
+    assert.ok(pages[target]?.lang === page.lang, url)
+    assert.ok(!html.includes('href="#contact"'), url)
+    for (const name of ['mobile-contact', 'connect']) {
+      assert.ok(html.includes('href="' + target + '" class="' + name + '"'), url)
+    }
+    assert.equal(html.split('href="' + target + '" class="button"').length - 1, 2, url)
+  }
+  assert.ok(!readFileSync('assets/site.js', 'utf8').includes('lead-panel'))
+})

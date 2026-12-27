@@ -120,7 +120,7 @@ export function render(route) {
     origin,
   })
   const login = tag('https://auth.aureliumstudio.com/internal/login', 'Login', 'login-link')
-  const header = `<header class="mast wide">${logo}<nav id="navigation" data-title="${L.menu}">${experience.nav()}${tag(slug ? href('contact') : '#contact', en ? 'Connect' : L.contact, 'mobile-contact')}${login}</nav><div class="actions">${tag(slug ? href('contact') : '#contact', en ? 'Connect' : L.contact, 'connect')}<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-close="${L.close}">${L.menu}</button></div></header>`
+  const header = `<header class="mast wide">${logo}<nav id="navigation" data-title="${L.menu}">${experience.nav()}${tag(href('contact'), en ? 'Connect' : L.contact, 'mobile-contact')}${login}</nav><div class="actions">${tag(href('contact'), en ? 'Connect' : L.contact, 'connect')}<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-close="${L.close}">${L.menu}</button></div></header>`
   const otherRoutes = Object.entries(languages).filter(([l]) => pages[linkFor(l, slug)]?.lang === l)
   const languagePrompt = {
     en: 'Choose your language', fr: 'Choisir la langue', de: 'Sprache wählen',
@@ -130,7 +130,7 @@ export function render(route) {
  <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('contact', en ? 'Connect' : L.contact, '')}${login}</nav>
  <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${en ? tag('/editorial-policy', 'Editorial policy') + tag('/sitemap', 'Sitemap') : ''}</div>
  <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
- <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© ${new Date().getFullYear()}</span>${logo}</div></div></footer>`
+ <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© 2027</span>${logo}</div></div></footer>`
   const [hello, back, next, review, sourceLabel] = {
     en: ['Hi! Tell us a little about your project so we can get back to you.', 'Back', 'Next', 'Review your answers', 'How did you hear about us?'],
     fr: ['Bonjour ! Parlez-nous de votre projet pour que nous puissions vous répondre.', 'Retour', 'Suivant', 'Vérifiez vos réponses', 'Comment nous avez-vous connus ?'],
@@ -433,10 +433,10 @@ export function render(route) {
       : ''
     return (
       hero +
-      `<div class="wrap enquiry" id="contact"><div id="booking" data-reveal>${!slug ? `<h2>${title}</h2>` : en ? '<h2>Get in touch.</h2>' : ''}
+      `<div class="wrap enquiry"><div id="booking" data-reveal>${!slug ? `<h2>${title}</h2>` : en ? '<h2>Get in touch.</h2>' : ''}
    <p>${esc(en ? 'Tell us what you want your website to do better. We’ll reply with a starting point and what we’d need to quote for the work.' : data.lead)}</p>
    <div class="booking">${book('button button-outline')}<p>${esc(en ? 'Prefer a conversation? Choose a time for a free 30-minute call.' : data.booking)}</p></div></div>
-   ${briefForm(false)}</div>`
+   <div id="contact">${briefForm(false)}</div></div>`
     )
   }
   function policy() {

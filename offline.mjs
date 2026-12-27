@@ -200,6 +200,14 @@ function load(){
    document.body.style.removeProperty('background-color')
    document.body.className=state.cls
    document.getElementById('site').innerHTML=state.html.replace(/@@media\\/([a-z0-9-]+\\.(?:mp4|webp))/g,(_,name)=>mediaLink(name))
+   // A jump within the same page must keep its query and any unsaved form fields.
+   if(route.search){
+    const prefix='#'+wanted+'#'
+    for(const link of document.querySelectorAll('#site a[href]')){
+     const target=link.getAttribute('href')
+     if(target.startsWith(prefix))link.setAttribute('href','#'+key+target.slice(prefix.length-1))
+    }
+   }
    window.scrollTo({top:0,behavior:'instant'})
    mount(route,lifetime)
    previous=key

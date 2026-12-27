@@ -4121,82 +4121,6 @@ html:lang(en) .journal-row .action-label {
 .inner .enquiry h2 {
   font: 560 var(--measure)/1.1 var(--body);
 }
-.lead-panel {
-  position: fixed;
-  inset: 0 0 0 auto;
-  width: min(660px, 100%);
-  height: 100dvh;
-  max-height: none;
-  max-width: none;
-  overscroll-behavior: contain;
-  border: 0;
-  background: var(--paper);
-  color: var(--ink);
-  margin: 0;
-  padding: 0 clamp(20px, 3.25vw, 64px) 50px;
-}
-.lead-panel[open] {
-  animation: slide-in 0.6s var(--snap) both;
-}
-.lead-panel::backdrop {
-  background: #100d0c80;
-  animation: appear 0.45s both;
-}
-.lead-panel .enquiry {
-  display: block;
-  width: 100%;
-  border: 0;
-  margin: 0;
-  padding-top: 1.6em;
-}
-.lead-panel .enquiry h2 {
-  font: 520 clamp(37px, 3.5vw, 56px)/1.12 var(--body);
-  margin-bottom: 0.5em;
-}
-.lead-panel .enquiry p {
-  font-size: 16px;
-  max-width: 100%;
-}
-.lead-panel .enquiry .fineprint {
-  font-size: 14px;
-}
-.lead-panel .booking {
-  display: flex;
-  gap: 1em;
-  align-items: center;
-  margin-bottom: 2.5em;
-}
-.lead-panel .booking p {
-  font-size: 14px;
-}
-.lead-panel .booking .button {
-  flex-shrink: 0;
-  margin: 0;
-}
-.lead-close {
-  display: block;
-  margin-left: auto;
-  position: sticky;
-  top: 20px;
-  margin-top: 20px;
-  z-index: 2;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 100px;
-  padding: 0.58em 1.3em;
-  font-size: 15px;
-}
-body:has(.lead-panel[open]) {
-  overflow: hidden;
-}
-@keyframes slide-in {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
 @media (max-width: 1024px) {
   .editorial-head .eyebrow {
     grid-column: 1/3;
@@ -4302,12 +4226,6 @@ body:has(.lead-panel[open]) {
   .article .byline {
     gap: 1em;
     flex-wrap: wrap;
-  }
-  .lead-panel .booking {
-    display: block;
-  }
-  .lead-panel .booking .button {
-    margin-bottom: 0.78em;
   }
   .inner .enquiry {
     margin-top: 52px;
@@ -5400,7 +5318,10 @@ body:has(.sorting[open]) {
 }
 .inner .enquiry {
   margin-block: clamp(48px, 5vw, 96px) var(--space);
-  scroll-margin-top: 4em;
+}
+.enquiry #contact {
+  min-width: 0;
+  scroll-margin-top: clamp(84px, 8vw, 130px);
 }
 .conversation {
   display: grid;
@@ -6768,13 +6689,6 @@ body:has(.sorting[open]) {
 /* Compact editorial layout for phones, tablets and split-screen windows. */
 .next-service,.rail-progress {display:none}
 .library-link {margin-top:2.5em;display:flex;justify-content:flex-end}
-.lead-panel .conversation {
-  grid-template-columns:minmax(0,1fr);
-  width:100%;gap:28px;margin:30px 0 0;
-}
-.lead-panel .conversation .contact-choices {padding-top:48px}
-.lead-panel .conversation h2 {font-size:clamp(30px,3.1vw,44px)}
-.lead-panel .conversation .spoken {opacity:1!important}
 .foot-map nav .login-link {margin-top:.2em;padding-top:.45em;border-top:1px solid #ffffff33;width:100%}
 .foot-map nav .login-link:after {margin-left:auto;opacity:1;transform:none}
 @media(min-width:901px) {
