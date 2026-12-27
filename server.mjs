@@ -190,7 +190,7 @@ async function handle(req, res) {
     'Content-Type': 'text/html; charset=utf-8',
     'Cache-Control': 'no-cache',
   })
-  res.end(render(exists ? path : '/404'))
+  res.end(render(path))
 }
 export const server = createServer((req, res) =>
   handle(req, res).catch((error) => {

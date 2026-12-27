@@ -1,3 +1,4 @@
+import { errorPages } from './src/not-found.mjs'
 import { rmSync, mkdirSync, writeFileSync, cpSync } from 'node:fs'
 import { pages, render, sitemap, origin } from './src/pages.mjs'
 const destination = new URL('./dist/', import.meta.url)
@@ -11,7 +12,7 @@ for (const path of Object.keys(pages)) {
   mkdirSync(new URL(directory, destination), { recursive: true })
   emit(directory + 'index.html', render(path))
 }
-emit('404.html', render('/404'))
+for (const path of Object.keys(errorPages)) emit(path.slice(1) + '.html', render(path))
 emit('sitemap.xml', sitemap())
 emit('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n')
 emit(

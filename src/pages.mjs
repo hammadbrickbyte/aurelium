@@ -1,3 +1,4 @@
+import { errorPages, errorPath, notFound } from './not-found.mjs'
 import { addLocalPages, localNotice, ui } from './local.mjs'
 import { clients, casesFor } from './client-work.mjs'
 import { addPricing, pricingPage, pricingLabel, planChoices } from './pricing.mjs'
@@ -67,12 +68,9 @@ const section = (name, body, cl = '') =>
   `<section class="wrap columns block ${cl}"><h2 data-reveal>${name}</h2><div>${body}</div></section>`
 
 export function render(route) {
-  const page = pages[route] || {
-    lang: 'en',
-    slug: 'missing',
-    title: 'Page not found',
-    desc: 'Explore Aurelium Studio.',
-  }
+  const missing = !Object.hasOwn(pages,route)
+  if (missing) route = errorPath(route)
+  const page = missing ? errorPages[route] : pages[route]
   const { lang, slug } = page,
     L = labels[lang],
     U = ui(lang),
@@ -132,7 +130,7 @@ export function render(route) {
   const footer = `<footer class="site-end"><div class="wide">
  <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('pricing', pricingLabel(lang), '')}${go('contact', en ? 'Connect' : L.contact, '')}${login}</nav>
  <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${tag(href('cookie-policy'),browser.policy)}<button type="button" data-preferences>${browser.settings}</button>${tag(href('editorial-policy'), U[1]) + tag(href('accessibility'), U[2]) + tag(href('sitemap'), U[3])}</div>
- <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
+ <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${linkFor(l, missing ? '404' : slug)}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
  <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© 2027</span>${logo}</div></div></footer>`
   const [hello, back, next, review, sourceLabel] = {
     en: ['Hi! Tell us a little about your project so we can get back to you.', 'Back', 'Next', 'Review your answers', 'How did you hear about us?'],
@@ -546,19 +544,14 @@ export function render(route) {
     if (page.kind === 'guide') return guide()
     if (page.kind === 'detail') return servicePage()
     if (slug.startsWith('insights')) return insights()
-    if (slug === 'missing')
-      return heading(
-        'Page not found.',
-        'This address doesn’t lead to a page on our website.',
-        go('', 'Back to the studio'),
-      )
+    if (missing) return notFound(page,go,L,pricingLabel(lang))
     return policy()
   }
   const art = ['guide', 'detail', 'case'].includes(page.kind) ? cover(slug) : 'opening'
   const title = esc(
     page.title.includes('Aurelium Studio') ? page.title : page.title + ' | Aurelium Studio',
   )
-  const style =
+  const style = missing ? 'missing-page' :
     page.kind === 'case'
       ? 'case-page'
       : page.kind === 'guide'
@@ -603,15 +596,17 @@ export function render(route) {
     })
   if (page.kind === 'detail')
     schema.provider = { '@type': 'Organization', name: 'Aurelium Studio', url: origin }
-  return `<!doctype html><html lang="${en ? 'en-GB' : lang}"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
- <meta name="description" content="${esc(page.desc)}"><meta name="theme-color" content="#eae8e4"><link rel="canonical" href="${canonical}">
+  const metadata = missing ? '<meta name="robots" content="noindex,follow">' : `<link rel="canonical" href="${canonical}">
  ${flat(otherRoutes, ([l]) => `<link rel="alternate" hreflang="${l}" href="${origin + linkFor(l, slug)}">`)}
  ${pages['/'+slug] ? `<link rel="alternate" hreflang="x-default" href="${origin}/${slug}">` : ''}
  <meta property="og:type" content="${page.kind==='guide'?'article':'website'}"><meta property="og:locale" content="${{en:'en_GB',fr:'fr_FR',it:'it_IT',nl:'nl_NL',ru:'ru_RU',de:'de_DE'}[lang]}">
  <meta property="og:title" content="${title}"><meta property="og:description" content="${esc(page.desc)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${origin}/assets/${art}.webp">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`
+  return `<!doctype html><html lang="${en ? 'en-GB' : lang}"><head><meta charset="utf-8"><style>@view-transition{navigation:auto}</style><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
+ <meta name="description" content="${esc(page.desc)}"><meta name="theme-color" content="#eae8e4">${metadata}
  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
  ${slug ? '' : '<link rel="preload" href="/assets/studio-open.webp" as="image">'}
- <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer blocking="render"></script><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>
+ <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer blocking="render"></script></head>
  <body class="${!slug ? 'homepage' : 'inner'} ${en ? '' : 'international'} ${style}">${header}<main id="main" tabindex="-1" data-path="${esc(route)}">${main()}${page.kind === 'notice' ? exploreServices() : !slug || slug === 'contact' || slug === 'missing' || page.kind === 'case' ? '' : cta()}</main>${footer}${browser.html}</body></html>`
 }
 export const sitemap = () =>

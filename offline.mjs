@@ -1,3 +1,4 @@
+import { errorPages } from './src/not-found.mjs'
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { pages, render } from './src/pages.mjs'
 import { execFileSync } from 'node:child_process'
@@ -97,7 +98,7 @@ const assets = {},
   screens = {}
 const assetName = (name) =>
   localFiles ? name : name === 'film.mp4' ? 'mobile.mp4' : name
-for (const [path, meta] of Object.entries({ ...pages, '/404': { lang:'en' } })) {
+for (const [path, meta] of Object.entries({ ...pages, ...errorPages })) {
   const html = render(path)
   const [, cls, body] = html.match(/<body class="([^"]*)">([\s\S]+)<\/body>/)
   const [note, save, send] = langCopy[meta.lang]
@@ -188,7 +189,9 @@ let previous='',lifetime=null
 function load(){
  const fragment=location.hash.slice(1)
  const route=new URL(fragment.startsWith('/')?fragment:'/','https://aureliumstudio.com/')
- const wanted=Object.hasOwn(screens,route.pathname)?route.pathname:'/404'
+ const path=route.pathname.replace(/\\/+$/, '') || '/'
+ const localError='/'+path.split('/')[1]+'/404'
+ const wanted=Object.hasOwn(screens,path)?path:Object.hasOwn(screens,localError)?localError:'/404'
  const key=wanted+route.search
  if(previous!==key){
    lifetime?.abort()

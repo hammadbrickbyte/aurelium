@@ -17,6 +17,12 @@ Open `index.html` from the extracted GitHub download in a modern browser. Keep `
 
 Run `npm run preview-file` from this folder with FFmpeg available to export a single-file preview. Open the resulting `Aurelium-Cinematic.html` in a browser. This portable version compresses the footage and photos, embeds the public pages and fonts, and lets reviewers download an enquiry as a text file. The online contact and scheduling buttons use the existing external sites and need connectivity. Use the Node server to handle enquiries. The offline file is for review only.
 
+## Missing pages
+
+For the offline preview, open `index.html#/404` or `index.html#/fr/404`. Any unknown route beginning with `#/` also shows the error page. The Node server uses the language prefix of the requested URL and returns HTTP 404. Unknown language prefixes use English. These documents are excluded from the sitemap.
+
+The static build includes `dist/404.html` and one local error document per language, such as `dist/fr/404.html`. Configure the host to serve the closest matching error document with status 404 for missing pages. Serve the contents of `dist/` at the domain root and keep the source, database and environment files outside the public directory. For contact form processing, use the Node service described above.
+
 ## Launch
 
 1. Run the Node server behind an HTTPS reverse proxy with a persistent, backed-up directory for SQLite. Point `DATA_DIRECTORY` at a private writable directory outside the site's public files. It defaults to `private` beside the server. Keep this directory out of source control and web hosting roots.

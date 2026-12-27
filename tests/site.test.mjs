@@ -477,3 +477,31 @@ test('Each language keeps visitors on local routes, with reciprocal alternates a
     if(p.lang!=='en') assert.doesNotMatch(body,/lang="en"|I really enjoyed working|Read in English|Client feedback|Cookie settings|Get in touch/)
   }
 })
+
+test('Unknown addresses return a localised, non-indexable 404 with working recovery links',async t=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
+  t.after(()=>server.close())
+  const origin='http://127.0.0.1:'+server.address().port
+  const xml=sitemap()
+  for(const lang of ['en','de','fr','nl','it','ru']){
+    const prefix=lang==='en'?'':'/'+lang
+    const error=prefix+'/404'
+    assert.equal(pages[error],undefined)
+    assert.ok(!xml.includes(error+'</loc>'))
+    for(const suffix of ['/404','/services/missing-page/?a=1']){
+      const response=await fetch(origin+prefix+suffix)
+      assert.equal(response.status,404)
+      const html=await response.text()
+      assert.equal(html,render(error))
+      assert.ok(html.includes('<html lang="'+(lang==='en'?'en-GB':lang)+'">'))
+      assert.match(html,/<title>404 · /)
+      assert.match(html,/name="robots" content="noindex,follow"/)
+      assert.doesNotMatch(html,/rel="canonical"|application\/ld\+json|<form /)
+      const main=html.split('<main ')[1].split('</main>')[0]
+      const targets=[...main.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+      assert.deepEqual(targets,[prefix||'/',prefix+'/services',prefix+'/work',prefix+'/pricing'])
+      for(const target of targets) assert.equal(pages[target]?.lang,lang)
+    }
+  }
+  assert.equal(render('/france/unknown'),render('/404'))
+})
