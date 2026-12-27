@@ -94,14 +94,13 @@ test('Every entry in the source sitemaps has a page in this build', () => {
     )
   }
 })
-test('Results, illustrations and in-house work are distinguished', () => {
+test('Portfolio separates design examples from the studio’s own project', () => {
   const portfolio = render('/work')
-  assert.equal((portfolio.match(/<small>Reported case study/g) || []).length, 4)
-  assert.equal((portfolio.match(/<small>Illustrative case study/g) || []).length, 6)
-  assert.equal((portfolio.match(/<small>Studio concept/g) || []).length, 15)
+  assert.equal((portfolio.match(/<small>Design example/g) || []).length, 25)
   assert.equal((portfolio.match(/<small>In-house project/g) || []).length, 1)
-  assert.match(render('/'), /Reported figures have not been independently verified/)
-  assert.match(render('/work/salt-anchor-inn'), /Share of direct bookings/)
+  for (const url of ['/', '/work', ...Object.keys(pages).filter(path => path.startsWith('/work/'))]) {
+    assert.ok(!/Reported results|Reported case study|22%|41%|Share of direct bookings/.test(render(url)), url)
+  }
 })
 
 test('Motion on the home page, navigation and inner pages', () => {
@@ -176,15 +175,13 @@ test('Each page family provides its navigation, interactions and motion targets'
 test('Service and project arrows stay attached to the final word', () => {
   const home = render('/')
   assert.equal((home.match(/class="card-end"/g) || []).length, 7)
-  assert.ok(home.includes('Still Point <span class="card-end">Studio</span>'))
+  assert.ok(home.includes('A yoga <span class="card-end">studio</span>'))
   assert.ok(home.includes('Choose your language'))
-  for (const reel of ['search', 'discovery', 'production', 'web']) {
-    assert.ok(home.includes('/assets/' + reel + '.mp4'))
-    assert.ok(home.includes('/assets/' + reel + '-still.webp'))
+  for (const topic of ['seo', 'geo', 'content-creation', 'web-development']) {
+    assert.ok(home.includes('/assets/photo-' + topic + '.webp'))
   }
   assert.equal((render('/work').match(/class="card-end"/g) || []).length, 29)
-  assert.match(render('/work/estate-agent-valuation'), /class="ink-word long">seller<svg/)
-  assert.match(render('/work/harlow-pike-legal'), /class="ink-word long">Partners<svg/)
+  assert.ok(render('/work/salt-anchor-inn').includes('class="ink-word">room<svg'))
 })
 
 test('Service pages separate the headline, explanation, example, costs and project brief', () => {
@@ -203,15 +200,19 @@ test('All motion studies and their reduced motion posters resolve locally', () =
   const files = new Set()
   for (const [url, page] of Object.entries(pages)) {
     const html = render(url)
-    if (page.kind === 'case') assert.ok(html.includes('panorama expand cutaway'), url)
+    assert.ok(!/pause-scene|trailer-toggle|film-toggle|<video[^>]*\scontrols\b/.test(html), url)
+    if (['case', 'guide', 'detail'].includes(page.kind)) {
+      const prefix = page.kind === 'case' ? 'case-' : 'photo-'
+      assert.ok(html.includes('/assets/' + prefix + page.slug.split('/').at(-1) + '.webp'), url)
+    }
     if (page.kind === 'detail' && page.lang === 'en' && html.includes('service-head floated')) {
       assert.match(html, /class="project-track"/, url)
       assert.equal((html.match(/<figcaption>/g) || []).length, 3, url)
     }
-    for (const match of html.matchAll(/\/assets\/([a-z-]+\.(?:mp4|webp))/g)) files.add(match[1])
+    for (const match of html.matchAll(/\/assets\/([a-z0-9-]+\.(?:mp4|webp))/g)) files.add(match[1])
   }
   for (const file of files) assert.ok(existsSync('assets/' + file), file)
-  for (const title of ['field', 'calm', 'inn', 'folio', 'data']) {
+  for (const title of ['lookup', 'query', 'build', 'compose', 'tide']) {
     assert.ok(files.has(title + '.mp4') && files.has(title + '-still.webp'), title)
   }
 })
@@ -227,7 +228,7 @@ test('The main menu and Keep Exploring both lead to the Aurelium sign-in page', 
   assert.match(home, /class="wide conversation" id="contact"/)
   assert.match(home, /class="progress-dots"/)
   assert.equal((home.match(/<form /g) || []).length, 1)
-  assert.equal((home.match(/data-landscape=/g) || []).length, 4)
+  assert.equal((home.match(/class="service-item"/g) || []).length, 4)
 })
 
 test('Homepages feature the studio film between the work and the reading list', () => {
@@ -263,25 +264,24 @@ test('Interior motion and service navigation stay off every homepage', () => {
   }
 })
 
-test('Each service uses matching portrait and landscape films and previews the other services', () => {
+test('Each service uses a dedicated photo and film and previews the other services', () => {
   const films = [
-    ['seo', 'search', 'organic'],
-    ['seo/geo', 'discovery', 'answers'],
-    ['content-creation', 'production', 'creator'],
-    ['web-development', 'web', 'developer'],
+    ['seo', 'seo', 'lookup'],
+    ['seo/geo', 'geo', 'query'],
+    ['content-creation', 'content-creation', 'compose'],
+    ['web-development', 'web-development', 'build'],
   ]
   for (const prefix of ['', '/fr', '/de', '/it', '/nl', '/ru']) {
     const home = render(prefix || '/')
-    for (const [slug, portrait, landscape] of films) {
+    for (const [slug, photo, landscape] of films) {
       const path = prefix + '/services/' + slug
-      const card = home.split('class="service-item" href="' + path + '"')[1].split('</video>')[0]
-      assert.ok(card.includes('data-src="/assets/' + portrait + '.mp4"'), path)
-      assert.ok(card.includes('data-landscape="/assets/' + landscape + '.mp4"'), path)
+      const card = home.split('class="service-item" href="' + path + '"')[1].split('</a>')[0]
+      assert.ok(card.includes('/assets/photo-' + photo + '.webp'), path)
       const page = render(path)
       const header = page.split('class="solution-film"')[1].split('</header>')[0]
       assert.ok(header.includes('data-src="/assets/' + landscape + '.mp4"'), path)
       const backdrop = page.split('class="service-backdrop"')[1].split('</figure>')[0]
-      assert.ok(backdrop.includes('/assets/opening.webp'), path)
+      assert.ok(backdrop.includes('/assets/photo-' + photo + '.webp'), path)
       for (const [other, , file] of films) {
         assert.equal(backdrop.includes('/assets/' + file + '-still.webp'), other !== slug, path)
       }

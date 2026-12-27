@@ -118,7 +118,7 @@ for (const [path, meta] of Object.entries(pages)) {
         send +
         '</a></div>',
     )
-    .replace(/\/assets\/([a-z-]+\.(webp|mp4))/g, (_, name, ext) => {
+    .replace(/\/assets\/([a-z0-9-]+\.(webp|mp4))/g, (_, name, ext) => {
       const file = assetName(name)
       assets[file] ??= dataURL(file, ext === 'mp4' ? 'video/mp4' : 'image/webp')
       return '@@media/' + file
@@ -135,7 +135,7 @@ for (const [path, meta] of Object.entries(pages)) {
 }
 const json = (p) => JSON.stringify(p).replace(/<\//g, '<\\/')
 const still = screens['/'].html
-  .replace(/@@media\/([a-z-]+\.webp)/g, (_, id) => assets[id])
+  .replace(/@@media\/([a-z0-9-]+\.webp)/g, (_, id) => assets[id])
   .replace(/data-(?:src|mobile|portrait|stay|ocean)="@@media\/[^"]+"/g, '')
 const license =
   ['manrope', 'dm-sans', 'newsreader'].map((font) => read('fonts/' + font + '-license.txt').replace(/[ \t]+$/gm, '')).join('\n') +
@@ -199,7 +199,7 @@ function load(){
    document.documentElement.lang=state.lang
    document.body.style.removeProperty('background-color')
    document.body.className=state.cls
-   document.getElementById('site').innerHTML=state.html.replace(/@@media\\/([a-z-]+\\.(?:mp4|webp))/g,(_,name)=>mediaLink(name))
+   document.getElementById('site').innerHTML=state.html.replace(/@@media\\/([a-z0-9-]+\\.(?:mp4|webp))/g,(_,name)=>mediaLink(name))
    window.scrollTo({top:0,behavior:'instant'})
    mount(route,lifetime)
    previous=key

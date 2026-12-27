@@ -40,39 +40,10 @@ export function headline(text, mark = true, editorial = true) {
   )
 }
 
-const covers = {
-  'generative-engine-optimisation': 'blue',
-  'local-seo-for-small-businesses': 'building',
-  'video-script-writing': 'photoshoot',
-  'website-redesign-checklist': 'design',
-  'measuring-seo-performance': 'office',
-  'b2b-case-study-writing': 'book',
-  seo: 'building',
-  'seo/geo': 'blue',
-  technical: 'computer',
-  aeo: 'book',
-  local: 'market',
-  brand: 'fashion',
-  'content-creation': 'editorial-still',
-  'web-development': 'studio-still',
-  'e-commerce': 'shelves',
-  shopify: 'retail-still',
-  wordpress: 'computer',
-}
+// Stable subject photography across translations.
 export function cover(slug) {
   const key = slug.split('/').at(-1)
-  const series = slug.includes('/seo/')
-    ? ['light', 'glass', 'building', 'office', 'market', 'blue', 'home', 'paper']
-    : slug.includes('content-creation')
-      ? ['craft', 'book', 'design', 'fashion', 'photoshoot', 'paper', 'chef']
-      : ['studio', 'computer', 'design', 'office', 'shelves', 'atelier', 'studio-still']
-  return (
-    covers[slug.replace('services/', '')] ||
-    covers[key] ||
-    series[
-      Array.from(key).reduce((sum, c) => ((sum * 31) % 991) + c.charCodeAt(0), 0) % series.length
-    ]
-  )
+  return (slug.startsWith('work/') ? 'case-' : 'photo-') + key
 }
 
 export function gallery(names, img) {

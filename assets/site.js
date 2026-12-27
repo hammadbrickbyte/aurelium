@@ -142,35 +142,13 @@ document.addEventListener('keydown', (e) => {
 })
 const loops = all('video.loop')
 const watching = new Set()
-// Match the artwork to the card shape, including live window resizing.
-const railVideos = loops.filter(v => v.dataset.landscape).map(v => ({
-  v, src:v.dataset.src, poster:v.poster,
-}))
-function frameServices() {
-  const landscape = innerWidth <= 740
-  for (const {v, src, poster} of railVideos) {
-    v.dataset.src = landscape ? v.dataset.landscape : src
-    v.poster = landscape ? v.dataset.cover : poster
-  }
-  syncClips()
-}
-frameServices()
-const railShape = matchMedia('(max-width:740px)')
-function onRailResize() {
-  if (!mast.isConnected) return
-  frameServices()
-}
-window.addEventListener('resize', () => {
-  if (railVideos.length && (railVideos[0].v.dataset.src === railVideos[0].v.dataset.landscape) !== railShape.matches) onRailResize()
-})
 function syncClips() {
   for (const v of loops) {
     const play =
       watching.has(v) &&
       !document.hidden &&
       !one('dialog[open]') &&
-      (v.dataset.state === 'play' ||
-        (!reduced.matches && !navigator.connection?.saveData && !v.dataset.state))
+      !reduced.matches && !navigator.connection?.saveData
     if (play) {
       if (v.getAttribute('src') !== v.dataset.src) v.src = v.dataset.src
       v.muted = true
@@ -187,18 +165,6 @@ if ('IntersectionObserver' in window) {
     { threshold: 0 },
   )
   loops.forEach((v) => activator.observe(v))
-}
-for (const btn of all('.pause-scene')) {
-  const v = one('video', btn.closest('.scene-frame,.panorama,.solution-film,.showcase .story-media'))
-  const label = () => (btn.textContent = v.paused ? btn.dataset.play : btn.dataset.pause)
-  label()
-  v.addEventListener('pause', label)
-  v.addEventListener('playing', label)
-  btn.onclick = () => {
-    v.dataset.state = v.paused ? 'play' : 'pause'
-    watching.add(v)
-    syncClips()
-  }
 }
 document.addEventListener('visibilitychange', syncClips)
 reduced.addEventListener('change', syncClips)
@@ -320,7 +286,7 @@ function layout() {
         setTimeout(() => hold.remove(), 2600)
       }
       footage.dataset.src = file
-      if (watching.has(footage) && !reduced.matches && footage.dataset.state !== 'pause') {
+      if (watching.has(footage) && !reduced.matches) {
         footage.src = file
         syncClips()
       }
@@ -364,6 +330,18 @@ if (studioScroll) {
     syncClips()
     document.dispatchEvent(new Event('enquirychange'))
   }
+  function toggleStudio() {
+    if (video.paused) video.play().catch(() => video.focus())
+    else video.pause()
+  }
+  video.onclick = toggleStudio
+  video.onkeydown = event => {
+    if ([' ', 'Enter'].includes(event.key)) {
+      event.preventDefault()
+      toggleStudio()
+    }
+  }
+  video.onended = () => player.close()
   function playStudioFilm() {
     player.showModal()
     syncBackground()
@@ -393,13 +371,10 @@ window.addEventListener('pageshow', update)
 document.fonts.ready.then(update)
 update()
 
-const reel = one('.reel')
 if (one('.theatre')) {
-  const trailer = one('.trailer'),
-    toggle = one('.trailer-toggle') || one('.pause-scene')
+  const trailer = one('.trailer')
   const theatre = one('.theatre'),
     film = one('video', theatre),
-    play = one('.film-toggle'),
     sound = one('.mute')
   const progress = one('input', theatre),
     time = one('.time'),
@@ -417,7 +392,6 @@ if (one('.theatre')) {
       trailer.play().catch((e) => {
         if (e.name !== 'AbortError') {
           playing = false
-          toggle.textContent = toggle.dataset.play
         }
       })
     } else trailer.pause()
@@ -436,22 +410,6 @@ if (one('.theatre')) {
     })
     trailer.muted = true
     document.addEventListener('enquirychange', syncTrailer)
-    function position() {
-      one('.clock', reel).textContent =
-        '00:' + String(Math.floor(trailer.currentTime)).padStart(2, '0')
-    }
-    trailer.addEventListener('timeupdate', position)
-    window.addEventListener('resize', position)
-    position()
-    for (const event of ['play', 'pause'])
-      trailer.addEventListener(
-        event,
-        () => (toggle.textContent = trailer.paused ? toggle.dataset.play : toggle.dataset.pause),
-      )
-    toggle.onclick = () => {
-      playing = !playing
-      syncTrailer()
-    }
     reduced.addEventListener('change', () => {
       playing = !reduced.matches
       syncTrailer()
@@ -472,7 +430,6 @@ if (one('.theatre')) {
     const at = film.currentTime || 0
     progress.value = String(at)
     time.textContent = '00:' + String(Math.floor(at)).padStart(2, '0')
-    play.textContent = film.paused ? toggle.dataset.play : toggle.dataset.pause
     sound.textContent = film.muted ? sound.dataset.on : sound.dataset.off
     const idx = lines.findLastIndex(([start]) => start <= at)
     if (last !== idx) {
@@ -522,7 +479,6 @@ if (one('.theatre')) {
       toggleFilm()
     }
   }
-  play.onclick = toggleFilm
   one('.film-stage').onclick = toggleFilm
   sound.onclick = () => {
     film.muted = !film.muted
@@ -681,7 +637,7 @@ for (const arrow of all('[data-dir]')) {
     const rail = arrow.parentElement.nextElementSibling
     rail.classList.add('manual')
     const step = rail.children[1]
-      ? rail.children[1].offsetLeft - rail.children[0].offsetLeft
+      ? (rail.children[1].offsetLeft - rail.children[0].offsetLeft) * Math.max(1, Math.floor(rail.clientWidth / rail.children[0].offsetWidth))
       : rail.clientWidth
     const direction = Number(arrow.dataset.dir)
     const max = rail.scrollWidth - rail.clientWidth
@@ -698,7 +654,10 @@ for (const arrow of all('[data-dir]')) {
 }
 for (const copy of all('[data-copy]')) {
   const label = copy.textContent
-  const url = copy.dataset.url
+  const current = new URL(window.location.href)
+  const url = current.hash.startsWith('#/') && current.protocol.startsWith('http')
+    ? current.href.split('#').slice(0, 2).join('#')
+    : copy.dataset.url
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(url)
@@ -735,7 +694,7 @@ for (const faq of all('.questions details')) {
   })
 }
 // Split the pill and two end caps so the pointer stays on the same link during the exchange.
-for (const button of all('.button:not(.pause-scene, .openfilm, .fineprint .button)')) {
+for (const button of all('.button:not(.openfilm, .fineprint .button)')) {
   const label = document.createElement('span')
   label.className = 'action-label'
   label.append(...button.childNodes)
@@ -812,17 +771,15 @@ function stageCopy() {
 }
 stageCopy()
 
-// A rail follows the first part of the page scroll. Hand it over to the
-// reader as soon as they drag, use the keyboard or operate a rail button.
 const serviceDeck = one('.service-deck')
-const serviceTrack = one('.service-deck .directory-links')
-if (serviceTrack) {
-  const takeControl = () => serviceTrack.classList.add('manual')
-  for (const event of ['pointerdown', 'focusin', 'keydown'])
-    serviceDeck.addEventListener(event, takeControl)
-  serviceTrack.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) takeControl()
-  }, {passive:true})
+if (serviceDeck) {
+  const track = one('.directory-links', serviceDeck)
+  const buttons = all('[data-dir]', serviceDeck)
+  function syncDeck() {
+    for (const button of buttons) button.hidden = track.scrollWidth <= track.clientWidth + 1
+  }
+  syncDeck()
+  window.addEventListener('resize', syncDeck)
 }
 const nextServices = one('.explore-services')
 const triptychs = all('.story-grid, .featured-row .work-highlights, .work-grid')
@@ -843,13 +800,6 @@ function scrollFeatures(h, motion) {
       const rgb = [234 - 14 * amount, 232 - 46 * amount, 228 + 27 * amount]
       document.body.style.backgroundColor = 'rgb(' + rgb.join(',') + ')'
     } else if (!washes) document.body.style.removeProperty('background-color')
-  }
-  if (serviceTrack && innerWidth > 740 && !serviceTrack.classList.contains('manual')) {
-    const deck = serviceDeck.getBoundingClientRect()
-    if (deck.top < h && deck.bottom > 0) {
-      const progress = motion ? clamp((h * .46 - deck.top) / (h * .73)) : 0
-      serviceTrack.scrollLeft = (serviceTrack.scrollWidth - serviceTrack.clientWidth) * progress
-    }
   }
   for (const gallery of triptychs) {
     const r = gallery.getBoundingClientRect()

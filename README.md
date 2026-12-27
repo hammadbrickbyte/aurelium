@@ -31,11 +31,11 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 - `src/copy.mjs` holds the core service pitches, portfolio order, text labels and timed film captions.
 - `src/motion.mjs` builds the hand-drawn headings, scroll cue, article covers and photographic layouts.
 - `src/pages.mjs` contains the page templates, metadata, forms and page assembly.
-- `src/stories.mjs` contains the homepage, menus, portfolio, project metrics and scroll chapters. The English case material is used on the international sites too. Four Aurelium write-ups have reported figures and six have illustrative figures. The library includes fifteen separate fictional concepts and one in-house build.
+- `src/stories.mjs` contains the homepage, menus, portfolio and scroll chapters. The English portfolio has one in-house build and 25 design examples. The examples are hypothetical briefs without client performance claims.
 - `tests/source-paths.json` records each URL from the four public Aurelium XML sitemaps. The test suite checks these paths against the built page list and checks internal page destinations. Traffic and enquiries after launch must be measured separately.
 - `content/*.json` contains route-specific content. Treat it as trusted editorial source because article bodies contain HTML.
 - `assets/site.css` and `assets/site.js` control layout, transitions, filters, the film and form.
-- `assets/trailer.mp4` is the silent homepage loop. `film.mp4`, `mobile.mp4` and `portrait.mp4` are the full edits. The film tells the Salt & Anchor Inn booking story using licensed stock footage and an original instrumental soundtrack. Captions, including the data disclosure, are part of the website player. The opening montage uses the lighter preview.mp4 on small screens. Short silent videos pause when out of view. See CREDITS.md.
+- `assets/trailer.mp4` is the silent homepage loop. `film.mp4`, `mobile.mp4` and `portrait.mp4` are the coastal inn example edits with an original instrumental soundtrack. The opening montage uses the lighter preview.mp4 on small screens. Background videos stop when out of view. In the film dialog, click the video or use the keyboard to control playback. See CREDITS.md for media sources.
 - `server.mjs` handles public routes, video range requests and form storage. Restart after changing templates or content.
 
 ## Scope
@@ -44,4 +44,4 @@ The preview does not change DNS, hosting, production analytics, calendars, exist
 
 ## Enquiry flow
 
-The homepage and contact page use a single-page form. Inner pages guide visitors through one question at a time, with an editable review before submission. The referring source is optional and stored with the project notes. The Node server validates and saves submissions. Static previews only download a brief locally.
+The contact page offers the full form. The homepage and other pages guide visitors through one question at a time, with an editable review before submission. The referring source is optional and stored with the project notes. The Node server validates and saves submissions. Static previews only download a brief locally.
