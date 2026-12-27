@@ -351,13 +351,69 @@ export function studio({
   }
   const invitation = () =>
     `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${contact(en ? 'Reach out' : L.contact)}</div></section>`
+  function clientWork() {
+    const [category, title, read, studioTitle, sydneyText, auditText] = {
+      en: ['Client case study', 'What clients say.', 'Read case study', 'Studio projects',
+        'From 40 to 105 monthly calls in five months.',
+        'What a $60 hat revealed in an e-commerce SEO audit.'],
+      de: ['Kundenprojekt', 'Kundenstimmen.', 'Zur Fallstudie', 'Studioprojekte',
+        'Von 40 auf 105 Anrufe pro Monat in fünf Monaten.',
+        'Was ein Hut für 60 Dollar beim SEO-Audit eines Onlineshops zeigte.'],
+      fr: ['Étude de cas', 'Paroles de clients.', 'Lire l’étude de cas', 'Projets du studio',
+        'De 40 à 105 appels par mois en cinq mois.',
+        'Ce qu’un chapeau à 60 dollars a révélé lors de l’audit SEO de la boutique.'],
+      it: ['Caso studio', 'La voce dei clienti.', 'Leggi il caso studio', 'Progetti dello studio',
+        'Da 40 a 105 chiamate al mese in cinque mesi.',
+        'Cosa ha rivelato un cappello da 60 dollari durante l’audit SEO del negozio.'],
+      nl: ['Klantcase', 'Klanten aan het woord.', 'Bekijk de case', 'Studioprojecten',
+        'Van 40 naar 105 telefoontjes per maand in vijf maanden.',
+        'Wat een hoed van 60 dollar liet zien bij de SEO-audit van een webshop.'],
+      ru: ['Кейс клиента', 'Отзывы клиентов.', 'Читать кейс', 'Проекты студии',
+        'С 40 до 105 звонков в месяц за пять месяцев.',
+        'Что показала шляпа за 60 долларов при SEO-аудите интернет-магазина.'],
+    }[lang]
+    const clients = [[project('sydney-ac-repair'), sydneyText], [project('dannijopro-seo-audit'), auditText]]
+    const featured = flat(clients, ([d, text]) => `<a class="story-tile client-tile" data-reveal href="/${d.slug}">
+      <div class="story-media">${img(cover(d.slug))}</div>
+      <p class="category">${category} <span aria-hidden="true">·</span> ${esc(d.clientName)}</p>
+      <h3 lang="en">${cardTitle(esc(d.label))}</h3><p class="outcome">${esc(text)}</p>
+    </a>`)
+    const feedback = flat(clients, ([d]) => {
+      const { quote, summary, photo, credit } = d.feedback
+      return `<figure class="client-voice" data-reveal>
+        ${quote ? `<blockquote lang="en">“${esc(quote)}”</blockquote>` : `<p lang="en">${esc(summary)}</p>`}
+        <figcaption>${img(photo)}<div lang="en"><strong>${esc(d.clientName)}</strong>
+          <span>${esc(d.label)}</span><small>${esc(credit.replace(d.label + ' · ', ''))}</small></div>
+          <a href="/${d.slug}" aria-label="${esc(read)} — ${esc(d.label)}">${read}</a>
+        </figcaption>
+      </figure>`
+    })
+    return `<section class="wide highlights" id="work">
+        <div class="section-title"><h2 class="extended" data-words>${t[8]}</h2>${go('work', L.allWork)}</div>
+        <div class="home-clients">${featured}</div>
+      </section>
+      <section class="voices" id="testimonials" aria-labelledby="voices-title">
+        <div class="wide voice-layout">
+          <header><h2 id="voices-title">${en ? `What clients <span class="serif">${ring('say')}.</span>` : esc(title)}</h2>
+            <svg aria-hidden="true" viewBox="0 0 135 87" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" d="M6 7 C-3 40 51 71 66 42 C77 18 36 10 38 38 C40 68 98 75 128 57 M108 49 Q119 56 129 57 Q120 65 113 78"/>
+            </svg>
+          </header>
+          <div>${feedback}</div>
+        </div>
+      </section>
+      <section class="wide highlights studio-projects" aria-labelledby="prototypes-title">
+        <div class="section-title"><h2 class="extended" id="prototypes-title" data-words>${studioTitle}</h2></div>
+        ${cards(['northfield-analytics', 'still-point-studio', 'patel-sons-heating'])}
+      </section>`
+  }
   function home() {
     return (
       opening() +
       servicesBlock() +
       invitation() +
       feature() +
-      `<section class="wide highlights" id="work"><div class="section-title"><h2 class="extended" data-words>${t[8]}</h2>${go('work', L.allWork)}</div>${cards(['northfield-analytics', 'still-point-studio', 'patel-sons-heating'])}</section>` +
+      clientWork() +
       studioFeature() +
       readingList()
     )

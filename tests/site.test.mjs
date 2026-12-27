@@ -182,7 +182,7 @@ test('Each page family provides its navigation, interactions and motion targets'
 
 test('Service and project arrows stay attached to the final word', () => {
   const home = render('/')
-  assert.equal((home.match(/class="card-end"/g) || []).length, 7)
+  assert.equal((home.match(/class="card-end"/g) || []).length, 9)
   assert.ok(home.includes('A yoga <span class="card-end">studio</span>'))
   assert.ok(home.includes('Choose your language'))
   for (const topic of ['seo', 'geo', 'content-creation', 'web-development']) {
@@ -401,4 +401,24 @@ test('The DannijoPro client audit separates findings, recommendations and edited
   }
   assert.equal((html.match(/<strong>Recommendation<\/strong>/g) || []).length, 4)
   assert.ok(!html.includes('Hi Mark') && !html.includes('Feedback summarised by'))
+})
+
+test('Every homepage links each client story and distinguishes the quote from the summary', () => {
+  for (const path of ['/', '/de', '/fr', '/it', '/ru', '/nl']) {
+    const html = render(path)
+    const work = html.split('id="work"')[1].split('</section>')[0]
+    const feedback = html.split('id="testimonials"')[1].split('</section>')[0]
+    for (const route of ['/work/sydney-ac-repair', '/work/dannijopro-seo-audit']) {
+      const d = pages[route]
+      for (const part of [work, feedback]) {
+        assert.ok(part.includes('href="' + route + '"'), path)
+        assert.ok(part.includes(d.clientName), path)
+      }
+      assert.ok(feedback.includes(d.feedback.quote || d.feedback.summary), path)
+    }
+    assert.equal((feedback.match(/<blockquote/g) || []).length, 1, path)
+    assert.ok(feedback.includes('Feedback summarised by Aurelium Studio'), path)
+    assert.ok(feedback.includes('Lightly edited for clarity'), path)
+    assert.ok(html.includes('id="prototypes-title"'), path)
+  }
 })
