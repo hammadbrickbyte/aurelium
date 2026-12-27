@@ -371,3 +371,20 @@ test('Sydney case study publishes the four supplied comparisons and a matching C
   assert.equal((html.match(/<span>Month [1-5]<\/span>/g) || []).length, 5)
   assert.ok(!html.includes('Sample brief. This is a proposed approach'))
 })
+
+test('Case study sharing links and the Sydney feedback summary are accessible without scripts', () => {
+  for (const [path,page] of Object.entries(pages)) {
+    if (page.kind !== 'case') continue
+    const html = render(path)
+    const encoded = encodeURIComponent('https://aureliumstudio.com' + path)
+    for (const target of ['https://twitter.com/intent/tweet', 'https://www.linkedin.com/sharing/share-offsite/']) {
+      assert.ok(html.includes(target + '?url=' + encoded), path)
+    }
+    assert.ok(html.includes('aria-live="polite">Copy URL'), path)
+    assert.equal(html.includes('Jude Mason'), path === '/work/sydney-ac-repair')
+  }
+  const client = render('/work/sydney-ac-repair')
+  assert.ok(client.includes('class="case-head client-hero"'))
+  assert.ok(client.includes('Feedback summarised by Aurelium Studio'))
+  assert.ok(client.includes('sydney-split-system.webp'))
+})

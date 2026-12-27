@@ -188,6 +188,7 @@ All photographs below are editorial illustrations of the project topics. People 
 - `case-saas-answers.webp` · Thirdman · [Pexels 5582591](https://www.pexels.com/photo/close-up-photo-of-person-using-computer-5582591/) · 2020-10-22
 - `case-saas-onboarding-activation.webp` · Edmond Dantès · [Pexels 8555771](https://www.pexels.com/photo/a-woman-presenting-in-front-of-the-team-8555771/) · 2021-06-30
 - `case-salt-anchor-inn.webp` · JJ Perks · [Pexels 8567867](https://www.pexels.com/photo/bay-near-green-rocky-mountain-8567867/) · 2021-07-02
+- `sydney-split-system.webp` · Max Vakhtbovych · [Pexels 6186823](https://www.pexels.com/photo/bright-modern-room-interior-in-studio-6186823/) · 2020-12-14
 - `case-sydney-ac-repair.webp` · Mathias Reding · [Pexels 11363688](https://www.pexels.com/photo/close-up-of-an-apartment-building-11363688/) · 2022-03-04
 - `case-still-point-studio.webp` · Yan Krukau · [Pexels 8436627](https://www.pexels.com/photo/people-doing-yoga-together-8436627/) · 2021-06-22
 

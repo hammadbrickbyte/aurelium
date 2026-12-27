@@ -5833,7 +5833,7 @@ body:has(.sorting[open]) {
     display: block;
     font-size: 14px;
   }
-  .case-head .editorial-head .eyebrow > div:not(.share) {
+  .case-head .editorial-head .eyebrow > div:not(.share, .case-share) {
     display: grid;
     grid-template-columns: 30% minmax(0, 1fr);
     padding: 1em 0;
@@ -7558,4 +7558,97 @@ body:has(.choice-bar:not([hidden])) .site-end {padding-bottom:110px}
   .prose .ac-demand {font-size:clamp(12px,3.38vw,16px)}
   .prose .ac-demand :is(th,td) {padding-inline:.26em}
   .ac-months li {grid-template-columns:100%;gap:10px}
+}
+
+/* Case study sharing */
+.case-share {
+  color:inherit;display:grid;grid-template-columns:auto auto 1fr;gap:8px 3px;align-items:center;
+  font:500 clamp(14px,1.12vw,20px)/1.2 var(--body);text-align:left;
+}
+.case-share > span,.case-share input {grid-column:1/-1}
+.case-share :is(a,.case-copy-icon) {
+  width:40px;height:40px;display:grid;place-items:center;color:var(--paper);
+  background:var(--ink);border-radius:50%;transition:background .25s,color .25s;
+}
+.case-share svg {width:16px;height:16px;transition:transform .35s var(--snap)}
+.case-share button {display:flex;align-items:center;gap:9px;justify-self:end;padding-left:10px;font:inherit;color:inherit;white-space:nowrap}
+.case-share button svg {height:19px;width:19px}
+.case-share a:is(:hover,:focus-visible),.case-share button:is(:hover,:focus-visible) .case-copy-icon {background:#5930cd;color:white}
+.case-share :is(a,button):hover svg {transform:scale(1.18)}
+.case-share .copied .case-copy-icon {background:#aaf6cf;color:#172a24}
+.case-share .copied svg {display:none}
+.case-share .copied .case-copy-icon:before {content:'✓';font-size:19px}
+.case-share input {width:100%;min-width:0;font:inherit;color:#161423;background:white;padding:8px;border-radius:6px}
+.case-head .editorial-head .eyebrow .case-share {display:grid;grid-column:2;grid-template-columns:auto auto 1fr;gap:8px 3px;border:0;padding:0;margin-top:1em}
+@media (max-width:1150px) {
+  .case-head .editorial-head .eyebrow .case-share {grid-column:1/-1;max-width:320px}
+}
+@media (max-width:900px) {
+  .case-head .editorial-head .eyebrow .case-share {max-width:none;width:100%}
+}
+
+/* Sydney client story */
+body:has(.client-hero) .mast:not(.pinned) {position:absolute;inset:0 0 auto;margin-inline:auto;background:none;color:white}
+body:has(.client-hero):has(.mast.pinned) main {margin-top:0}
+.case-head.client-hero {
+  width:100%;max-width:none;isolation:isolate;position:relative;display:flex;flex-direction:column;
+  min-height:100svh;margin:0;padding:clamp(110px,10vw,190px) 0 clamp(40px,4vw,85px);
+  gap:clamp(65px,9vh,140px);color:white;background:#15222a;
+}
+.client-hero .panorama.expand {
+  position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;max-width:none;margin:0;
+  z-index:-2;clip-path:none;border-radius:0;overflow:hidden;
+}
+.client-hero .panorama.expand img {
+  width:154%;max-width:none;height:100%;object-fit:cover;object-position:left 56%;transform-origin:0 55%;
+}
+.client-hero:after,.client-feedback:after {content:'';position:absolute;inset:0;z-index:-1}
+.client-hero:after {
+  background:linear-gradient(90deg,#05121cbb,rgba(8,20,31,.52) 43%,#1116230a 76%),
+    linear-gradient(180deg,#070f20a3,transparent 25%,transparent 55%,#080f19e6);
+}
+.client-intro.wide,.client-meta.wide {width:90%;margin-inline:auto}
+.client-intro {margin-block:auto}
+.client-intro p {font:530 clamp(15px,1.24vw,23px)/1.3 var(--body)}
+.client-hero .client-intro h1 {
+  font:500 clamp(48px,5.6vw,128px)/1.04 var(--body);letter-spacing:-.052em;
+  max-width:10.4em;color:inherit;margin:.48em 0 .62em;
+}
+.client-intro h1 .serif {display:block;font:410 1em/1.04 var(--editorial);letter-spacing:-.032em;margin-top:.1em}
+.client-intro .button.exchange {--fill:var(--paper);--type:var(--ink);--diameter:clamp(54px,4.75vw,86px);font-size:clamp(15px,1.25vw,21px)}
+.client-meta {display:grid;grid-template-columns:1fr 2.6fr minmax(245px,1.35fr);gap:3vw;border-top:1px solid #ffffff73;padding-top:1.6em;font:460 clamp(15px,1.25vw,22px)/1.36 var(--body)}
+.client-meta b {font-weight:510}
+.client-meta p {margin-top:.78em}
+.client-meta .case-share :is(a,.case-copy-icon) {background:var(--paper);color:#162128}
+.client-meta .case-share :is(a:hover,button:hover .case-copy-icon) {background:#dfc6fc}
+.client-feedback {
+  position:relative;isolation:isolate;overflow:hidden;border-radius:8px;display:grid;align-items:center;
+  min-height:clamp(460px,44vw,870px);padding:5.5vw;color:white;background:#1b2127;
+}
+.client-feedback > img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 30%;z-index:-2}
+.client-feedback:after {background:linear-gradient(90deg,#140f0b08,#18120eb5 51%,#100c0bc9)}
+.client-feedback > div {width:54%;margin-left:auto}
+.client-feedback h2,.client-feedback strong {font:530 clamp(16px,1.35vw,26px)/1.2 var(--body);color:inherit;letter-spacing:-.02em}
+.client-feedback p.serif {font:410 clamp(38px,3.9vw,86px)/1.07 var(--editorial);letter-spacing:-.026em;margin:.86em 0}
+.client-credit span {display:block;margin-top:6px;font:440 clamp(14px,1.14vw,21px)/1.38 var(--body)}
+@media(max-width:900px) {
+  .client-hero .client-intro h1 {max-width:9em}
+  .client-meta {grid-template-columns:1fr 1.6fr;gap:22px}
+  .client-meta .case-share {grid-column:1/-1}
+  .client-hero .panorama.expand img {width:100%;object-position:17% center}
+  .client-feedback > div {width:67%}
+}
+@media(max-width:620px) {
+  .case-head.client-hero {padding:clamp(195px,32svh,360px) 0 34px;gap:44px}
+  .client-hero .panorama.expand img {height:54%;object-position:27% 60%}
+  .client-hero:after {background:linear-gradient(180deg,#0616269e,transparent 21%,#10202d99 34%,#10202d 53%)}
+  .client-hero .client-intro h1 {font-size:clamp(32px,10.25vw,58px);max-width:100%}
+  .client-intro .button.exchange {--diameter:48px}
+  .client-meta {font-size:14px;gap:20px 10px;padding-top:18px}
+  .client-meta p {margin-top:5px}
+  .client-feedback {padding:185px 6% 36px;align-items:end}
+  .client-feedback > div {width:100%}
+  .client-feedback > img {height:69%;object-position:0 0}
+  .client-feedback:after {background:linear-gradient(180deg,#17120d00 10%,#181310ad 32%,#181310 68%)}
+  .client-feedback p.serif {font-size:clamp(30px,8vw,42px)}
 }

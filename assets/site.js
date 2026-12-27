@@ -704,21 +704,47 @@ for (const arrow of all('[data-dir]')) {
   }
 }
 for (const copy of all('[data-copy]')) {
-  const label = copy.textContent
+  const label = one('[aria-live]', copy) || copy
+  const original = label.textContent
   const current = new URL(window.location.href)
   const url = current.hash.startsWith('#/') && current.protocol.startsWith('http')
     ? current.href.split('#').slice(0, 2).join('#')
     : copy.dataset.url
+  const group = copy.parentElement
+  const manual = one('input[readonly]', group)
+  for (const link of all('[data-social]', group)) {
+    const target = new URL(link.href)
+    target.searchParams.set('url', url)
+    link.href = target.href
+  }
+  let reset
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(url)
-      copy.textContent = copy.dataset.done
-      setTimeout(() => (copy.textContent = label), 1800)
+      if (manual) manual.hidden = true
+      label.textContent = copy.dataset.done
+      copy.classList.add('copied')
+      clearTimeout(reset)
+      reset = setTimeout(() => {
+        label.textContent = original
+        copy.classList.remove('copied')
+      }, 2000)
     } catch {
-      window.prompt(label, url)
+      if (!manual) return window.prompt(original, url)
+      manual.value = url
+      manual.hidden = false
+      manual.focus()
+      manual.select()
+      manual.onkeydown = e => {
+        if (e.key === 'Escape') {
+          manual.hidden = true
+          copy.focus()
+        }
+      }
     }
   }
-  one('[data-share]', copy.parentElement).onclick = async () => {
+  const share = one('[data-share]', group)
+  if (share) share.onclick = async () => {
     if (navigator.share) {
       try {
         await navigator.share({ title: document.title, url })

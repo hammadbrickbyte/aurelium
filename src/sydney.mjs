@@ -35,6 +35,11 @@ export const sydney = {
   lang: 'en', kind: 'case', client: true, slug: 'work/sydney-ac-repair',
   title: 'Sydney AC repair case study | From 40 to 105 monthly calls',
   desc: 'How a six-technician Sydney air conditioning team expanded its local search presence and grew monthly calls from 40 to 105 over five months.',
+  clientName: 'Jude Mason',
+  feedback: {
+    summary: 'Jude was pleased with the quality of the work and thanked our team.',
+    photo: 'sydney-split-system',
+  },
   label: 'Sydney AC repair', tag: 'Client case study',
   name: 'From 40 to 105 monthly calls in five months.',
   lead: 'A team of six technicians wanted customers across Sydney to find them for installations and maintenance as well as urgent repairs.',

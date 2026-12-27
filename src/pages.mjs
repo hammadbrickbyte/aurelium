@@ -432,17 +432,52 @@ export function render(route) {
       <output aria-live="polite">Enable JavaScript to try the prototype.</output><button type="button">Reset values</button></div>
       </section>`
   }
+  function caseShare() {
+    const url = encodeURIComponent(origin + route)
+    return `<div class="case-share" role="group" aria-label="Share this case study">
+      <span>Share</span>
+      <a href="https://twitter.com/intent/tweet?url=${url}" aria-label="Share on X" data-social="x" rel="noopener noreferrer" target="_blank">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.8 2h3.5l-7.8 8.9L23.6 22h-7.1l-5.6-6.9L4.8 22H1.3l8-9.1L.6 2h7.3l5 6.3L18.8 2Zm-1.2 18h2L6.8 3.9H4.6Z"/></svg></a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}" aria-label="Share on LinkedIn" data-social="linkedin" rel="noopener noreferrer" target="_blank">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><circle cx="4.4" cy="4.8" r="2.4"/><path d="M2.3 9h4.2v13H2.3ZM9 9h4v1.8a4.6 4.6 0 0 1 4.1-2.2c4.4 0 5 3 5 6.5V22h-4.2v-6.1c0-1.7-.1-3.7-2.3-3.7S13.2 14 13.2 16v6H9Z"/></svg></a>
+      <button type="button" data-copy data-url="${origin + route}" data-done="Copied"><span aria-live="polite">Copy URL</span>
+        <span class="case-copy-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M15 8V4H4v11h4"/></svg></span></button>
+      <input hidden aria-label="Case study URL for manual copying" readonly>
+    </div>`
+  }
+  function clientHero(service) {
+    return `<header class="case-head client-hero">
+      <div class="panorama expand">${img(cover(slug), page.alt, true)}</div>
+      <div class="client-intro wide">
+        <p data-reveal>${esc(page.tag)}</p>
+        <h1>${esc(page.label)}<span class="serif">${headline(esc(page.name), '105', false)}</span></h1>
+        ${tag('#results','See the results','button lab-link')}
+      </div>
+      <div class="client-meta wide">
+        <div><b>Client</b><p>${esc(page.clientName)}</p></div>
+        <div><b>Services</b><p>${esc(service)}</p></div>
+        ${caseShare()}
+      </div>
+    </header>`
+  }
   function casePage() {
     const k = slug.split('/')[1],
       [, service] = workArt[k]
     const matching = services.filter((s) => s.example === k || service.toLowerCase().includes(s.name.split(' ')[0].toLowerCase()))
     const note = page.note || (page.study ? 'Built in-house at Aurelium Studio. The inputs are illustrative. The results below come from testing this prototype.' : projectGroup(k) === 'concept' ? 'Sample brief. This is a proposed approach with illustrative photography.' : 'Aurelium Studio’s own website.')
     const h = k !== 'aurelium-studio' ? page.name : 'How we kept the original website addresses'
-    return `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${projectType(k)}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${share()}</div>
-     <h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(h), k === 'salt-anchor-inn' ? 'room' : true, false)}</span></h1>${page.chart ? tag('#results','See the results','button lab-link') : page.study ? tag('#prototype','Try the prototype','button lab-link') : ''}</header>
-     <div class="panorama expand">${img(cover(slug), page.alt, true)}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>
+    const hero = page.client ? clientHero(service) : `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${projectType(k)}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${caseShare()}</div>
+     <h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(h), k === 'salt-anchor-inn' ? 'room' : true, false)}</span></h1>${page.study ? tag('#prototype','Try the prototype','button lab-link') : ''}</header>
+     <div class="panorama expand">${img(cover(slug), page.alt, true)}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>`
+    return `${hero}
      ${k === 'salt-anchor-inn' ? experience.film(true) : ''}
      ${page.chart || prototype(k, page.study)}
+     ${page.feedback ? `<section class="client-feedback wide" aria-labelledby="client-feedback-heading">
+       ${img(page.feedback.photo)}
+       <div><h2 id="client-feedback-heading">Client feedback</h2>
+       <p class="serif" data-reveal>${esc(page.feedback.summary)}</p>
+       <div class="client-credit"><strong>${esc(page.clientName)}</strong><span>${esc(page.label)} · Feedback summarised by Aurelium Studio</span></div></div>
+     </section>` : ''}
      <article class="wrap reading narrative"><aside><p>${note}</p>${flat(matching, s => go('services/' + s.slug, s.name, 'button button-outline case-service'))}${go('work', 'All work')}</aside>${prose(page.body)}</article>
      ${k === 'aurelium-studio' ? experience.evidence() : ''}
      ${cta()}<section class="more-projects wide"><h2 class="extended" data-words>More projects</h2><div class="story-grid">${flat([1,2,3], i => workTile(projects[(projects.indexOf(k) + i) % projects.length]))}</div></section>`
