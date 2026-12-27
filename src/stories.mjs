@@ -352,27 +352,37 @@ export function studio({
   const invitation = () =>
     `<section class="invitation"><div class="question-line" data-reveal><p class="topic">${t[7]}</p><h2>${en ? `What can we do for ${ring('you')}?` : headline(esc(t[6]), true, false)}</h2></div><div class="ctas">${contact(en ? 'Reach out' : L.contact)}</div></section>`
   function clientWork() {
-    const [category, title, read, studioTitle, sydneyText, auditText] = {
+    const [category, title, read, studioTitle, sydneyText, auditText, travelText] = {
       en: ['Client case study', 'What clients say.', 'Read case study', 'Studio projects',
         'From 40 to 105 monthly calls in five months.',
-        'What a $60 hat revealed in an e-commerce SEO audit.'],
+        'What a $60 hat revealed in an e-commerce SEO audit.',
+        'How we planned 48 travel guides around the choices visitors face.'],
       de: ['Kundenprojekt', 'Kundenstimmen.', 'Zur Fallstudie', 'Studioprojekte',
         'Von 40 auf 105 Anrufe pro Monat in fünf Monaten.',
-        'Was ein Hut für 60 Dollar beim SEO-Audit eines Onlineshops zeigte.'],
+        'Was ein Hut für 60 Dollar beim SEO-Audit eines Onlineshops zeigte.',
+        'Wie wir 48 Reiseführer rund um die Fragen von Reisenden planten.'],
       fr: ['Étude de cas', 'Paroles de clients.', 'Lire l’étude de cas', 'Projets du studio',
         'De 40 à 105 appels par mois en cinq mois.',
-        'Ce qu’un chapeau à 60 dollars a révélé lors de l’audit SEO de la boutique.'],
+        'Ce qu’un chapeau à 60 dollars a révélé lors de l’audit SEO de la boutique.',
+        'Les questions des voyageurs ont guidé la préparation de 48 articles.'],
       it: ['Caso studio', 'La voce dei clienti.', 'Leggi il caso studio', 'Progetti dello studio',
         'Da 40 a 105 chiamate al mese in cinque mesi.',
-        'Cosa ha rivelato un cappello da 60 dollari durante l’audit SEO del negozio.'],
+        'Cosa ha rivelato un cappello da 60 dollari durante l’audit SEO del negozio.',
+        'Come abbiamo pianificato 48 guide partendo dalle domande di chi viaggia.'],
       nl: ['Klantcase', 'Klanten aan het woord.', 'Bekijk de case', 'Studioprojecten',
         'Van 40 naar 105 telefoontjes per maand in vijf maanden.',
-        'Wat een hoed van 60 dollar liet zien bij de SEO-audit van een webshop.'],
+        'Wat een hoed van 60 dollar liet zien bij de SEO-audit van een webshop.',
+        'Hoe we 48 reisgidsen planden aan de hand van vragen van reizigers.'],
       ru: ['Кейс клиента', 'Отзывы клиентов.', 'Читать кейс', 'Проекты студии',
         'С 40 до 105 звонков в месяц за пять месяцев.',
-        'Что показала шляпа за 60 долларов при SEO-аудите интернет-магазина.'],
+        'Что показала шляпа за 60 долларов при SEO-аудите интернет-магазина.',
+        'Как мы составили план 48 статей на основе вопросов путешественников.'],
     }[lang]
-    const clients = [[project('sydney-ac-repair'), sydneyText], [project('dannijopro-seo-audit'), auditText]]
+    const clients = [
+      [project('aussie-bucket-list'), travelText],
+      [project('sydney-ac-repair'), sydneyText],
+      [project('dannijopro-seo-audit'), auditText],
+    ]
     const featured = flat(clients, ([d, text]) => `<a class="story-tile client-tile" data-reveal href="/${d.slug}">
       <div class="story-media">${img(cover(d.slug))}</div>
       <p class="category">${category} <span aria-hidden="true">·</span> ${esc(d.clientName)}</p>
@@ -422,7 +432,7 @@ export function studio({
     const order = projects
     return `<div class="wide collection">
      <div class="invitation"><div class="question-line"><p class="topic">${t[8]}</p><h1>${en ? `Work you can ${ring('try')} <span class="serif">for yourself.</span>` : esc(pages[href('work')].name)}</h1></div></div>
-     <p class="work-note" lang="en">Explore the DannijoPro store audit and the Sydney AC project. Try 15 tools we built in-house, see our website rebuild or browse 10 sample briefs.</p>
+     <p class="work-note" lang="en">Explore the Aussie Bucket List content plan, the Sydney AC project and the DannijoPro store audit. Try 15 tools we built in-house, see our website rebuild or browse 10 sample briefs.</p>
      <div class="index-bar"><p>${en ? 'Showing' : ' '} <span data-total>${order.length}</span> ${en ? 'projects' : L.work}</p>
      ${panel(
        'Filters',
@@ -430,7 +440,7 @@ export function studio({
      <nav class="disciplines">${['SEO', 'GEO', 'Content', 'Web', 'E-commerce'].map((label) => `<button data-discipline="${label}" aria-pressed="false">${label}</button>`).join('')}</nav>`,
        en ? 'See work' : L.work,
      )}</div>
-     <div class="featured-row"><p>${L.selected}</p>${cards(['dannijopro-seo-audit', 'sydney-ac-repair', stories[0]])}</div>
+     <div class="featured-row"><p>${L.selected}</p>${cards(['aussie-bucket-list', 'sydney-ac-repair', 'dannijopro-seo-audit'])}</div>
      <div class="listing project-index" id="industry-case-studies" lang="en"><div class="index-label"><span>Project</span><span>Focus</span><span>Services</span><span></span></div>
       ${flat(order, (k) => {
         const [, service] = workArt[k]
@@ -453,7 +463,7 @@ export function studio({
       ([a, v]) =>
         `<p class="comparison-row"><span>${a}</span><span>${Object.values(pages).filter((p) => !p.client && !['sitemap','cookie-policy','accessibility','pricing'].includes(p.slug) && ({ services: 'services', work: 'work', insights: 'articles' }[p.slug.split('/')[0]] || 'core') === v).length}</span>${tag(origin + '/sitemap-' + v + '.xml', 'Source', 'button button-outline')}</p>`,
     )}
-    <small>These counts cover the original addresses. The two client case studies, site map, pricing pages, cookie policy and accessibility statement are additional pages.</small></div></section>`
+    <small>These counts cover the original addresses. The three client case studies, site map, pricing pages, cookie policy and accessibility statement are additional pages.</small></div></section>`
   }
   return { home, invitation, process, nav, loop, portfolio, evidence, film }
 }

@@ -1,3 +1,4 @@
+import { aussie } from './aussie.mjs'
 import { dannijopro } from './dannijopro.mjs'
 import { sydney } from './sydney.mjs'
 import { addPricing, pricingPage, pricingLabel, planChoices } from './pricing.mjs'
@@ -17,7 +18,7 @@ export const pages = Object.assign(
 )
 addPolicies(pages)
 addPricing(pages)
-for (const project of [sydney, dannijopro]) pages['/' + project.slug] = project
+for (const project of [sydney, dannijopro, aussie]) pages['/' + project.slug] = project
 Object.assign(pages['/'], {
   title: 'SEO, GEO, Content and Web Development | Aurelium Studio',
   desc: 'Visitors leaving without getting in touch? Aurelium Studio helps customers find you on Google and in AI search, understand your offer and make an enquiry.',

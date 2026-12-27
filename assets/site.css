@@ -7710,7 +7710,7 @@ body:has(.client-hero):has(.mast.pinned) main {margin-top:0}
 }
 
 /* Homepage case studies and client feedback */
-.home-clients {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.home-clients {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .homepage .highlights .home-clients .client-tile {width:100%;margin:0;min-width:0}
 .homepage .highlights .home-clients .client-tile .story-media {aspect-ratio:1.74;background:#c9d2d1}
 .home-clients .story-media img {object-position:center 44%}
@@ -7763,4 +7763,19 @@ body:has(.client-hero):has(.mast.pinned) main {margin-top:0}
   .client-voice figcaption a:after {width:2.3em}
   .voice-layout h2 {font-size:clamp(30px,7.8vw,43px)}
   .client-voice figcaption img {width:54px}
+}
+
+[data-path="/work/aussie-bucket-list"] .client-hero .panorama img {width:100%;object-position:63% 56%}
+[data-path="/work/aussie-bucket-list"] .audit-findings {background:#cee9ec;color:#0b3941}
+[data-path="/work/aussie-bucket-list"] .client-feedback > img {object-position:center 52%}
+@media(min-width:761px) {
+  [data-path="/work/aussie-bucket-list"] .client-hero:after {
+    background:linear-gradient(90deg,#06292cf0,#08343985 48%,transparent 80%),
+               linear-gradient(#061f2bbb,transparent 26%,transparent 60%,#071f26ec)
+  }
+}
+@media(min-width:651px) and (max-width:960px) {
+  .home-clients .story-tile h3 {font-size:clamp(20px,2.8vw,26px)}
+  .home-clients .story-tile .outcome {font-size:16px}
+  .homepage .highlights .home-clients .client-tile .story-media {aspect-ratio:1.28}
 }

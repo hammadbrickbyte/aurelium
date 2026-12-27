@@ -85,7 +85,7 @@ test('Preview, media ranges and contact processing', async (t) => {
 test('Every entry in the source sitemaps has a page in this build', () => {
   const original = JSON.parse(readFileSync(new URL('source-paths.json', import.meta.url), 'utf8'))
   assert.equal(Object.keys(original).length, 374)
-  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/work/dannijopro-seo-audit', '/work/sydney-ac-repair', '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
+  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/work/aussie-bucket-list', '/work/dannijopro-seo-audit', '/work/sydney-ac-repair', '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
   for (const path of Object.keys(original)) {
     assert.equal(
       { services: 'services', work: 'work', insights: 'articles' }[pages[path].slug.split('/')[0]] ||
@@ -96,7 +96,7 @@ test('Every entry in the source sitemaps has a page in this build', () => {
 })
 test('Portfolio separates interactive studies, sample briefs and the website rebuild', () => {
   const portfolio = render('/work')
-  assert.equal((portfolio.match(/<small>Client case study/g) || []).length, 2)
+  assert.equal((portfolio.match(/<small>Client case study/g) || []).length, 3)
   assert.ok(portfolio.includes('href="/work/sydney-ac-repair" data-type="client"'))
   assert.equal((portfolio.match(/<small>Sample brief/g) || []).length, 10)
   assert.equal((portfolio.match(/<small>Website rebuild/g) || []).length, 1)
@@ -159,7 +159,7 @@ test('Each page family provides its navigation, interactions and motion targets'
     assert.match(html, /data-top/, url)
     if (page.slug === 'work') {
       assert.match(html, /class="sorting"/, url)
-      assert.equal((html.match(/class="project-row"/g) || []).length, 28)
+      assert.equal((html.match(/class="project-row"/g) || []).length, 29)
       assert.match(html, /data-discipline="SEO"/, url)
     }
     if (page.slug === 'contact') {
@@ -182,13 +182,13 @@ test('Each page family provides its navigation, interactions and motion targets'
 
 test('Service and project arrows stay attached to the final word', () => {
   const home = render('/')
-  assert.equal((home.match(/class="card-end"/g) || []).length, 9)
+  assert.equal((home.match(/class="card-end"/g) || []).length, 10)
   assert.ok(home.includes('A yoga <span class="card-end">studio</span>'))
   assert.ok(home.includes('Choose your language'))
   for (const topic of ['seo', 'geo', 'content-creation', 'web-development']) {
     assert.ok(home.includes('/assets/photo-' + topic + '.webp'))
   }
-  assert.equal((render('/work').match(/class="card-end"/g) || []).length, 31)
+  assert.equal((render('/work').match(/class="card-end"/g) || []).length, 32)
   assert.ok(render('/work/salt-anchor-inn').includes('class="ink-word">room<svg'))
 })
 
@@ -408,7 +408,7 @@ test('Every homepage links each client story and distinguishes the quote from th
     const html = render(path)
     const work = html.split('id="work"')[1].split('</section>')[0]
     const feedback = html.split('id="testimonials"')[1].split('</section>')[0]
-    for (const route of ['/work/sydney-ac-repair', '/work/dannijopro-seo-audit']) {
+    for (const route of ['/work/aussie-bucket-list', '/work/sydney-ac-repair', '/work/dannijopro-seo-audit']) {
       const d = pages[route]
       for (const part of [work, feedback]) {
         assert.ok(part.includes('href="' + route + '"'), path)
@@ -416,9 +416,22 @@ test('Every homepage links each client story and distinguishes the quote from th
       }
       assert.ok(feedback.includes(d.feedback.quote || d.feedback.summary), path)
     }
-    assert.equal((feedback.match(/<blockquote/g) || []).length, 1, path)
+    assert.equal((feedback.match(/<blockquote/g) || []).length, 2, path)
     assert.ok(feedback.includes('Feedback summarised by Aurelium Studio'), path)
     assert.ok(feedback.includes('Lightly edited for clarity'), path)
     assert.ok(html.includes('id="prototypes-title"'), path)
   }
+})
+
+test('Aussie Bucket List shows the travel plan and the supplied testimonial', () => {
+  const route = '/work/aussie-bucket-list'
+  const html = render(route)
+  assert.ok(render('/work').includes('href="' + route + '" data-type="client"'))
+  assert.ok(render('/sitemap').includes('href="' + route + '"'))
+  for (const part of ['Samantha Porter', '“I really enjoyed working on this.”', '48 briefs',
+    'Magnetic Island', 'Bruny Island', 'Fitzroy Island', '819 entries', '621 entries',
+    'id="islands"', 'href="#islands"', 'case-aussie-bucket-list.webp', 'bruny-island.webp',
+    'Share this case study', 'Copy URL']) assert.ok(html.includes(part), part)
+  assert.equal((html.split('id="islands"')[1].split('</section>')[0].match(/<details/g) || []).length, 4)
+  assert.doesNotMatch(html, /Lightly edited|Feedback summarised|\.xlsm/)
 })

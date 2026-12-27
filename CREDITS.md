@@ -189,6 +189,8 @@ All photographs below are editorial illustrations of the project topics. People 
 - `case-saas-onboarding-activation.webp` · Edmond Dantès · [Pexels 8555771](https://www.pexels.com/photo/a-woman-presenting-in-front-of-the-team-8555771/) · 2021-06-30
 - `case-salt-anchor-inn.webp` · JJ Perks · [Pexels 8567867](https://www.pexels.com/photo/bay-near-green-rocky-mountain-8567867/) · 2021-07-02
 - `sydney-split-system.webp` · Max Vakhtbovych · [Pexels 6186823](https://www.pexels.com/photo/bright-modern-room-interior-in-studio-6186823/) · 2020-12-14
+- `case-aussie-bucket-list.webp` · Fitzroy Island · Dasun Ransinghe · [Pexels 10796462](https://www.pexels.com/photo/aerial-view-of-boats-on-sea-near-green-mountain-10796462/) · 2022-01-09
+- `bruny-island.webp` · Bruny Island · Ken Cheung · [Pexels 9096113](https://www.pexels.com/photo/an-aerial-shot-of-the-bruny-island-in-tasmania-9096113/) · 2021-08-07
 - `case-dannijopro-seo-audit.webp` · KoolShooters · [Pexels 6076409](https://www.pexels.com/photo/basketball-on-a-floor-with-white-line-6076409/) · 2020-12-04
 - `dannijopro-stitching.webp` · Mariya Muschard · [Pexels 11359034](https://www.pexels.com/photo/close-up-of-a-person-sewing-11359034/) · 2022-03-03
 - `case-sydney-ac-repair.webp` · Mathias Reding · [Pexels 11363688](https://www.pexels.com/photo/close-up-of-an-apartment-building-11363688/) · 2022-03-04

@@ -227,6 +227,7 @@ export const services = [
   },
 ]
 export const workArt = {
+  'aussie-bucket-list': ['islands', 'Travel content strategy, SEO research and editorial planning'],
   'dannijopro-seo-audit': ['basketball', 'E-commerce SEO, competitor analysis and content strategy'],
   'sydney-ac-repair': ['cooling', 'SEO, GEO, content and web development'],
   'ember-oak': ['chef', 'Local SEO and web design', 'Making Tuesday as easy to book as Saturday.'],
