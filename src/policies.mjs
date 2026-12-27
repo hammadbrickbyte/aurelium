@@ -64,7 +64,7 @@ export function noticePage(slug, ring) {
     ${settings ? '<button class="button" type="button" data-preferences>Cookie settings</button>' : '<a class="button" href="/contact#contact">Suggest a correction</a>'}</header>
     <div class="notice-layout"><nav aria-label="On this page"><p>On this page</p>${d.sections.map(([title],i)=>`<a href="#part-${i+1}">${title}</a>`).join('')}</nav>
     <div>${d.sections.map(([title,...text],i)=>`<section id="part-${i+1}"><h2>${title}</h2>${text.map(p=>`<p>${p}</p>`).join('')}</section>`).join('')}</div></div>
-    <nav class="notice-related" aria-label="Other policies">${Object.entries(notices).filter(([key])=>key!==slug).map(([key,item])=>`<a href="/${key}">${item.title} <span aria-hidden="true">↗</span></a>`).join('')}</nav>
+    <nav class="notice-related" aria-label="Other policies">${Object.entries(notices).filter(([key])=>key!==slug).map(([key,item])=>`<a href="/${key}">${item.title}</a>`).join('')}</nav>
   </article>`
 }
 

@@ -342,6 +342,7 @@ test('Every footer uses 2027 and home links go to the full contact page in the c
 test('Policies, preference controls and service checks can be reached', () => {
   for (const [url, page] of Object.entries(pages)) {
     const html = render(url)
+    assert.doesNotMatch(html, /↗|&#(?:8599|x2197);|&nearr;/i, url)
     const foot = html.split('<footer')[1].split('</footer>')[0]
     for (const name of ['privacy', 'cookie-policy', 'editorial-policy', 'accessibility']) {
       assert.ok(foot.includes('/' + name + '"'), url)
@@ -352,6 +353,14 @@ test('Policies, preference controls and service checks can be reached', () => {
     }
     if (page.kind === 'notice') {
       assert.ok(html.includes('class="notice-layout"'), url)
+      const related = html.match(/<nav class="notice-related"[^>]*>(.*?)<\/nav>/s)?.[1]
+      const links = [...related.matchAll(/<a href="([^"]+)"[^>]*>[^<]+<\/a>/g)].map(m => m[1])
+      assert.equal(new Set(links).size, 3, url)
+      for (const path of links) {
+        assert.notEqual(path, url)
+        assert.equal(pages[path]?.lang, page.lang, path)
+        assert.equal(pages[path]?.kind, 'notice', path)
+      }
       for (const [, id] of html.matchAll(/href="#(part-\d+)"/g)) assert.ok(html.includes('id="' + id + '"'), id)
     }
     if (page.kind === 'detail') {
