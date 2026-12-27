@@ -85,7 +85,7 @@ test('Preview, media ranges and contact processing', async (t) => {
 test('Every entry in the source sitemaps has a page in this build', () => {
   const original = JSON.parse(readFileSync(new URL('source-paths.json', import.meta.url), 'utf8'))
   assert.equal(Object.keys(original).length, 374)
-  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/work/sydney-ac-repair', '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
+  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/work/dannijopro-seo-audit', '/work/sydney-ac-repair', '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
   for (const path of Object.keys(original)) {
     assert.equal(
       { services: 'services', work: 'work', insights: 'articles' }[pages[path].slug.split('/')[0]] ||
@@ -96,7 +96,7 @@ test('Every entry in the source sitemaps has a page in this build', () => {
 })
 test('Portfolio separates interactive studies, sample briefs and the website rebuild', () => {
   const portfolio = render('/work')
-  assert.equal((portfolio.match(/<small>Client case study/g) || []).length, 1)
+  assert.equal((portfolio.match(/<small>Client case study/g) || []).length, 2)
   assert.ok(portfolio.includes('href="/work/sydney-ac-repair" data-type="client"'))
   assert.equal((portfolio.match(/<small>Sample brief/g) || []).length, 10)
   assert.equal((portfolio.match(/<small>Website rebuild/g) || []).length, 1)
@@ -159,7 +159,7 @@ test('Each page family provides its navigation, interactions and motion targets'
     assert.match(html, /data-top/, url)
     if (page.slug === 'work') {
       assert.match(html, /class="sorting"/, url)
-      assert.equal((html.match(/class="project-row"/g) || []).length, 27)
+      assert.equal((html.match(/class="project-row"/g) || []).length, 28)
       assert.match(html, /data-discipline="SEO"/, url)
     }
     if (page.slug === 'contact') {
@@ -188,7 +188,7 @@ test('Service and project arrows stay attached to the final word', () => {
   for (const topic of ['seo', 'geo', 'content-creation', 'web-development']) {
     assert.ok(home.includes('/assets/photo-' + topic + '.webp'))
   }
-  assert.equal((render('/work').match(/class="card-end"/g) || []).length, 30)
+  assert.equal((render('/work').match(/class="card-end"/g) || []).length, 31)
   assert.ok(render('/work/salt-anchor-inn').includes('class="ink-word">room<svg'))
 })
 
@@ -387,4 +387,18 @@ test('Case study sharing links and the Sydney feedback summary are accessible wi
   assert.ok(client.includes('class="case-head client-hero"'))
   assert.ok(client.includes('Feedback summarised by Aurelium Studio'))
   assert.ok(client.includes('sydney-split-system.webp'))
+})
+
+test('The DannijoPro client audit separates findings, recommendations and edited feedback', () => {
+  const path = '/work/dannijopro-seo-audit'
+  const html = render(path)
+  assert.ok(render('/work').includes('href="' + path + '" data-type="client"'))
+  assert.ok(render('/sitemap').includes('href="' + path + '"'))
+  for (const text of ['Peter Kalanda','Explore the audit','id="findings"', '$60 Boston Celtics bucket hat',
+    '$375 Camo Initial Bag','Mitchell &amp; Ness','Pro Standard','Nike','14 November 2025',
+    'Lightly edited for clarity','on-page, off-page and technical issues','dannijopro-stitching.webp']) {
+    assert.ok(html.includes(text), text)
+  }
+  assert.equal((html.match(/<strong>Recommendation<\/strong>/g) || []).length, 4)
+  assert.ok(!html.includes('Hi Mark') && !html.includes('Feedback summarised by'))
 })

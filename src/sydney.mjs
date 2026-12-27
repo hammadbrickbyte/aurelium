@@ -36,7 +36,10 @@ export const sydney = {
   title: 'Sydney AC repair case study | From 40 to 105 monthly calls',
   desc: 'How a six-technician Sydney air conditioning team expanded its local search presence and grew monthly calls from 40 to 105 over five months.',
   clientName: 'Jude Mason',
+  highlight: '105',
+  jump: ['#results', 'See the results'],
   feedback: {
+    credit: 'Sydney AC repair · Feedback summarised by Aurelium Studio',
     summary: 'Jude was pleased with the quality of the work and thanked our team.',
     photo: 'sydney-split-system',
   },
@@ -45,7 +48,7 @@ export const sydney = {
   lead: 'A team of six technicians wanted customers across Sydney to find them for installations and maintenance as well as urgent repairs.',
   alt: 'An outdoor air conditioning unit mounted beside an apartment balcony',
   note: 'Services used on this project',
-  chart,
+  overview: chart,
   body: `<section><h2>Project at a glance</h2>
   <dl class="ac-facts">
     <div><dt>Client</dt><dd>Air conditioning company with six technicians serving Sydney and surrounding suburbs</dd></div>

@@ -7629,7 +7629,7 @@ body:has(.client-hero):has(.mast.pinned) main {margin-top:0}
 .client-feedback:after {background:linear-gradient(90deg,#140f0b08,#18120eb5 51%,#100c0bc9)}
 .client-feedback > div {width:54%;margin-left:auto}
 .client-feedback h2,.client-feedback strong {font:530 clamp(16px,1.35vw,26px)/1.2 var(--body);color:inherit;letter-spacing:-.02em}
-.client-feedback p.serif {font:410 clamp(38px,3.9vw,86px)/1.07 var(--editorial);letter-spacing:-.026em;margin:.86em 0}
+.client-feedback .serif {font:410 clamp(38px,3.9vw,86px)/1.07 var(--editorial);letter-spacing:-.026em;margin:.86em 0}
 .client-credit span {display:block;margin-top:6px;font:440 clamp(14px,1.14vw,21px)/1.38 var(--body)}
 @media(max-width:900px) {
   .client-hero .client-intro h1 {max-width:9em}
@@ -7650,5 +7650,61 @@ body:has(.client-hero):has(.mast.pinned) main {margin-top:0}
   .client-feedback > div {width:100%}
   .client-feedback > img {height:69%;object-position:0 0}
   .client-feedback:after {background:linear-gradient(180deg,#17120d00 10%,#181310ad 32%,#181310 68%)}
-  .client-feedback p.serif {font-size:clamp(30px,8vw,42px)}
+  .client-feedback .serif {font-size:clamp(30px,8vw,42px)}
+}
+
+/* DannijoPro audit */
+[data-path="/work/dannijopro-seo-audit"] .client-hero {background:#112c25}
+[data-path="/work/dannijopro-seo-audit"] .client-hero .panorama img {
+  width:100%;object-position:78% 40%
+}
+[data-path="/work/dannijopro-seo-audit"] .client-hero:after {
+  background:linear-gradient(90deg,#061d1ce0,#0e2d2480 48%,transparent 75%),
+             linear-gradient(#07181599,transparent 26%,transparent 57%,#0e1713ee);
+}
+[data-path="/work/dannijopro-seo-audit"] .client-meta p {max-width:31ch}
+.audit-findings {
+  margin-block:var(--pause);display:grid;grid-template-columns:3fr 4fr;gap:8%;
+  padding:clamp(28px,4.8vw,112px);background:#ceeade;color:#17382e;border-radius:8px;
+  font:440 clamp(17px,1.35vw,27px)/1.45 var(--body);letter-spacing:-.016em;scroll-margin-top:100px
+}
+.audit-findings h2 {font:500 clamp(36px,4vw,79px)/1.08 var(--body);letter-spacing:-.052em;margin:.6em 0 .44em}
+.audit-findings p + p {margin-top:1em}
+.audit-findings > div:first-child p:last-child {font-size:.86em}
+.audit-findings details {border-top:1px solid #153c3666}
+.audit-findings details:last-child {border-bottom:1px solid #153c3666}
+.audit-findings summary {
+  display:grid;grid-template-columns:1.5em 1fr 1.6em;align-items:center;gap:.6em;list-style:none;
+  padding:.94em .36em .94em 0;font:510 clamp(19px,1.78vw,36px)/1.2 var(--body);letter-spacing:-.034em;cursor:pointer
+}
+.audit-findings summary::-webkit-details-marker {display:none}
+.audit-findings summary span {font-size:.65em;letter-spacing:0}
+.audit-findings summary:after {
+  content:'+';display:grid;place-items:center;width:1.6em;aspect-ratio:1;border-radius:50%;font-weight:400;
+  background:#14382e;color:white;transition:rotate .3s var(--ease)
+}
+.audit-findings details[open] summary:after {rotate:45deg}
+.audit-findings details div {padding:0 1em 1.8em 2.75em}
+.client-feedback blockquote.serif {text-wrap:balance}
+[data-path="/work/dannijopro-seo-audit"] .ac-facts + p {margin-top:1em}
+.audit-findings strong {display:block;margin-bottom:.2em;font-weight:600}
+[data-path="/work/dannijopro-seo-audit"] .ac-facts div {grid-template-columns:31% 1fr;gap:1em}
+[data-path="/work/dannijopro-seo-audit"] .narrative .prose section h2 {font-family:var(--body);font-weight:520}
+@media(min-width:1001px) {
+  [data-path="/work/dannijopro-seo-audit"] .narrative .prose {grid-column:3/8;max-width:71ch}
+}
+@media(max-width:960px) {
+  .audit-findings {grid-template-columns:100%;gap:32px}
+}
+@media(max-width:620px) {
+  [data-path="/work/dannijopro-seo-audit"] .client-hero .panorama img {object-position:81% center}
+  [data-path="/work/dannijopro-seo-audit"] .client-hero:after {
+    background:linear-gradient(#091511a6,transparent 16%,#112c258a 30%,#112c25 53%)
+  }
+  [data-path="/work/dannijopro-seo-audit"] .ac-facts div {grid-template-columns:100%;gap:.5em}
+  [data-path="/work/dannijopro-seo-audit"] .ac-facts dt {font-size:1em}
+  .audit-findings {padding:26px 16px}
+  .audit-findings details div {padding:0 0 1.5em}
+  .audit-findings summary {grid-template-columns:1.2em minmax(0,1fr) 1.6em;gap:.4em;font-size:clamp(16px,4.8vw,19px);overflow-wrap:break-word}
+  .client-feedback blockquote.serif {font-size:clamp(26px,7.3vw,39px)}
 }

@@ -366,7 +366,7 @@ export function studio({
     const order = projects
     return `<div class="wide collection">
      <div class="invitation"><div class="question-line"><p class="topic">${t[8]}</p><h1>${en ? `Work you can ${ring('try')} <span class="serif">for yourself.</span>` : esc(pages[href('work')].name)}</h1></div></div>
-     <p class="work-note" lang="en">See how a Sydney air conditioning company reached 105 calls a month. You can also try 15 tools we built in-house, explore our website rebuild and browse 10 sample briefs.</p>
+     <p class="work-note" lang="en">Explore the DannijoPro store audit and the Sydney AC project. Try 15 tools we built in-house, see our website rebuild or browse 10 sample briefs.</p>
      <div class="index-bar"><p>${en ? 'Showing' : ' '} <span data-total>${order.length}</span> ${en ? 'projects' : L.work}</p>
      ${panel(
        'Filters',
@@ -374,7 +374,7 @@ export function studio({
      <nav class="disciplines">${['SEO', 'GEO', 'Content', 'Web', 'E-commerce'].map((label) => `<button data-discipline="${label}" aria-pressed="false">${label}</button>`).join('')}</nav>`,
        en ? 'See work' : L.work,
      )}</div>
-     <div class="featured-row"><p>${L.selected}</p>${cards(['sydney-ac-repair', ...stories.slice(0, 2)])}</div>
+     <div class="featured-row"><p>${L.selected}</p>${cards(['dannijopro-seo-audit', 'sydney-ac-repair', stories[0]])}</div>
      <div class="listing project-index" id="industry-case-studies" lang="en"><div class="index-label"><span>Project</span><span>Focus</span><span>Services</span><span></span></div>
       ${flat(order, (k) => {
         const [, service] = workArt[k]
@@ -397,7 +397,7 @@ export function studio({
       ([a, v]) =>
         `<p class="comparison-row"><span>${a}</span><span>${Object.values(pages).filter((p) => !p.client && !['sitemap','cookie-policy','accessibility','pricing'].includes(p.slug) && ({ services: 'services', work: 'work', insights: 'articles' }[p.slug.split('/')[0]] || 'core') === v).length}</span>${tag(origin + '/sitemap-' + v + '.xml', 'Source', 'button button-outline')}</p>`,
     )}
-    <small>These counts cover the original addresses. The Sydney case study, site map, pricing pages, cookie policy and accessibility statement are additional pages.</small></div></section>`
+    <small>These counts cover the original addresses. The two client case studies, site map, pricing pages, cookie policy and accessibility statement are additional pages.</small></div></section>`
   }
   return { home, invitation, process, nav, loop, portfolio, evidence, film }
 }

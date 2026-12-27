@@ -1,3 +1,4 @@
+import { dannijopro } from './dannijopro.mjs'
 import { sydney } from './sydney.mjs'
 import { addPricing, pricingPage, pricingLabel, planChoices } from './pricing.mjs'
 import { browserChoices, addPolicies, noticePage } from './policies.mjs'
@@ -16,7 +17,7 @@ export const pages = Object.assign(
 )
 addPolicies(pages)
 addPricing(pages)
-pages['/' + sydney.slug] = sydney
+for (const project of [sydney, dannijopro]) pages['/' + project.slug] = project
 Object.assign(pages['/'], {
   title: 'SEO, GEO, Content and Web Development | Aurelium Studio',
   desc: 'Visitors leaving without getting in touch? Aurelium Studio helps customers find you on Google and in AI search, understand your offer and make an enquiry.',
@@ -446,12 +447,13 @@ export function render(route) {
     </div>`
   }
   function clientHero(service) {
+    const [target, action] = page.jump
     return `<header class="case-head client-hero">
       <div class="panorama expand">${img(cover(slug), page.alt, true)}</div>
       <div class="client-intro wide">
         <p data-reveal>${esc(page.tag)}</p>
-        <h1>${esc(page.label)}<span class="serif">${headline(esc(page.name), '105', false)}</span></h1>
-        ${tag('#results','See the results','button lab-link')}
+        <h1>${esc(page.label)}<span class="serif">${headline(esc(page.name), page.highlight, false)}</span></h1>
+        ${tag(target, action, 'button lab-link')}
       </div>
       <div class="client-meta wide">
         <div><b>Client</b><p>${esc(page.clientName)}</p></div>
@@ -471,12 +473,14 @@ export function render(route) {
      <div class="panorama expand">${img(cover(slug), page.alt, true)}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>`
     return `${hero}
      ${k === 'salt-anchor-inn' ? experience.film(true) : ''}
-     ${page.chart || prototype(k, page.study)}
+     ${page.overview || prototype(k, page.study)}
      ${page.feedback ? `<section class="client-feedback wide" aria-labelledby="client-feedback-heading">
        ${img(page.feedback.photo)}
        <div><h2 id="client-feedback-heading">Client feedback</h2>
-       <p class="serif" data-reveal>${esc(page.feedback.summary)}</p>
-       <div class="client-credit"><strong>${esc(page.clientName)}</strong><span>${esc(page.label)} · Feedback summarised by Aurelium Studio</span></div></div>
+       ${page.feedback.quote
+         ? `<blockquote class="serif" data-reveal>“${esc(page.feedback.quote)}”</blockquote>`
+         : `<p class="serif" data-reveal>${esc(page.feedback.summary)}</p>`}
+       <div class="client-credit"><strong>${esc(page.clientName)}</strong><span>${esc(page.feedback.credit)}</span></div></div>
      </section>` : ''}
      <article class="wrap reading narrative"><aside><p>${note}</p>${flat(matching, s => go('services/' + s.slug, s.name, 'button button-outline case-service'))}${go('work', 'All work')}</aside>${prose(page.body)}</article>
      ${k === 'aurelium-studio' ? experience.evidence() : ''}
