@@ -7506,3 +7506,56 @@ body:has(.choice-bar:not([hidden])) .site-end {padding-bottom:110px}
   .rate-pick span {display:none}
   .rate-sites h3 {font-size:18px}
 }
+
+/* Sydney client story */
+.ac-results.wrap {
+  display:grid;grid-template-columns:2fr 3fr;gap:24px 6%;align-items:center;
+  width:var(--wide);max-width:none;margin:var(--pause) auto;scroll-margin-top:105px;
+  background:#e4d6fc;color:#2e1747;padding:clamp(26px,4.3vw,108px);border-radius:8px;
+  font:440 clamp(16px,1.38vw,28px)/1.38 var(--body);letter-spacing:-.015em;
+}
+.ac-results h2 {font:510 clamp(34px,4vw,90px)/1.03 var(--body);letter-spacing:-.046em;margin:.6em 0 .4em}
+.ac-results a {display:inline-block;margin-top:1.5em;font-size:.9em;border-bottom:1px solid}
+.ac-results table,.prose .ac-demand {display:table;width:100%;border-collapse:collapse}
+.ac-results :is(th,td),.prose .ac-demand :is(th,td,caption) {
+  min-width:0;padding:1em .4em;border-bottom:1px solid #38274445;vertical-align:middle;font-weight:450
+}
+.ac-results :is(th,td) {text-align:right;font-variant-numeric:tabular-nums}
+.ac-results :is(th,td):first-child,.prose .ac-demand :is(th,caption):first-child {text-align:left;padding-left:0}
+.ac-results thead th {font-size:.82em;white-space:nowrap}
+.ac-results tbody th {width:41%;font-size:.92em}
+.ac-results tbody th:after {display:block;content:'';margin-top:.5em;height:6px;background:linear-gradient(to right,#3a165f var(--baseline),#b598e7 var(--baseline));border-radius:5px}
+.ac-results tbody td:nth-child(3) {font-weight:570;font-size:1.25em}
+.ac-results .ac-source {grid-column:1/-1;font-size:.8em;max-width:78ch;line-height:1.5}
+.ac-results + .narrative .prose section h2 {font-family:var(--body);font-weight:500}
+.prose .ac-demand {overflow-wrap:normal}
+.prose .ac-demand caption {font-weight:600}
+.prose .ac-demand :is(th,td):not(:first-child) {white-space:nowrap}
+.ac-facts {margin:1.3em 0 0}
+.ac-facts div {display:grid;grid-template-columns:5em 1fr;border-top:1px solid var(--hair);padding:1em 0}
+.ac-facts dt {font-size:.86em;font-weight:550}
+.ac-facts dd {margin:0}
+.prose .ac-demand th {font-weight:540}
+.prose .ac-months {list-style:none;padding:0;margin:1.4em 0 0}
+.ac-months li {display:grid;grid-template-columns:4.5em 1fr;padding:1.4em 0;border-top:1px solid var(--hair)}
+.ac-months li > span {font-size:.8em;padding-top:.28em}
+.prose .ac-months h3,.prose .ac-person h3 {font:540 1.22em/1.14 var(--body);margin:0 0 .5em}
+.prose .ac-person h3 {margin-top:1.25em}
+.ac-person > div {display:flex;flex-wrap:wrap;gap:.6em;margin-top:1.5em}
+.prose .ac-person a:not(.button) {padding:.65em 1em;border:1px solid currentColor;border-radius:50px;font-size:.88em}
+@media(min-width:1001px){
+  .ac-results + .narrative .prose {grid-column:3/8;max-width:76ch}
+}
+@media(max-width:960px){
+  .ac-results.wrap {grid-template-columns:100%}
+}
+@media(max-width:620px){
+  .ac-results.wrap {padding:26px 14px}
+  .ac-results :is(th,td) {font-size:14px;padding-inline:3px}
+  .ac-results tbody th {width:35%;font-size:13px}
+  .ac-results thead th {font-size:12px;white-space:normal}
+  .ac-results tbody td:nth-child(3) {font-size:16px}
+  .prose .ac-demand {font-size:clamp(12px,3.38vw,16px)}
+  .prose .ac-demand :is(th,td) {padding-inline:.26em}
+  .ac-months li {grid-template-columns:100%;gap:10px}
+}

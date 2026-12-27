@@ -227,6 +227,7 @@ export const services = [
   },
 ]
 export const workArt = {
+  'sydney-ac-repair': ['cooling', 'SEO, GEO, content and web development'],
   'ember-oak': ['chef', 'Local SEO and web design', 'Making Tuesday as easy to book as Saturday.'],
   'fashion-collection-launch': [
     'fashion',

@@ -140,7 +140,7 @@ export function studio({
   contact,
   logo,
   projects,
-  concept,
+  projectGroup,
   projectType,
   pricing,
   origin,
@@ -293,7 +293,7 @@ export function studio({
     return `<div class="work-highlights">${flat(keys, (k, i) => {
       const d = project(k)
       return `<a class="story-tile" data-reveal href="/work/${k}" lang="en"><div class="story-media">${img(cover(d.slug))}<strong>${label(k)}</strong></div>
-     <p class="category">${exampleLabel}</p><h3>${cardTitle(label(k))}</h3><p class="outcome">${esc(d.name)}</p>
+     <p class="category">${d.client ? type(k) : exampleLabel}</p><h3>${cardTitle(label(k))}</h3><p class="outcome">${esc(d.name)}</p>
      <span class="button button-outline">${t[11]}</span></a>`
     })}</div>`
   }
@@ -366,19 +366,19 @@ export function studio({
     const order = projects
     return `<div class="wide collection">
      <div class="invitation"><div class="question-line"><p class="topic">${t[8]}</p><h1>${en ? `Work you can ${ring('try')} <span class="serif">for yourself.</span>` : esc(pages[href('work')].name)}</h1></div></div>
-     <p class="work-note" lang="en">Try 15 tools we built in-house, see how we rebuilt our own website or explore 10 sample briefs. Each tool uses sample data so you can check the result yourself.</p>
-     <div class="index-bar"><p>${en ? 'Showing' : ' '} <span data-total>26</span> ${en ? 'projects' : L.work}</p>
+     <p class="work-note" lang="en">See how a Sydney air conditioning company reached 105 calls a month. You can also try 15 tools we built in-house, explore our website rebuild and browse 10 sample briefs.</p>
+     <div class="index-bar"><p>${en ? 'Showing' : ' '} <span data-total>${order.length}</span> ${en ? 'projects' : L.work}</p>
      ${panel(
        'Filters',
-       `<nav class="filters" aria-label="Filter work" lang="en"><button data-filter="all" aria-pressed="true">All work</button><button data-filter="case" aria-pressed="false">Studio case studies</button><button data-filter="rebuild" aria-pressed="false">Website rebuild</button><button data-filter="concept" aria-pressed="false">Sample briefs</button></nav>
+       `<nav class="filters" aria-label="Filter work" lang="en"><button data-filter="all" aria-pressed="true">All work</button><button data-filter="client" aria-pressed="false">Client case studies</button><button data-filter="case" aria-pressed="false">Studio case studies</button><button data-filter="rebuild" aria-pressed="false">Website rebuild</button><button data-filter="concept" aria-pressed="false">Sample briefs</button></nav>
      <nav class="disciplines">${['SEO', 'GEO', 'Content', 'Web', 'E-commerce'].map((label) => `<button data-discipline="${label}" aria-pressed="false">${label}</button>`).join('')}</nav>`,
        en ? 'See work' : L.work,
      )}</div>
-     <div class="featured-row" data-type="case"><p>${L.selected}</p>${cards()}</div>
+     <div class="featured-row"><p>${L.selected}</p>${cards(['sydney-ac-repair', ...stories.slice(0, 2)])}</div>
      <div class="listing project-index" id="industry-case-studies" lang="en"><div class="index-label"><span>Project</span><span>Focus</span><span>Services</span><span></span></div>
       ${flat(order, (k) => {
         const [, service] = workArt[k]
-        return `<a class="project-row" data-focus="${esc(service)}" href="/work/${k}" data-type="${k === 'aurelium-studio' ? 'rebuild' : concept(k) ? 'concept' : 'case'}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(project(k).name)}</p><span>${cardTitle(esc(service))}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(cover(project(k).slug))}</div></a>`
+        return `<a class="project-row" data-focus="${esc(service)}" href="/work/${k}" data-type="${projectGroup(k)}"><div><h3>${label(k)}</h3><small>${type(k)}</small></div><p>${esc(project(k).name)}</p><span>${cardTitle(esc(service))}</span><span class="button project-visit">View work</span><div class="hover-shot" aria-hidden="true">${img(cover(project(k).slug))}</div></a>`
       })}</div>
      <button class="button show-projects">${en ? 'Load more' : L.allWork}</button><p class="disclaimer" lang="en">Sample briefs describe proposed work. The photographs illustrate each subject and do not identify clients.</p>
     </div>`
@@ -395,9 +395,9 @@ export function studio({
         ['Insights pages', 'articles'],
       ],
       ([a, v]) =>
-        `<p class="comparison-row"><span>${a}</span><span>${Object.values(pages).filter((p) => !['sitemap','cookie-policy','accessibility','pricing'].includes(p.slug) && ({ services: 'services', work: 'work', insights: 'articles' }[p.slug.split('/')[0]] || 'core') === v).length}</span>${tag(origin + '/sitemap-' + v + '.xml', 'Source', 'button button-outline')}</p>`,
+        `<p class="comparison-row"><span>${a}</span><span>${Object.values(pages).filter((p) => !p.client && !['sitemap','cookie-policy','accessibility','pricing'].includes(p.slug) && ({ services: 'services', work: 'work', insights: 'articles' }[p.slug.split('/')[0]] || 'core') === v).length}</span>${tag(origin + '/sitemap-' + v + '.xml', 'Source', 'button button-outline')}</p>`,
     )}
-    <small>These counts cover the original addresses. The new site map, pricing pages, cookie policy and accessibility statement are additional pages.</small></div></section>`
+    <small>These counts cover the original addresses. The Sydney case study, site map, pricing pages, cookie policy and accessibility statement are additional pages.</small></div></section>`
   }
   return { home, invitation, process, nav, loop, portfolio, evidence, film }
 }

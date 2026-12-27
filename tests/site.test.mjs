@@ -85,7 +85,7 @@ test('Preview, media ranges and contact processing', async (t) => {
 test('Every entry in the source sitemaps has a page in this build', () => {
   const original = JSON.parse(readFileSync(new URL('source-paths.json', import.meta.url), 'utf8'))
   assert.equal(Object.keys(original).length, 374)
-  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
+  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/work/sydney-ac-repair', '/sitemap', '/cookie-policy', '/accessibility', '/pricing', ...['de','fr','it','nl','ru'].map(lang => '/' + lang + '/pricing')].sort())
   for (const path of Object.keys(original)) {
     assert.equal(
       { services: 'services', work: 'work', insights: 'articles' }[pages[path].slug.split('/')[0]] ||
@@ -96,6 +96,8 @@ test('Every entry in the source sitemaps has a page in this build', () => {
 })
 test('Portfolio separates interactive studies, sample briefs and the website rebuild', () => {
   const portfolio = render('/work')
+  assert.equal((portfolio.match(/<small>Client case study/g) || []).length, 1)
+  assert.ok(portfolio.includes('href="/work/sydney-ac-repair" data-type="client"'))
   assert.equal((portfolio.match(/<small>Sample brief/g) || []).length, 10)
   assert.equal((portfolio.match(/<small>Website rebuild/g) || []).length, 1)
   assert.equal((portfolio.match(/<small>Studio case study/g) || []).length, 15)
@@ -157,7 +159,7 @@ test('Each page family provides its navigation, interactions and motion targets'
     assert.match(html, /data-top/, url)
     if (page.slug === 'work') {
       assert.match(html, /class="sorting"/, url)
-      assert.equal((html.match(/class="project-row"/g) || []).length, 26)
+      assert.equal((html.match(/class="project-row"/g) || []).length, 27)
       assert.match(html, /data-discipline="SEO"/, url)
     }
     if (page.slug === 'contact') {
@@ -186,7 +188,7 @@ test('Service and project arrows stay attached to the final word', () => {
   for (const topic of ['seo', 'geo', 'content-creation', 'web-development']) {
     assert.ok(home.includes('/assets/photo-' + topic + '.webp'))
   }
-  assert.equal((render('/work').match(/class="card-end"/g) || []).length, 29)
+  assert.equal((render('/work').match(/class="card-end"/g) || []).length, 30)
   assert.ok(render('/work/salt-anchor-inn').includes('class="ink-word">room<svg'))
 })
 
@@ -351,4 +353,21 @@ test('The nine pricing options and enquiry links agree across all six languages'
     assert.ok(html.includes('id="terms"'))
   }
   assert.equal(render('/contact').match(/Get in touch/g)?.length, 1)
+})
+
+test('Sydney case study publishes the four supplied comparisons and a matching CSV', () => {
+  const html = render('/work/sydney-ac-repair')
+  const csv = decodeURIComponent(html.match(/data:text\/csv;charset=utf-8,([^"]+)/)[1])
+  assert.deepEqual(csv.split('\r\n').slice(1), [
+    'Phone calls,40,105,65',
+    'Website visitors,310,1250,940',
+    'Installation quote requests,7,24,17',
+    'Maintenance bookings,6,28,22',
+  ])
+  for (const value of ['Client case study', '1,250', 'same months a year earlier', 'tel:+923107059748',
+    'https://wa.me/923107059748', 'https://www.linkedin.com/in/hammad-ashraf-494046256']) {
+    assert.ok(html.includes(value), value)
+  }
+  assert.equal((html.match(/<span>Month [1-5]<\/span>/g) || []).length, 5)
+  assert.ok(!html.includes('Sample brief. This is a proposed approach'))
 })

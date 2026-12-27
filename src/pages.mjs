@@ -1,3 +1,4 @@
+import { sydney } from './sydney.mjs'
 import { addPricing, pricingPage, pricingLabel, planChoices } from './pricing.mjs'
 import { browserChoices, addPolicies, noticePage } from './policies.mjs'
 import { cardTitle, scrollCue, ring, headline, cover, gallery } from './motion.mjs'
@@ -15,6 +16,7 @@ export const pages = Object.assign(
 )
 addPolicies(pages)
 addPricing(pages)
+pages['/' + sydney.slug] = sydney
 Object.assign(pages['/'], {
   title: 'SEO, GEO, Content and Web Development | Aurelium Studio',
   desc: 'Visitors leaving without getting in touch? Aurelium Studio helps customers find you on Google and in AI search, understand your offer and make an enquiry.',
@@ -44,7 +46,12 @@ function linkFor(lang, slug) {
 const projects = ['aurelium-studio', ...Object.keys(workArt).filter(k => k !== 'aurelium-studio')]
 const longReads = Object.entries(pages).filter(([, d]) => d.kind === 'guide')
 const details = Object.entries(pages).filter(([, d]) => d.kind === 'detail')
-const concept = (k) => k !== 'aurelium-studio' && !pages['/work/' + k].study
+const projectGroup = (k) => {
+  const project = pages['/work/' + k]
+  if (project.client) return 'client'
+  if (k === 'aurelium-studio') return 'rebuild'
+  return project.study ? 'case' : 'concept'
+}
 const projectType = (k) => k === 'aurelium-studio' ? 'Website rebuild' : pages['/work/' + k].tag
 const chapters = ['seo', 'content-creation', 'web-development']
 const category = (d) =>
@@ -121,7 +128,7 @@ export function render(route) {
     contact,
     logo,
     projects,
-    concept,
+    projectGroup,
     projectType,
     pricing:pricingLabel(lang),
     origin,
@@ -205,8 +212,8 @@ export function render(route) {
   function workTile(k, large = false) {
     const d = pages['/work/' + k],
       [, service] = workArt[k]
-    return `<a class="tile ${large ? 'feature' : ''}" href="/work/${k}" data-reveal lang="en" data-type="${concept(k) ? 'concept' : 'case'}">
-   <div class="picture">${img(cover(d.slug))}</div><div class="tile-note"><h3>${cardTitle(esc(k === 'aurelium-studio' ? 'Aurelium Studio' : d.label))}</h3><span>${esc(concept(k) ? 'Sample brief' : projectType(k))}</span></div>
+    return `<a class="tile ${large ? 'feature' : ''}" href="/work/${k}" data-reveal lang="en" data-type="${projectGroup(k)}">
+   <div class="picture">${img(cover(d.slug))}</div><div class="tile-note"><h3>${cardTitle(esc(k === 'aurelium-studio' ? 'Aurelium Studio' : d.label))}</h3><span>${esc(projectType(k))}</span></div>
    ${large ? `<p>${esc(d.lead)}</p>` : ''}</a>`
   }
   const selected = () =>
@@ -429,13 +436,13 @@ export function render(route) {
     const k = slug.split('/')[1],
       [, service] = workArt[k]
     const matching = services.filter((s) => s.example === k || service.toLowerCase().includes(s.name.split(' ')[0].toLowerCase()))
-    const note = page.study ? 'Built in-house at Aurelium Studio. The inputs are illustrative. The results below come from testing this prototype.' : concept(k) ? 'Sample brief. This is a proposed approach with illustrative photography.' : 'Aurelium Studio’s own website.'
+    const note = page.note || (page.study ? 'Built in-house at Aurelium Studio. The inputs are illustrative. The results below come from testing this prototype.' : projectGroup(k) === 'concept' ? 'Sample brief. This is a proposed approach with illustrative photography.' : 'Aurelium Studio’s own website.')
     const h = k !== 'aurelium-studio' ? page.name : 'How we kept the original website addresses'
     return `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${projectType(k)}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${share()}</div>
-     <h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(h), k === 'salt-anchor-inn' ? 'room' : true, false)}</span></h1>${page.study ? tag('#prototype','Try the prototype','button lab-link') : ''}</header>
-     <div class="panorama expand">${img(cover(slug), '', true)}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>
+     <h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(h), k === 'salt-anchor-inn' ? 'room' : true, false)}</span></h1>${page.chart ? tag('#results','See the results','button lab-link') : page.study ? tag('#prototype','Try the prototype','button lab-link') : ''}</header>
+     <div class="panorama expand">${img(cover(slug), page.alt, true)}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>
      ${k === 'salt-anchor-inn' ? experience.film(true) : ''}
-     ${prototype(k, page.study)}
+     ${page.chart || prototype(k, page.study)}
      <article class="wrap reading narrative"><aside><p>${note}</p>${flat(matching, s => go('services/' + s.slug, s.name, 'button button-outline case-service'))}${go('work', 'All work')}</aside>${prose(page.body)}</article>
      ${k === 'aurelium-studio' ? experience.evidence() : ''}
      ${cta()}<section class="more-projects wide"><h2 class="extended" data-words>More projects</h2><div class="story-grid">${flat([1,2,3], i => workTile(projects[(projects.indexOf(k) + i) % projects.length]))}</div></section>`
