@@ -263,12 +263,8 @@ if ('IntersectionObserver' in window) {
 }
 const promise = one('.promise'),
   cinema = one('.cinema'),
-  sequence = one('.scenes'),
-  stage = one('.scene-frame'),
-  shots = all('.beat'),
   studioScroll = one('.studio-scroll')
-let request = 0,
-  previousScene = -1
+let request = 0
 function layout() {
   request = 0
   if (!mast.isConnected) return
@@ -301,64 +297,6 @@ function layout() {
   cinema.style.translate = '0 ' + fraction * 21 + '%'
   promise.style.translate = '0 ' + -fraction * 120 + 'px'
   promise.style.opacity = 1 - clamp(fraction * 1.85)
-  const box = sequence.getBoundingClientRect()
-  const narrow = w <= 740
-  let i = 0
-  if (motion && h > 550)
-    shots.forEach((el, n) => {
-      if (el.getBoundingClientRect().top < h * (narrow ? 0.72 : 0.52)) i = n
-    })
-  if (previousScene !== i) {
-    const footage = one('video', stage)
-    if (!footage.dataset.first) footage.dataset.first = footage.dataset.src
-    const file = [footage.dataset.first, footage.dataset.stay, footage.dataset.ocean][i]
-    if (file && file !== footage.dataset.src) {
-      if (motion && !footage.paused && footage.readyState >= 2) {
-        // Keep the outgoing frame until the new clip can paint.
-        const hold = document.createElement('canvas')
-        hold.className = 'outgoing'
-        hold.width = Math.min(1200, footage.videoWidth)
-        hold.height = Math.round((hold.width * footage.videoHeight) / footage.videoWidth)
-        hold.getContext('2d').drawImage(footage, 0, 0, hold.width, hold.height)
-        hold.style.transform = footage.style.transform
-        one('.outgoing', stage)?.remove()
-        footage.after(hold)
-        footage.addEventListener(
-          'loadeddata',
-          () => {
-            if (!hold.isConnected) return
-            hold.animate([{ opacity: 1 }, { opacity: 0 }], {
-              duration: 460,
-              easing: 'ease-out',
-            }).onfinish = () => hold.remove()
-          },
-          { once: true },
-        )
-        setTimeout(() => hold.remove(), 2600)
-      }
-      footage.dataset.src = file
-      if (autoPlay && watching.has(footage) && !reduced.matches && !navigator.connection?.saveData) {
-        footage.src = file
-        syncClips()
-      }
-    }
-    const step = shots[i],
-      label = one('.shot-text')
-    one('[data-figure]').textContent = step.dataset.stat
-    one('[data-legend]').textContent = step.dataset.line
-    label.classList.remove('changing')
-    void label.offsetWidth
-    label.classList.add('changing')
-    previousScene = i
-  }
-  const introFrame = motion && w > 900 && h > 550 ? clamp(box.top / (h * 0.7)) : 0
-  stage.style.setProperty('--arrival', introFrame)
-  if (motion && box.top < h && box.bottom > 0) {
-    const shrink = clamp(box.top / h)
-    stage.style.transform = 'scale(' + (1 - 0.05 * shrink) + ')'
-    one('video', stage).style.transform =
-      'scale(' + (1.02 + 0.13 * clamp(-box.top / box.height)) + ')'
-  } else stage.style.transform = ''
   if (studioScroll) {
     const box = studioScroll.getBoundingClientRect()
     // Expand from the centre, hold for the pinned interval, then reverse on exit.
@@ -422,19 +360,10 @@ window.addEventListener('pageshow', update)
 document.fonts.ready.then(update)
 update()
 
-if (one('.theatre')) {
+{
   const trailer = one('.trailer')
-  const theatre = one('.theatre'),
-    film = one('video', theatre),
-    sound = one('.mute')
-  const progress = one('input', theatre),
-    time = one('.time'),
-    captions = one('.captions'),
-    credits = one('.credits')
-  const lines = JSON.parse(captions.dataset.lines)
   let visible = false,
     playing = !reduced.matches && !navigator.connection?.saveData
-  let last = -1
   function syncTrailer() {
     if (!trailer) return
     if (autoPlay && visible && playing && !one('dialog[open]') && !document.hidden) {
@@ -477,69 +406,6 @@ if (one('.theatre')) {
     document.addEventListener('visibilitychange', syncTrailer)
     window.addEventListener('pageshow', syncTrailer)
   }
-  function status() {
-    const at = film.currentTime || 0
-    progress.value = String(at)
-    time.textContent = '00:' + String(Math.floor(at)).padStart(2, '0')
-    sound.textContent = film.muted ? sound.dataset.on : sound.dataset.off
-    const idx = lines.findLastIndex(([start]) => start <= at)
-    if (last !== idx) {
-      captions.classList.remove('newline')
-      captions.textContent = lines[idx]?.[1] || ''
-      void captions.offsetWidth
-      captions.classList.add('newline')
-      last = idx
-    }
-    theatre.classList.toggle('ended', film.ended)
-    credits.hidden = !film.ended
-    captions.hidden = film.ended
-  }
-  function playFilm() {
-    film.play().catch(() => {
-      status()
-    })
-  }
-  function toggleFilm() {
-    film.paused ? playFilm() : film.pause()
-  }
-  one('.openfilm').onclick = () => {
-    theatre.showModal()
-    syncClips()
-    syncTrailer()
-    const clip =
-      innerWidth < 800 && innerHeight > innerWidth * 1.23
-        ? film.dataset.portrait
-        : innerWidth < 850
-          ? film.dataset.mobile
-          : film.dataset.src
-    if (film.getAttribute('src') !== clip) film.src = clip
-    film.muted = false
-    film.currentTime = 0
-    status()
-    playFilm()
-  }
-  one('.exit-film').onclick = () => theatre.close()
-  theatre.onclose = () => {
-    film.pause()
-    syncClips()
-    syncTrailer()
-  }
-  theatre.onkeydown = (e) => {
-    if (e.code === 'Space' && !e.target.closest('button,input,a')) {
-      e.preventDefault()
-      toggleFilm()
-    }
-  }
-  one('.film-stage').onclick = toggleFilm
-  sound.onclick = () => {
-    film.muted = !film.muted
-  }
-  progress.oninput = () => {
-    film.currentTime = Number(progress.value)
-    status()
-  }
-  for (const event of ['timeupdate', 'play', 'pause', 'ended', 'volumechange', 'loadedmetadata'])
-    film.addEventListener(event, status)
 }
 const art = all('.offer-art img')
 for (const link of all('.offer-list a')) {
@@ -549,113 +415,26 @@ for (const link of all('.offer-list a')) {
   link.addEventListener('focus', change)
 }
 
-// Full-page filters use a draft selection. Escape cancels pending edits.
 const sorting = one('.sorting')
 if (sorting) {
-  const open = one('.open-filters')
-  const reset = one('.reset-filter')
-  const apply = one('.apply-filter')
-  const rows = all('.project-row')
-  const more = one('.show-projects')
-  const count = one('[data-filter-count]')
-  const controls = all('[data-filter],[data-discipline]', sorting)
-  let applied = [],
-    draft = [],
-    limit = 12
-  const base = one('[data-filter=all]')
-  function matches(row) {
-    const kind = draft.find((b) => b.dataset.filter)?.dataset.filter
-    const focuses = draft.filter((b) => b.dataset.discipline)
-    return (
-      (!kind || kind === row.dataset.type) &&
-      (!focuses.length ||
-        focuses.some((b) =>
-          row.dataset.focus.toLowerCase().includes(b.dataset.discipline.toLowerCase()),
-        ))
-    )
-  }
-  function preview() {
-    controls.forEach((c) =>
-      c.setAttribute(
-        'aria-pressed',
-        String(c === base ? !draft.some((b) => b.dataset.filter) : draft.includes(c)),
-      ),
-    )
-    one('[data-matches]').textContent = ' (' + rows.filter(matches).length + ')'
-  }
-  function commit() {
-    applied = draft.slice()
-    const matchesList = rows.filter(matches)
-    count.textContent = applied.length
-    one('[data-total]').textContent = matchesList.length
-    let index = 0
-    for (const row of rows) {
-      row.hidden = !matches(row) || ++index > limit
-    }
-    more.hidden = matchesList.length <= limit
-    one('.featured-row').hidden = applied.length > 0
-  }
-  open.onclick = () => {
-    if (rows.length) {
-      draft = applied.slice()
-      preview()
-    }
+  one('.open-filters').onclick = () => {
     sorting.showModal()
     sorting.scrollTop = 0
     syncClips()
   }
   sorting.onclose = syncClips
   one('.dismiss', sorting).onclick = () => sorting.close()
-  if (rows.length) {
-    for (const button of controls)
-      button.onclick = () => {
-        if (button === base) draft = draft.filter((b) => !b.dataset.filter)
-        else if (draft.includes(button)) draft = draft.filter((b) => b !== button)
-        else {
-          if (button.dataset.filter) draft = draft.filter((b) => !b.dataset.filter)
-          draft.push(button)
-        }
-        preview()
-      }
-    reset.onclick = () => {
-      draft = []
-      preview()
-    }
-    apply.onclick = () => {
-      limit = draft.length ? rows.length : 12
-      commit()
-      sorting.close()
-      one('.index-bar').scrollIntoView({ block: 'start' })
-    }
-    more.onclick = () => {
-      const was = limit
-      limit += 12
-      commit()
-      rows[was]?.focus({ preventScroll: true })
-    }
-    if (location.hash === '#interface-studies') {
-      draft = [one('[data-filter=concept]')]
-      limit = rows.length
-      one('.listing').scrollIntoView()
-    }
-    commit()
-  } else {
-    const group = one('.topic-filter .current')
-    count.textContent = group === one('.topic-filter a') ? '0' : '1'
-    reset.onclick = () => one('.topic-filter a').click()
-    apply.onclick = () => {
-      sorting.close()
-      one('.library').scrollIntoView()
-    }
-    const now = new Date()
-    one('.issue time').dateTime = now.toISOString().slice(0, 10)
-    one('.issue time').textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    }).format(now)
+  one('[data-filter-count]').textContent = one('.topic-filter .current') === one('.topic-filter a') ? '0' : '1'
+  one('.reset-filter').onclick = () => one('.topic-filter a').click()
+  one('.apply-filter').onclick = () => {
+    sorting.close()
+    one('.library').scrollIntoView()
   }
+  const now = new Date()
+  one('.issue time').dateTime = now.toISOString().slice(0, 10)
+  one('.issue time').textContent = new Intl.DateTimeFormat(document.documentElement.lang, {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+  }).format(now)
 }
 const search = one('.library input#search')
 if (search) {
@@ -771,7 +550,7 @@ for (const faq of all('.questions details')) {
   })
 }
 // Split the pill and two end caps so the pointer stays on the same link during the exchange.
-for (const button of all('.button:not(.openfilm, .fineprint .button)')) {
+for (const button of all('.button:not(.fineprint .button)')) {
   const label = document.createElement('span')
   label.className = 'action-label'
   label.append(...button.childNodes)
@@ -1143,79 +922,6 @@ if (serviceRail) {
 }
 
 // These checks only use illustrative values on the page. They never submit a form.
-const study = one('[data-study]')
-if (study) {
-  const fields = all('input,select', study)
-  const output = one('output', study)
-  const rules = {
-    'salt-anchor-inn': (room, dogs) => {
-      const cap = [1,2,0][room]
-      if (!dogs) return 'No pet charge. Check availability for your dates.'
-      if (dogs > cap) return dogs > 2 ? 'No room accepts three dogs. Contact the inn before paying.' : 'Choose the garden suite instead. It allows two dogs.'
-      return 'Room suitable. Add £' + dogs * 15 + ' for the whole stay.'
-    },
-    'northfield-analytics': (stores, group) => group || stores > 5
-      ? 'Network · £' + (120 + Math.max(stores-5,0)*12) + ' per month. ' + (group ? 'Includes the group report.' : 'Covers all ' + stores + ' stores.')
-      : stores === 1 ? 'Single · £30 per month for one store.' : 'Team · £90 per month for up to five stores.',
-    'still-point-studio': (level,pace) => [
-      'Start with Foundations. Allow ten minutes for a mat and a walk-through of each pose.',
-      'Try Intro Flow. The teacher demonstrates each transition before the group picks up speed. Mats supplied.',
-      'Choose Slow Stretch. Bring a towel and pick up two blocks at the door.',
-      'Join Flow. The session moves through familiar poses without a demonstration. Bring a mat.'
-    ][level*2+pace],
-    'patel-sons-heating': (area,job) => area === 2 ? 'Outside this route. Check another local provider.' :
-      area && job ? 'BD2 covers maintenance only. Repair visits are outside this route.' :
-      job ? 'BD1 is on the repair route. Call to confirm an available time.' : 'Maintenance is available in this district. Request the next service date.',
-    'castellan-software': (page,map) => {
-      const destination=['/support/billing','/support/export','/support/password'][page]
-      if (!map && page===0) return 'Two hops · 301 → /help/invoices → 301 → ' + destination + ' → 200'
-      if (!map && page===1) return '404 · No destination. Map this article to ' + destination + '.'
-      return 'One hop · 301 → ' + destination + ' → 200'
-    },
-    'content-workspace': (source,approval) => ['Hold the draft. Add the source for the claim.', 'Hold the draft. Check the latest edition and update the claim.', approval ? 'Ready for the publisher’s final check.' : 'Send the sourced draft to the editor.'][source],
-    'ember-oak': (day,dinner) => day===2 ? 'Closed Monday. The next lunch sitting is Tuesday.' :
-      dinner ? 'Dinner menu. The weekday lunch offer has ended for the day.' :
-      day ? 'Saturday brunch menu. The weekday offer is unavailable.' : 'Tuesday lunch offer available from noon to 2 pm.',
-    'furniture-modular-sofas': (door,carton) => {
-      const gap=door-carton
-      if (gap<0) return 'Package exceeds the opening by '+(-gap)+' cm. Ask about smaller modules.'
-      return gap+' cm clearance. '+(gap<5 ? 'Check the opening with the delivery team.' : 'The straight opening passes. Check the turns next.')
-    },
-    'greenleaf-supplies': (quantity,size) => {
-      const pack = size ? 24 : 12, count = Math.ceil(quantity / pack)
-      return count+(count===1?' pack':' packs')+' · '+count*pack+' items · '+(count*pack-quantity)+' spare · £'+count*(size?32:18)
-    },
-    'lumen-creative': (approval,test) => approval===2 ? 'Request fresh approval for the edited copy.' : !approval ? 'Wait for client sign-off.' : !test ? 'Run the release test against the approved version.' : 'Both checks passed. Hand over to the release owner.',
-    'restaurant-private-events': (guests,standing) => guests<=(standing?20:12) ? 'Library · confirm your date with the events team.' : guests<=(standing?40:24) ? 'Hall · confirm your date with the events team.' : 'Neither room fits this layout. Ask about a different arrangement.',
-    'retail-discovery': (branch,size) => {
-      const count = [[3,0,0],[1,2,0]]
-      return count[branch][size] ? count[branch][size]+' in stock. Request a hold before travelling.' :
-        count[1-branch][size] ? 'Sold out here. Station Road has two in this size.' : 'Sold out at both branches in this size.'
-    },
-    'saas-answers': (owner,format) => !owner ? 'Ask the account owner for an export before cancelling.' :
-      ['Download the records as CSV. This file excludes attachments.', 'Download the ZIP archive of attachments separately.', 'Download both the CSV records and the ZIP archive. Check both files before closing the account.'][format],
-    'saas-onboarding-activation': (source,recipient) => !source ? 'Connect a data source to build your report.' : source===1 ? 'Preview only. Switch to your connected source before sending.' : !recipient ? 'Add and confirm a recipient.' : 'Review the finished report and recipient before sending.',
-    'fashion-collection-launch': (width,layer) => {
-      const target=width+(layer?3:0), match=[50,54,58,62].find(w=>w>=target)
-      return 'Target width '+target+' cm. '+(match ? 'Closest available width at or above target is '+match+' cm.' : 'No listed width meets the target.')
-    },
-  }
-  function checkStudy() {
-    if (fields.some(f=>!f.validity.valid)) {
-      output.textContent = 'Enter a whole number within the limits shown.'
-      return
-    }
-    output.textContent=rules[study.dataset.study](...fields.map(f=>Number(f.value)))
-  }
-  study.addEventListener('input',checkStudy)
-  one('button',study).onclick=()=>{
-    for (const field of fields) field.value=field.dataset.initial
-    checkStudy()
-  }
-  checkStudy()
-}
-
-
 const form = one('#project')
 if (form) {
   const submit = one('[type=submit]', form),

@@ -1,7 +1,9 @@
-import { mkdirSync, writeFileSync, cpSync } from 'node:fs'
+import { rmSync, mkdirSync, writeFileSync, cpSync } from 'node:fs'
 import { pages, render, sitemap, origin } from './src/pages.mjs'
 const destination = new URL('./dist/', import.meta.url)
 const emit = (name, text) => writeFileSync(new URL(name, destination), text)
+// Remove stale generated pages and media when a project is retired.
+rmSync(destination, { recursive: true, force: true })
 mkdirSync(destination, { recursive: true })
 cpSync(new URL('./assets/', import.meta.url), new URL('assets/', destination), { recursive: true })
 for (const path of Object.keys(pages)) {

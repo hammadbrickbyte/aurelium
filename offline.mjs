@@ -97,7 +97,7 @@ const assets = {},
   screens = {}
 const assetName = (name) =>
   localFiles ? name : name === 'film.mp4' ? 'mobile.mp4' : name
-for (const [path, meta] of Object.entries(pages)) {
+for (const [path, meta] of Object.entries({ ...pages, '/404': { lang:'en' } })) {
   const html = render(path)
   const [, cls, body] = html.match(/<body class="([^"]*)">([\s\S]+)<\/body>/)
   const [note, save, send] = langCopy[meta.lang]
@@ -188,7 +188,7 @@ let previous='',lifetime=null
 function load(){
  const fragment=location.hash.slice(1)
  const route=new URL(fragment.startsWith('/')?fragment:'/','https://aureliumstudio.com/')
- const wanted=Object.hasOwn(screens,route.pathname)?route.pathname:'/'
+ const wanted=Object.hasOwn(screens,route.pathname)?route.pathname:'/404'
  const key=wanted+route.search
  if(previous!==key){
    lifetime?.abort()
@@ -242,7 +242,7 @@ load()
 const output = `<!doctype html><html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eae8e4"><title>Aurelium Studio</title><style>${css} #site{display:contents}</style></head><body class="homepage"><div id="site">${fallback}</div><script type="text/plain" id="licences">${license}</script><script>${boot}</script></body></html>`
 writeFileSync(localFiles?'index.html':'Aurelium-Cinematic.html',output)
 console.log(
-  Object.keys(screens).length,
+  Object.keys(pages).length,
   'pages',
   Object.keys(assets).length + 1,
   'embedded assets',

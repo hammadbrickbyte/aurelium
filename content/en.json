@@ -51,9 +51,9 @@
   },
   "/editorial-policy": {
     "title": "Editorial Policy, Sources and Corrections",
-    "desc": "How we use sources, AI assistance and corrections and distinguish working prototypes from client results.",
+    "desc": "How we use sources, check client claims, edit feedback and correct published work.",
     "name": "Aurelium Studio editorial policy",
-    "lead": "How we use sources, AI assistance and corrections and distinguish working prototypes from client results.",
+    "lead": "How we use sources, check client claims, edit feedback and correct published work.",
     "lang": "en",
     "slug": "editorial-policy"
   },
@@ -813,8 +813,7 @@
     "review": {
       "title": "Start with a question your team answers every week.",
       "bring": "A redacted sales email, a product sheet and the name of the person who can check the facts give us enough to outline the first piece.",
-      "accept": "Before approving the draft, find the answer, check its source and follow the next link. We flag any price, testimonial or technical claim still waiting for your approval.",
-      "example": "content-workspace"
+      "accept": "Before approving the draft, find the answer, check its source and follow the next link. We flag any price, testimonial or technical claim still waiting for your approval."
     }
   },
   "/services/content-creation/brand": {
@@ -842,8 +841,7 @@
     "review": {
       "title": "How would your team explain the difference?",
       "bring": "Send two descriptions of the same offer and point out which promises your team can support.",
-      "accept": "Compare the homepage line with a proposal and a sales reply. They should describe the same offer and the same limits.",
-      "example": "lumen-creative"
+      "accept": "Compare the homepage line with a proposal and a sales reply. They should describe the same offer and the same limits."
     }
   },
   "/services/content-creation/e-commerce": {
@@ -871,8 +869,7 @@
     "review": {
       "title": "What do buyers ask before a return?",
       "bring": "Share a product record, size information and anonymised reasons for returns.",
-      "accept": "Pick two variants. Confirm that the description, measurement and checkout selection still refer to the same item.",
-      "example": "fashion-collection-launch"
+      "accept": "Pick two variants. Confirm that the description, measurement and checkout selection still refer to the same item."
     }
   },
   "/services/content-creation/email": {
@@ -900,8 +897,7 @@
     "review": {
       "title": "What should trigger the first message?",
       "bring": "Describe the action, audience permission and the point at which reminders should stop.",
-      "accept": "Check the sequence with a test address. Follow each link and confirm the next reminder stops when the task is complete.",
-      "example": "saas-onboarding-activation"
+      "accept": "Check the sequence with a test address. Follow each link and confirm the next reminder stops when the task is complete."
     }
   },
   "/services/content-creation/social-media": {
@@ -929,8 +925,7 @@
     "review": {
       "title": "What can we show in public?",
       "bring": "Send an approved source and any limits on names, photographs or product claims.",
-      "accept": "Compare the caption, crop and destination with the source. The meaning should survive even when a post is viewed without sound.",
-      "example": "content-workspace"
+      "accept": "Compare the caption, crop and destination with the source. The meaning should survive even when a post is viewed without sound."
     }
   },
   "/services/content-creation/web": {
@@ -958,8 +953,7 @@
     "review": {
       "title": "Where do visitors stop reading and ask for help?",
       "bring": "Send the page, the question and the action you want them to take next.",
-      "accept": "Read the headings alone, then test the page on a phone. A visitor should be able to find the condition that matters before committing.",
-      "example": "restaurant-private-events"
+      "accept": "Read the headings alone, then test the page on a phone. A visitor should be able to find the condition that matters before committing."
     }
   },
   "/services/seo": {
@@ -990,8 +984,7 @@
     "review": {
       "title": "Pick one search that should lead to a sale.",
       "bring": "Send the page and tell us what counts as a worthwhile enquiry. If you have Search Console, a read-only view helps us separate lost visibility from a problem on the page.",
-      "accept": "We agree on the starting period and exclude spam, staff visits and test enquiries. Ask to see the search, landing page and enquiry action together. A rise in visits alone cannot show whether the work paid off.",
-      "example": "castellan-software"
+      "accept": "We agree on the starting period and exclude spam, staff visits and test enquiries. Ask to see the search, landing page and enquiry action together. A rise in visits alone cannot show whether the work paid off."
     }
   },
   "/services/seo/aeo": {
@@ -1019,8 +1012,7 @@
     "review": {
       "title": "Which answer would stop a follow-up call?",
       "bring": "Bring a question, the approved answer and one exception. A cancellation deadline is useful only if the reader knows which bookings it covers.",
-      "accept": "Have someone unfamiliar with the policy decide what to do in both cases. Where they hesitate, the answer needs an example or a clearer limit.",
-      "example": "saas-answers"
+      "accept": "Have someone unfamiliar with the policy decide what to do in both cases. Where they hesitate, the answer needs an example or a clearer limit."
     }
   },
   "/services/seo/aio": {
@@ -1048,8 +1040,7 @@
     "review": {
       "title": "Can you trace the answer to its source?",
       "bring": "Send a dated example of an inaccurate answer and the policy or product page that contradicts it.",
-      "accept": "Check the claim against each cited page. We flag unsupported statements separately from outdated details you can correct yourself.",
-      "example": "northfield-analytics"
+      "accept": "Check the claim against each cited page. We flag unsupported statements separately from outdated details you can correct yourself."
     }
   },
   "/services/seo/geo": {
@@ -1097,8 +1088,7 @@
     "review": {
       "title": "What does an assistant say about your offer?",
       "bring": "Send the question a customer asked and the page that should settle it. A screenshot with the date and the tool helps us reproduce the issue.",
-      "accept": "We keep the wording, tool, date and cited sources with each check. Repeat the question and compare factual accuracy. A correct answer today does not guarantee a mention tomorrow.",
-      "example": "northfield-analytics"
+      "accept": "We keep the wording, tool, date and cited sources with each check. Repeat the question and compare factual accuracy. A correct answer today does not guarantee a mention tomorrow."
     }
   },
   "/services/seo/leo": {
@@ -1126,8 +1116,7 @@
     "review": {
       "title": "Which location is the customer asking about?",
       "bring": "Share the branch page, its map listing and any exceptions to opening hours or services.",
-      "accept": "Check one normal day and one exception across the site and listing. Save a dated record of any answer that still conflicts.",
-      "example": "ember-oak"
+      "accept": "Check one normal day and one exception across the site and listing. Save a dated record of any answer that still conflicts."
     }
   },
   "/services/seo/local": {
@@ -1155,8 +1144,7 @@
     "review": {
       "title": "Would you take the job in that district?",
       "bring": "Start with the actual service boundary, public contact details and jobs you decline by area.",
-      "accept": "Check one district inside the route and another outside it. Ask the team answering the phone whether the page sets the right expectation.",
-      "example": "patel-sons-heating"
+      "accept": "Check one district inside the route and another outside it. Ask the team answering the phone whether the page sets the right expectation."
     }
   },
   "/services/seo/off-page": {
@@ -1184,8 +1172,7 @@
     "review": {
       "title": "What could another publisher verify?",
       "bring": "Share a public source, permission to use it and a person who can explain the method behind it.",
-      "accept": "Check the source page and outreach log. A publisher chooses whether to cover the story or include a link.",
-      "example": "content-workspace"
+      "accept": "Check the source page and outreach log. A publisher chooses whether to cover the story or include a link."
     }
   },
   "/services/seo/on-page": {
@@ -1213,8 +1200,7 @@
     "review": {
       "title": "Does the page answer the search that brought someone in?",
       "bring": "Choose a search phrase and show us the page you expected visitors to reach.",
-      "accept": "Compare the page title, first useful answer and next action. Test a second, similar query to see whether a different page would serve it better.",
-      "example": "salt-anchor-inn"
+      "accept": "Compare the page title, first useful answer and next action. Test a second, similar query to see whether a different page would serve it better."
     }
   },
   "/services/seo/technical": {
@@ -1242,8 +1228,7 @@
     "review": {
       "title": "Start with one missing page.",
       "bring": "Share its address and a similar page that does appear in search. Tell us when the issue began and what changed in that release.",
-      "accept": "Compare response codes, canonical addresses and rendered content before and after the fix. Google decides whether to index the corrected page.",
-      "example": "castellan-software"
+      "accept": "Compare response codes, canonical addresses and rendered content before and after the fix. Google decides whether to index the corrected page."
     }
   },
   "/services/seo/voice": {
@@ -1271,8 +1256,7 @@
     "review": {
       "title": "Would the answer make sense read aloud?",
       "bring": "Send a question in the words customers use on a call, including any location or date that changes the answer.",
-      "accept": "Read the first sentence without the heading. A listener should know the relevant place, time and exception without looking at the screen.",
-      "example": "ember-oak"
+      "accept": "Read the first sentence without the heading. A listener should know the relevant place, time and exception without looking at the screen."
     }
   },
   "/services/seo/youtube": {
@@ -1300,8 +1284,7 @@
     "review": {
       "title": "Where in the video does the answer start?",
       "bring": "Share the finished cut, an approved transcript and the page viewers should visit next.",
-      "accept": "Open the chapters on a phone. Check each timestamp against the actual answer, then follow the description link.",
-      "example": "saas-onboarding-activation"
+      "accept": "Open the chapters on a phone. Check each timestamp against the actual answer, then follow the description link."
     }
   },
   "/services/web-development": {
@@ -1332,8 +1315,7 @@
     "review": {
       "title": "Which task should work better on a phone?",
       "bring": "Share the current address and the steps a customer takes. Include the platform, booking system and payment provider if they affect the job. Please keep passwords out of the form.",
-      "accept": "Try the agreed task on staging. We check a successful submission, a failed attempt, the notification and the route back. Agree who owns the accounts, backups and post-launch changes before release.",
-      "example": "aurelium-studio"
+      "accept": "Try the agreed task on staging. We check a successful submission, a failed attempt, the notification and the route back. Agree who owns the accounts, backups and post-launch changes before release."
     }
   },
   "/services/web-development/backend": {
@@ -1361,8 +1343,7 @@
     "review": {
       "title": "What happens if a request arrives twice?",
       "bring": "Share a redacted example of the data, where it belongs and how the team learns about a failed transfer.",
-      "accept": "Use a test environment to verify a normal request, a retry and an unavailable destination. Check the record count and recovery instructions.",
-      "example": "greenleaf-supplies"
+      "accept": "Use a test environment to verify a normal request, a retry and an unavailable destination. Check the record count and recovery instructions."
     }
   },
   "/services/web-development/framer": {
@@ -1390,8 +1371,7 @@
     "review": {
       "title": "Which changes should your team make without us?",
       "bring": "Bring a design reference, the sections that change often and the forms you rely on.",
-      "accept": "Publish a draft to staging, change a headline and test the form. Confirm the project sits in an account you control.",
-      "example": "lumen-creative"
+      "accept": "Publish a draft to staging, change a headline and test the form. Confirm the project sits in an account you control."
     }
   },
   "/services/web-development/full-stack": {
@@ -1419,8 +1399,7 @@
     "review": {
       "title": "Who can change each record?",
       "bring": "List the user roles and a single task from sign-in to confirmation.",
-      "accept": "Try the task with two roles and confirm that the saved state survives a refresh. Check that a restricted user cannot approve a change.",
-      "example": "content-workspace"
+      "accept": "Try the task with two roles and confirm that the saved state survives a refresh. Check that a restricted user cannot approve a change."
     }
   },
   "/services/web-development/nextjs": {
@@ -1448,8 +1427,7 @@
     "review": {
       "title": "How quickly should a published change appear?",
       "bring": "Tell us where the content lives, which pages depend on it and how often the information changes.",
-      "accept": "Update one record in staging. Check the page response, visible content and social preview after the agreed refresh interval.",
-      "example": "retail-discovery"
+      "accept": "Update one record in staging. Check the page response, visible content and social preview after the agreed refresh interval."
     }
   },
   "/services/web-development/react": {
@@ -1477,8 +1455,7 @@
     "review": {
       "title": "Which interaction is slowing people down?",
       "bring": "Send the steps, device and expected result. Include what happens when a screen is empty or a request fails.",
-      "accept": "Try the flow with a keyboard and a small screen. Check that a recoverable error leaves earlier selections intact.",
-      "example": "northfield-analytics"
+      "accept": "Try the flow with a keyboard and a small screen. Check that a recoverable error leaves earlier selections intact."
     }
   },
   "/services/web-development/shopify": {
@@ -1506,8 +1483,7 @@
     "review": {
       "title": "Which variant causes the most confusion?",
       "bring": "Share a product with variants, delivery restrictions and the checkout rules that apply to it.",
-      "accept": "Place a test order, switch variants and check the item, price and delivery option in the confirmation. Use test payments only.",
-      "example": "retail-discovery"
+      "accept": "Place a test order, switch variants and check the item, price and delivery option in the confirmation. Use test payments only."
     }
   },
   "/services/web-development/webflow": {
@@ -1535,8 +1511,7 @@
     "review": {
       "title": "Can an editor publish the next page alone?",
       "bring": "Bring one complete example and the fields that vary from page to page.",
-      "accept": "Create a second entry with a long title and a missing optional image. Check layout, links and preview before publishing.",
-      "example": "content-workspace"
+      "accept": "Create a second entry with a long title and a missing optional image. Check layout, links and preview before publishing."
     }
   },
   "/services/web-development/wix": {
@@ -1564,8 +1539,7 @@
     "review": {
       "title": "Will the current site handle the next change?",
       "bring": "Share the booking or sales task and the apps already connected. We check whether the existing setup can handle it before proposing a rebuild.",
-      "accept": "Make a test booking and check the confirmation, cancellation and time zone on a phone.",
-      "example": "still-point-studio"
+      "accept": "Make a test booking and check the confirmation, cancellation and time zone on a phone."
     }
   },
   "/services/web-development/wordpress": {
@@ -1593,653 +1567,15 @@
     "review": {
       "title": "Can the next update be reversed?",
       "bring": "List the essential plugins, who manages hosting and the last time a backup was restored. Do not send credentials.",
-      "accept": "Test the update on a staging copy. Confirm the important templates and forms still work and agree on the restore procedure before launch.",
-      "example": "castellan-software"
+      "accept": "Test the update on a staging copy. Confirm the important templates and forms still work and agree on the restore procedure before launch."
     }
   },
   "/work": {
-    "title": "Studio case studies and sample briefs",
-    "desc": "Explore the DannijoPro store audit and Sydney AC case study, try 15 working prototypes, see our website rebuild and browse 10 sample briefs.",
-    "name": "Studio case studies and sample briefs",
-    "lead": "Explore the DannijoPro store audit and Sydney AC case study, try 15 working prototypes, see our website rebuild and browse 10 sample briefs.",
+    "title": "Client case studies in search, content and web development",
+    "desc": "See how we planned 48 travel guides for Aussie Bucket List, reviewed the DannijoPro store and helped a Sydney AC team reach customers across more suburbs.",
+    "name": "Client case studies",
+    "lead": "See how we planned 48 travel guides for Aussie Bucket List, reviewed the DannijoPro store and helped a Sydney AC team reach customers across more suburbs.",
     "lang": "en",
     "slug": "work"
-  },
-  "/work/aurelium-studio": {
-    "title": "Our Website Design and Build Case Study",
-    "desc": "Follow Aurelium Studio’s in-house website from search and discovery to picking a service and sending a project enquiry. Try the live journey.",
-    "name": "Aurelium Studio website case study",
-    "lead": "Follow the public website as a prospective customer, from the opening screen to choosing a service and making contact.",
-    "lang": "en",
-    "slug": "work/aurelium-studio",
-    "kind": "case",
-    "label": "Aurelium Studio",
-    "tag": "In-house project · Aurelium Studio",
-    "body": "<section><h2>The brief</h2><p>Someone arriving from search should recognise the four services, see a relevant example and choose how to start a conversation.</p></section><section><h2>One page, two paths</h2><p>A founder who wants to talk can go straight to a free call. Someone comparing agencies can browse the work and see how individual projects were approached.</p></section><section><h2>The first enquiry</h2><p>Choose a service and start a project. The form carries that choice forward. A visitor can add another service or leave the selection open.</p></section><section><h2>A useful test</h2><p>Count the enquiries that lead to a serious conversation, then check which service, page and source brought those people in.</p></section>"
-  },
-  "/work/castellan-software": {
-    "title": "A redirect checker for old help links | Studio case study",
-    "desc": "We modelled a small set of old addresses and the destinations available after a release. The checker distinguishes a direct redirect, a redirect chain and a missing destination.",
-    "name": "Where do old support links go after a redesign?",
-    "lead": "We modelled a small set of old addresses and the destinations available after a release. The checker distinguishes a direct redirect, a redirect chain and a missing destination.",
-    "lang": "en",
-    "slug": "work/castellan-software",
-    "kind": "case",
-    "label": "Software migration",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>An old link from a support email can still matter long after a redesign. Sending every retired article to the homepage hides the loss of a useful answer.</p></section><section><h2>What we built</h2><p>We modelled a small set of old addresses and the destinations available after a release. The checker distinguishes a direct redirect, a redirect chain and a missing destination.</p></section><section><h2>Try this check</h2><p>Select the billing guide and compare the two releases. In the first, a visitor takes two hops. In the revision, the old address goes straight to its destination.</p></section><section><h2>What the test showed</h2><p>The billing example went from two redirects to one. We also tested the old export link. Its missing destination returned a simulated 404, a separate problem from the extra hop.</p></section><section><h2>Before a live rollout</h2><p>Request each old address on staging. Log every response code and follow the final link to confirm that the article answers the same question.</p></section>",
-    "study": {
-      "title": "A redirect checker for old help links",
-      "note": "A local simulation of a redirect map. No requests go out to external sites.",
-      "fields": [
-        {
-          "label": "Old address",
-          "initial": 0,
-          "choices": [
-            "/help/billing",
-            "/help/export",
-            "/help/reset"
-          ]
-        },
-        {
-          "label": "Redirect map",
-          "initial": 0,
-          "choices": [
-            "Original",
-            "Revised"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/content-workspace": {
-    "title": "A publishing check for a draft | Studio case study",
-    "desc": "We separated the source check from editorial approval. The first missing check determines the next action, including when an editor has already signed off.",
-    "name": "Who checks a guide before publication?",
-    "lead": "We separated the source check from editorial approval. The first missing check determines the next action, including when an editor has already signed off.",
-    "lang": "en",
-    "slug": "work/content-workspace",
-    "kind": "case",
-    "label": "An editorial desk",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A draft may read well even when a price has changed. A generic “ready” label hides who still needs to check the claim.</p></section><section><h2>What we built</h2><p>We separated the source check from editorial approval. The first missing check determines the next action, including when an editor has already signed off.</p></section><section><h2>Try this check</h2><p>Approve the wording while the source is missing. The draft should stay on hold until the evidence is available.</p></section><section><h2>What the test showed</h2><p>An approved draft with no source stayed on hold. With a current source and sign-off, the draft moved to a final publishing check.</p></section><section><h2>Before a live rollout</h2><p>Ask the publisher to find the supporting source for one factual claim and the person responsible for the final review.</p></section>",
-    "study": {
-      "title": "A publishing check for a draft",
-      "note": "This is a decision aid. It does not publish a document.",
-      "fields": [
-        {
-          "label": "Evidence",
-          "initial": 0,
-          "choices": [
-            "Missing",
-            "Out of date",
-            "Current"
-          ]
-        },
-        {
-          "label": "Editorial review",
-          "initial": 0,
-          "choices": [
-            "In progress",
-            "Approved"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/dentist-treatment-enquiries": {
-    "title": "A dental practice — What happens at the first appointment?",
-    "desc": "A patient looking up treatment prices may be unsure what a consultation includes.",
-    "name": "What happens at the first appointment?",
-    "lead": "A patient looking up treatment prices may be unsure what a consultation includes.",
-    "lang": "en",
-    "slug": "work/dentist-treatment-enquiries",
-    "kind": "case",
-    "label": "A dental practice",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A patient looking up treatment prices may be unsure what a consultation includes.</p></section><section><h2>What we’d change</h2><p>Separate the assessment fee from any later treatment. Ask a clinician to review the wording and give patients a way to discuss access needs privately.</p></section><section><h2>How to test it</h2><p>Check that a patient can find the consultation fee and request an appointment without entering medical details into a general contact form.</p></section>"
-  },
-  "/work/ember-oak": {
-    "title": "A lunch menu that checks the day | Studio case study",
-    "desc": "We checked the day and sitting together. When an offer does not apply, the result names the appropriate menu and keeps the chosen day.",
-    "name": "Is the lunch menu available on Tuesdays?",
-    "lead": "We checked the day and sitting together. When an offer does not apply, the result names the appropriate menu and keeps the chosen day.",
-    "lang": "en",
-    "slug": "work/ember-oak",
-    "kind": "case",
-    "label": "Weekday dining",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A person following a lunch offer from search wants to know whether it applies to their visit. The offer can be correct on a weekday and misleading on a Saturday.</p></section><section><h2>What we built</h2><p>We checked the day and sitting together. When an offer does not apply, the result names the appropriate menu and keeps the chosen day.</p></section><section><h2>Try this check</h2><p>Pick Tuesday lunch, then dinner on the same day. Change to Monday to check the closed-day message.</p></section><section><h2>What the test showed</h2><p>Tuesday lunch showed the offer. Tuesday dinner showed the regular menu. Monday returned the closed-day message instead of inviting a booking.</p></section><section><h2>Before a live rollout</h2><p>Compare each answer with the current service calendar. Include a bank holiday before publishing and agree who changes the hours.</p></section>",
-    "study": {
-      "title": "A lunch menu that checks the day",
-      "note": "Example hours. The weekday lunch offer runs on Tuesday, and Monday is closed.",
-      "fields": [
-        {
-          "label": "Day",
-          "initial": 0,
-          "choices": [
-            "Tuesday",
-            "Saturday",
-            "Monday"
-          ]
-        },
-        {
-          "label": "Sitting",
-          "initial": 0,
-          "choices": [
-            "Lunch",
-            "Dinner"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/estate-agent-valuation": {
-    "title": "Property valuations — What should a seller expect from a visit?",
-    "desc": "An online estimate and a visit from an agent ask for different amounts of time and information.",
-    "name": "What should a seller expect from a visit?",
-    "lead": "An online estimate and a visit from an agent ask for different amounts of time and information.",
-    "lang": "en",
-    "slug": "work/estate-agent-valuation",
-    "kind": "case",
-    "label": "Property valuations",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>An online estimate and a visit from an agent ask for different amounts of time and information.</p></section><section><h2>What we’d change</h2><p>Describe each option beside its form. For a visit, explain who will call, what to prepare and how to reschedule.</p></section><section><h2>How to test it</h2><p>Ask a homeowner to request a visit on a phone. Check that they can tell whether they requested a callback or booked a time.</p></section>"
-  },
-  "/work/fashion-collection-launch": {
-    "title": "A jacket measurement comparison | Studio case study",
-    "desc": "We paired a familiar jacket measurement with a choice of fit. The tool compares laid-flat chest widths and shows the measurement used, including any extra allowance.",
-    "name": "Will this jacket fit over a jumper?",
-    "lead": "We paired a familiar jacket measurement with a choice of fit. The tool compares laid-flat chest widths and shows the measurement used, including any extra allowance.",
-    "lang": "en",
-    "slug": "work/fashion-collection-launch",
-    "kind": "case",
-    "label": "A clothing collection",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>Two jackets with the same size label can have different cuts. A customer shopping for an extra layer can compare a jacket they own more easily than an abstract fit label.</p></section><section><h2>What we built</h2><p>We paired a familiar jacket measurement with a choice of fit. The tool compares laid-flat chest widths and shows the measurement used, including any extra allowance.</p></section><section><h2>Try this check</h2><p>Enter 54 cm for the current jacket. Compare the same fit with the extra layer option, then try a width beyond the available range.</p></section><section><h2>What the test showed</h2><p>The 54 cm jacket matched the same width. Adding room for a layer raised the target to 57 cm, which selected 58 cm. A 75 cm request correctly found no match.</p></section><section><h2>Before a live rollout</h2><p>Measure the actual garments across the same seam and check fabric stretch. Review size-related returns before changing a fit guide.</p></section>",
-    "study": {
-      "title": "A jacket measurement comparison",
-      "note": "Example widths are 50, 54, 58 and 62 cm. The layer option adds 3 cm. This is a comparison, not a fit guarantee.",
-      "fields": [
-        {
-          "label": "Current jacket width in cm",
-          "initial": 54,
-          "min": 30,
-          "max": 85
-        },
-        {
-          "label": "Fit",
-          "initial": 0,
-          "choices": [
-            "Similar",
-            "Room for a layer"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/furniture-modular-sofas": {
-    "title": "A doorway clearance calculator | Studio case study",
-    "desc": "We used the narrowest opening and the width of the largest packaged module. We show the difference in centimetres and flag tight gaps for manual checking.",
-    "name": "Will the sofa fit through the front door?",
-    "lead": "We used the narrowest opening and the width of the largest packaged module. We show the difference in centimetres and flag tight gaps for manual checking.",
-    "lang": "en",
-    "slug": "work/furniture-modular-sofas",
-    "kind": "case",
-    "label": "Modular furniture",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A sofa may fit a room yet arrive in a carton wider than the door. The assembled dimensions alone cannot settle a delivery question.</p></section><section><h2>What we built</h2><p>We used the narrowest opening and the width of the largest packaged module. We show the difference in centimetres and flag tight gaps for manual checking.</p></section><section><h2>Try this check</h2><p>Set both widths to 80 cm. A zero gap should trigger a check. Add 6 cm to the doorway to compare the result.</p></section><section><h2>What the test showed</h2><p>An 80 cm carton in an 80 cm opening triggered a manual check. Increasing the opening to 86 cm showed 6 cm of clearance. A 90 cm carton was flagged as too wide.</p></section><section><h2>Before a live rollout</h2><p>Verify carton dimensions with the warehouse. A straight opening does not account for lifts, stairs, packaging tolerances or corners.</p></section>",
-    "study": {
-      "title": "A doorway clearance calculator",
-      "note": "This checks one dimension. A margin below 5 cm triggers a manual review.",
-      "fields": [
-        {
-          "label": "Door width in cm",
-          "initial": 84,
-          "min": 40,
-          "max": 250
-        },
-        {
-          "label": "Package width in cm",
-          "initial": 80,
-          "min": 30,
-          "max": 250
-        }
-      ]
-    }
-  },
-  "/work/furniture-trade-showroom": {
-    "title": "A trade showroom — Can I take samples to a client meeting?",
-    "desc": "Designers planning a visit need to know which finishes are on display and which samples can leave the showroom.",
-    "name": "Can I take samples to a client meeting?",
-    "lead": "Designers planning a visit need to know which finishes are on display and which samples can leave the showroom.",
-    "lang": "en",
-    "slug": "work/furniture-trade-showroom",
-    "kind": "case",
-    "label": "A trade showroom",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>Designers planning a visit need to know which finishes are on display and which samples can leave the showroom.</p></section><section><h2>What we’d change</h2><p>Group samples by collection and explain loan periods. Let visitors include product references in an appointment request.</p></section><section><h2>How to test it</h2><p>Send a request for two finishes and check that both references reach the showroom team.</p></section>"
-  },
-  "/work/greenleaf-supplies": {
-    "title": "A trade pack calculator | Studio case study",
-    "desc": "We rounded the requested quantity up to whole packs and showed the surplus alongside the cost. Each pack option has its own price.",
-    "name": "How many items are in a trade pack?",
-    "lead": "We rounded the requested quantity up to whole packs and showed the surplus alongside the cost. Each pack option has its own price.",
-    "lang": "en",
-    "slug": "work/greenleaf-supplies",
-    "kind": "case",
-    "label": "A wholesale catalogue",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A buyer ordering 49 items may have to buy 60. The unit price alone tells them little about the invoice or the stock left over.</p></section><section><h2>What we built</h2><p>We rounded the requested quantity up to whole packs and showed the surplus alongside the cost. Each pack option has its own price.</p></section><section><h2>Try this check</h2><p>Try 48 items, then 49. One extra item changes the number of packs. Compare the same order in the larger pack size.</p></section><section><h2>What the test showed</h2><p>With 12 per pack, a request for 48 came to £72. Asking for 49 brought the cost to £90 with 11 left over. The larger pack option cost £96 for the same order and left 23 spare.</p></section><section><h2>Before a live rollout</h2><p>Verify pack multiples, minimum orders and prices against an actual invoice before connecting a basket.</p></section>",
-    "study": {
-      "title": "A trade pack calculator",
-      "note": "Example prices exclude tax and delivery.",
-      "fields": [
-        {
-          "label": "Items needed",
-          "initial": 49,
-          "min": 1,
-          "max": 10000
-        },
-        {
-          "label": "Pack size",
-          "initial": 0,
-          "choices": [
-            "12 for £18",
-            "24 for £32"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/harlow-pike-legal": {
-    "title": "A legal practice — Which lawyer handles my type of lease?",
-    "desc": "A business tenant may know exactly what is wrong with a lease and have no idea which department to contact.",
-    "name": "Which lawyer handles my type of lease?",
-    "lead": "A business tenant may know exactly what is wrong with a lease and have no idea which department to contact.",
-    "lang": "en",
-    "slug": "work/harlow-pike-legal",
-    "kind": "case",
-    "label": "A legal practice",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A business tenant may know exactly what is wrong with a lease and have no idea which department to contact.</p></section><section><h2>What we’d change</h2><p>Organise the first screen around tasks such as renewing a lease or querying a charge. Have the responsible lawyer check each service description.</p></section><section><h2>How to test it</h2><p>Follow a lease enquiry through to the correct contact. Avoid asking for confidential documents on the public form.</p></section>"
-  },
-  "/work/hvac-local-dispatch": {
-    "title": "Air conditioning repairs — Is there an appointment near me today?",
-    "desc": "A caller needs to distinguish an urgent repair from routine servicing before choosing a time.",
-    "name": "Is there an appointment near me today?",
-    "lead": "A caller needs to distinguish an urgent repair from routine servicing before choosing a time.",
-    "lang": "en",
-    "slug": "work/hvac-local-dispatch",
-    "kind": "case",
-    "label": "Air conditioning repairs",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A caller needs to distinguish an urgent repair from routine servicing before choosing a time.</p></section><section><h2>What we’d change</h2><p>Ask for the postcode and type of work first. Offer only the slots the dispatch team can support and explain what happens when none are available.</p></section><section><h2>How to test it</h2><p>Test the last slot of the day from two devices. Confirm that only one booking succeeds.</p></section>"
-  },
-  "/work/landscaping-design-build": {
-    "title": "Garden design — What does a site survey include?",
-    "desc": "A homeowner might expect drawings at the first meeting while the designer needs to measure the site first.",
-    "name": "What does a site survey include?",
-    "lead": "A homeowner might expect drawings at the first meeting while the designer needs to measure the site first.",
-    "lang": "en",
-    "slug": "work/landscaping-design-build",
-    "kind": "case",
-    "label": "Garden design",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A homeowner might expect drawings at the first meeting while the designer needs to measure the site first.</p></section><section><h2>What we’d change</h2><p>Describe the visit, the survey fee and what arrives afterwards. Give the owner a short list of useful photographs to prepare.</p></section><section><h2>How to test it</h2><p>Ask a new visitor to explain what they will receive before they agree to the visit.</p></section>"
-  },
-  "/work/landscaping-seasonal-routes": {
-    "title": "Grounds maintenance — How often will the team visit in winter?",
-    "desc": "A property manager needs to compare the work included in different seasons.",
-    "name": "How often will the team visit in winter?",
-    "lead": "A property manager needs to compare the work included in different seasons.",
-    "lang": "en",
-    "slug": "work/landscaping-seasonal-routes",
-    "kind": "case",
-    "label": "Grounds maintenance",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A property manager needs to compare the work included in different seasons.</p></section><section><h2>What we’d change</h2><p>Show a sample annual schedule. Set out how weather affects visits and which jobs require separate approval.</p></section><section><h2>How to test it</h2><p>Check whether the manager can find the winter schedule and request a quote for more than one site.</p></section>"
-  },
-  "/work/local-appointments": {
-    "title": "A local clinic — Can I change my appointment online?",
-    "desc": "A patient reopening a confirmation email needs a short route to another time slot.",
-    "name": "Can I change my appointment online?",
-    "lead": "A patient reopening a confirmation email needs a short route to another time slot.",
-    "lang": "en",
-    "slug": "work/local-appointments",
-    "kind": "case",
-    "label": "A local clinic",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A patient reopening a confirmation email needs a short route to another time slot.</p></section><section><h2>What we’d change</h2><p>Link the email to a secure appointment page. Explain the cancellation window before the person releases their existing time.</p></section><section><h2>How to test it</h2><p>Try changing a booking when no other times are open. Confirm the original appointment stays in place.</p></section>"
-  },
-  "/work/lumen-creative": {
-    "title": "A release decision for an agency handover | Studio case study",
-    "desc": "We built a handover check that keeps client approval separate from release testing. An edit after sign-off reopens the client review.",
-    "name": "Who can approve a client’s new page?",
-    "lead": "We built a handover check that keeps client approval separate from release testing. An edit after sign-off reopens the client review.",
-    "lang": "en",
-    "slug": "work/lumen-creative",
-    "kind": "case",
-    "label": "An agency handover",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>Copy approval and technical sign-off often arrive in separate places. A person pressing Publish needs to see whether both refer to the current version.</p></section><section><h2>What we built</h2><p>We built a handover check that keeps client approval separate from release testing. An edit after sign-off reopens the client review.</p></section><section><h2>Try this check</h2><p>Choose “Changed since approval” and a passed release test. The check sends the copy back for approval even though the build passed.</p></section><section><h2>What the test showed</h2><p>An edited page went back to the client even though it had passed the release test. The approved version with the same test result could go to the release owner.</p></section><section><h2>Before a live rollout</h2><p>Attach a version number and owner to each decision. Compare those records with the exact version deployed.</p></section>",
-    "study": {
-      "title": "A release decision for an agency handover",
-      "note": "A workflow demonstration. It cannot deploy a site.",
-      "fields": [
-        {
-          "label": "Client sign-off",
-          "initial": 0,
-          "choices": [
-            "Pending",
-            "Approved",
-            "Changed since approval"
-          ]
-        },
-        {
-          "label": "Release test",
-          "initial": 0,
-          "choices": [
-            "Pending",
-            "Passed"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/meridian-health-tech": {
-    "title": "A healthcare report — Which figures can a reader quote?",
-    "desc": "A chart can travel far beyond its original report. Its date and population can disappear when someone copies it into a slide.",
-    "name": "Which figures can a reader quote?",
-    "lead": "A chart can travel far beyond its original report. Its date and population can disappear when someone copies it into a slide.",
-    "lang": "en",
-    "slug": "work/meridian-health-tech",
-    "kind": "case",
-    "label": "A healthcare report",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A chart can travel far beyond its original report. Its date and population can disappear when someone copies it into a slide.</p></section><section><h2>What we’d change</h2><p>Place the period, sample definition and source directly beneath the chart. Publish an accessible table with the same figures.</p></section><section><h2>How to test it</h2><p>Read a downloaded chart without the report. Can you identify the period and the group it describes?</p></section>"
-  },
-  "/work/northfield-analytics": {
-    "title": "A plan finder for multi-site retailers | Studio case study",
-    "desc": "We put the store limit next to the monthly cost and separated the need for a consolidated report. The result explains the price, so a buyer can trace an answer back to its inputs.",
-    "name": "Which plan covers all our stores?",
-    "lead": "We put the store limit next to the monthly cost and separated the need for a consolidated report. The result explains the price, so a buyer can trace an answer back to its inputs.",
-    "lang": "en",
-    "slug": "work/northfield-analytics",
-    "kind": "case",
-    "label": "Retail analytics",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>“Per location” can mean a separate invoice, a limit on stores or a separate user account. A buyer running six shops needs a number they can check.</p></section><section><h2>What we built</h2><p>We put the store limit next to the monthly cost and separated the need for a consolidated report. The result explains the price, so a buyer can trace an answer back to its inputs.</p></section><section><h2>Try this check</h2><p>Compare five stores with six. Then turn on a group report for just one store to see which feature sets the minimum plan.</p></section><section><h2>What the test showed</h2><p>Five shops without group reporting came to £90 a month. A sixth moved the quote to £132. Even one shop needed the £120 plan when we selected a group report.</p></section><section><h2>Before a live rollout</h2><p>Check the output against the signed price list and compare it with answers from sales and AI search. A different answer needs a source check.</p></section>",
-    "study": {
-      "title": "A plan finder for multi-site retailers",
-      "note": "Single costs £30. Team covers five stores at £90. Network includes group reports and costs £120 plus £12 per store above five.",
-      "fields": [
-        {
-          "label": "Stores",
-          "initial": 5,
-          "min": 1,
-          "max": 150
-        },
-        {
-          "label": "Reporting",
-          "initial": 0,
-          "choices": [
-            "Per store",
-            "Group report"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/patel-sons-heating": {
-    "title": "A service area check before a call | Studio case study",
-    "desc": "We built a district check that distinguishes routine service from a repair visit. When the district falls outside a route, the page says so before collecting a phone number.",
-    "name": "Does this engineer cover my postcode?",
-    "lead": "We built a district check that distinguishes routine service from a repair visit. When the district falls outside a route, the page says so before collecting a phone number.",
-    "lang": "en",
-    "slug": "work/patel-sons-heating",
-    "kind": "case",
-    "label": "Heating repairs",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A list of towns suggests broad coverage even when the nearest available engineer only works in part of a town. Different jobs can have different catchment areas.</p></section><section><h2>What we built</h2><p>We built a district check that distinguishes routine service from a repair visit. When the district falls outside a route, the page says so before collecting a phone number.</p></section><section><h2>Try this check</h2><p>Choose BD2 for maintenance, then switch to repair. BD3 tests the outside-area response.</p></section><section><h2>What the test showed</h2><p>BD2 accepted a maintenance request and ruled out a repair visit. BD3 returned the outside-route message. None of these checks required a phone number.</p></section><section><h2>Before a live rollout</h2><p>Compare the districts with the dispatch list. Ask the office to flag calls they still have to decline because of distance or job type.</p></section>",
-    "study": {
-      "title": "A service area check before a call",
-      "note": "Illustrative coverage only. No booking is made and no full postcode is collected.",
-      "fields": [
-        {
-          "label": "District",
-          "initial": 0,
-          "choices": [
-            "BD1",
-            "BD2",
-            "BD3"
-          ]
-        },
-        {
-          "label": "Visit",
-          "initial": 0,
-          "choices": [
-            "Maintenance",
-            "Repair"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/restaurant-neighbourhood-bookings": {
-    "title": "A neighbourhood restaurant — Can we book a table outside?",
-    "desc": "A guest following a map listing wants to know whether the terrace is open and how weather affects bookings.",
-    "name": "Can we book a table outside?",
-    "lead": "A guest following a map listing wants to know whether the terrace is open and how weather affects bookings.",
-    "lang": "en",
-    "slug": "work/restaurant-neighbourhood-bookings",
-    "kind": "case",
-    "label": "A neighbourhood restaurant",
-    "tag": "Sample brief",
-    "body": "<section><h2>The customer’s question</h2><p>A guest following a map listing wants to know whether the terrace is open and how weather affects bookings.</p></section><section><h2>What we’d change</h2><p>Put outdoor seating options beside availability. Explain the weather policy before asking for a deposit.</p></section><section><h2>How to test it</h2><p>Follow the booking link from a phone and check whether the confirmation includes the seating choice.</p></section>"
-  },
-  "/work/restaurant-private-events": {
-    "title": "A room selector for a private dinner | Studio case study",
-    "desc": "We separated standing and seated capacities and selected the smallest room that fits. The check gives a clear handoff when no room meets the brief.",
-    "name": "Will everyone fit around one table?",
-    "lead": "We separated standing and seated capacities and selected the smallest room that fits. The check gives a clear handoff when no room meets the brief.",
-    "lang": "en",
-    "slug": "work/restaurant-private-events",
-    "kind": "case",
-    "label": "Private dining",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A room advertised for 40 guests can be too small for a dinner of 25. The number may describe a standing reception rather than a shared table.</p></section><section><h2>What we built</h2><p>We separated standing and seated capacities and selected the smallest room that fits. The check gives a clear handoff when no room meets the brief.</p></section><section><h2>Try this check</h2><p>Try 25 people at one table and then switch to standing. Check the result again with 41 guests.</p></section><section><h2>What the test showed</h2><p>For 25 guests, neither room could seat everyone at one table. Switching to standing made the hall available. Raising the count to 41 ruled it out again.</p></section><section><h2>Before a live rollout</h2><p>Confirm the layout, access requirements and date with the events team. Count enquiries that require a change of room after the initial quote.</p></section>",
-    "study": {
-      "title": "A room selector for a private dinner",
-      "note": "The library seats 12 or hosts 20 standing. The hall seats 24 or hosts 40 standing.",
-      "fields": [
-        {
-          "label": "Guests",
-          "initial": 25,
-          "min": 1,
-          "max": 150
-        },
-        {
-          "label": "Layout",
-          "initial": 0,
-          "choices": [
-            "One table",
-            "Standing"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/retail-discovery": {
-    "title": "A collection check by size and branch | Studio case study",
-    "desc": "We joined the selected size to a branch stock list. When the chosen store is out, the result checks the other branch without changing the size.",
-    "name": "Is my size available to collect today?",
-    "lead": "We joined the selected size to a branch stock list. When the chosen store is out, the result checks the other branch without changing the size.",
-    "lang": "en",
-    "slug": "work/retail-discovery",
-    "kind": "case",
-    "label": "A retail store",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>An “in stock” label can refer to a central warehouse. It tells a shopper little about collecting a specific size on the way home.</p></section><section><h2>What we built</h2><p>We joined the selected size to a branch stock list. When the chosen store is out, the result checks the other branch without changing the size.</p></section><section><h2>Try this check</h2><p>Compare medium at both branches, then try large. The result distinguishes stock elsewhere from no stock at either location.</p></section><section><h2>What the test showed</h2><p>A medium at Market Street pointed to two units at Station Road. Selecting large returned a sold-out message for both locations.</p></section><section><h2>Before a live rollout</h2><p>Compare the time of the stock feed with a till check and confirm the reservation before promising collection.</p></section>",
-    "study": {
-      "title": "A collection check by size and branch",
-      "note": "Illustrative stock snapshot. This tool does not reserve an item.",
-      "fields": [
-        {
-          "label": "Branch",
-          "initial": 0,
-          "choices": [
-            "Market Street",
-            "Station Road"
-          ]
-        },
-        {
-          "label": "Size",
-          "initial": 0,
-          "choices": [
-            "Small",
-            "Medium",
-            "Large"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/saas-answers": {
-    "title": "A data export guide before cancellation | Studio case study",
-    "desc": "We split the decision by permission level and file type. Each answer states what is included, what needs another step and who can take it.",
-    "name": "Can I export my records if I leave?",
-    "lead": "We split the decision by permission level and file type. Each answer states what is included, what needs another step and who can take it.",
-    "lang": "en",
-    "slug": "work/saas-answers",
-    "kind": "case",
-    "label": "Software documentation",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>“Can I export my data?” has different answers for a spreadsheet of records and a folder of uploaded files. A vague yes leaves the customer guessing.</p></section><section><h2>What we built</h2><p>We split the decision by permission level and file type. Each answer states what is included, what needs another step and who can take it.</p></section><section><h2>Try this check</h2><p>Switch from a member to an owner with attachments selected. Compare the answer with the one for records alone.</p></section><section><h2>What the test showed</h2><p>A member requesting attachments was directed to the account owner. An owner saw the ZIP option. Selecting both data types added the separate CSV step.</p></section><section><h2>Before a live rollout</h2><p>Test both roles in a sandbox. Open the exported files and compare the record count and attachments with the source account before closure.</p></section>",
-    "study": {
-      "title": "A data export guide before cancellation",
-      "note": "These permissions and export formats belong to the prototype.",
-      "fields": [
-        {
-          "label": "Account role",
-          "initial": 0,
-          "choices": [
-            "Member",
-            "Owner"
-          ]
-        },
-        {
-          "label": "Data needed",
-          "initial": 0,
-          "choices": [
-            "Records",
-            "Attachments",
-            "Both"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/saas-onboarding-activation": {
-    "title": "A first report checklist | Studio case study",
-    "desc": "We built a next-step prompt that checks the source first and the recipient second. It distinguishes practice with sample data from a report that is ready for review.",
-    "name": "How do I send the first report?",
-    "lead": "We built a next-step prompt that checks the source first and the recipient second. It distinguishes practice with sample data from a report that is ready for review.",
-    "lang": "en",
-    "slug": "work/saas-onboarding-activation",
-    "kind": "case",
-    "label": "Software onboarding",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A new user can finish a product tour and still have no report to send. Two dependencies matter at the point of action, a source of data and someone to receive the report.</p></section><section><h2>What we built</h2><p>We built a next-step prompt that checks the source first and the recipient second. It distinguishes practice with sample data from a report that is ready for review.</p></section><section><h2>Try this check</h2><p>Choose sample data and a confirmed recipient. The prototype keeps the report in preview until you select a connected source.</p></section><section><h2>What the test showed</h2><p>A confirmed recipient could only preview sample data. After switching the source to connected, the result prompted a review of the report and recipient.</p></section><section><h2>Before a live rollout</h2><p>In a test account, follow the same steps to a preview, then compare the report with the source. Track the first successful send separately from tour completion.</p></section>",
-    "study": {
-      "title": "A first report checklist",
-      "note": "No email is sent and no real account is connected.",
-      "fields": [
-        {
-          "label": "Source",
-          "initial": 0,
-          "choices": [
-            "None",
-            "Sample data",
-            "Connected"
-          ]
-        },
-        {
-          "label": "Recipient",
-          "initial": 0,
-          "choices": [
-            "Missing",
-            "Confirmed"
-          ]
-        }
-      ]
-    }
-  },
-  "/work/salt-anchor-inn": {
-    "title": "A room and its pet policy | Studio case study",
-    "desc": "We tied a dog limit and a per-stay charge to each room. The room check runs before a deposit would be due. Changing rooms keeps the same number of dogs.",
-    "name": "Can I bring a dog to this room?",
-    "lead": "We tied a dog limit and a per-stay charge to each room. The room check runs before a deposit would be due. Changing rooms keeps the same number of dogs.",
-    "lang": "en",
-    "slug": "work/salt-anchor-inn",
-    "kind": "case",
-    "label": "A coastal inn",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A hotel can welcome dogs while the room someone picked has a no-pets rule. A general promise on the homepage leaves that detail until the most expensive step of the booking.</p></section><section><h2>What we built</h2><p>We tied a dog limit and a per-stay charge to each room. The room check runs before a deposit would be due. Changing rooms keeps the same number of dogs.</p></section><section><h2>Try this check</h2><p>Choose the courtyard room with two dogs. Switch to the garden suite and check the charge. The fee applies once per dog, regardless of the number of nights.</p></section><section><h2>What the test showed</h2><p>The courtyard rejected a booking with two dogs. Keeping both dogs selected and switching to the garden suite produced a £30 fee. With three dogs the tool advised checking with the inn before payment.</p></section><section><h2>Before a live rollout</h2><p>Confirm room availability and charges against the booking system. Then track how often a guest has to change rooms after starting payment.</p></section>",
-    "study": {
-      "title": "A room and its pet policy",
-      "note": "Room rules for this test use a £15 stay fee per dog.",
-      "fields": [
-        {
-          "label": "Room",
-          "initial": 0,
-          "choices": [
-            "Courtyard",
-            "Garden suite",
-            "Sea view"
-          ]
-        },
-        {
-          "label": "Dogs",
-          "initial": 1,
-          "min": 0,
-          "max": 3
-        }
-      ]
-    }
-  },
-  "/work/still-point-studio": {
-    "title": "A first class without the jargon | Studio case study",
-    "desc": "We replaced class names in the first step with two questions. Each recommendation pairs a class with a short explanation and equipment advice.",
-    "name": "Can a complete beginner join this class?",
-    "lead": "We replaced class names in the first step with two questions. Each recommendation pairs a class with a short explanation and equipment advice.",
-    "lang": "en",
-    "slug": "work/still-point-studio",
-    "kind": "case",
-    "label": "A yoga studio",
-    "tag": "Studio case study",
-    "body": "<section><h2>The decision</h2><p>A timetable is easy to read if you already know the teachers. A first-time visitor needs to know the pace, what to bring and whether the class assumes prior experience.</p></section><section><h2>What we built</h2><p>We replaced class names in the first step with two questions. Each recommendation pairs a class with a short explanation and equipment advice.</p></section><section><h2>Try this check</h2><p>Choose a first visit and a faster class. Compare the instructions with those shown for a regular visitor at the same pace.</p></section><section><h2>What the test showed</h2><p>At the same active pace, a first visitor saw Intro Flow with a mat supplied. A returning visitor saw Flow and a reminder to bring a mat.</p></section><section><h2>Before a live rollout</h2><p>Ask a new visitor to choose a session without a staff explanation. Check their expectations with the instructor before publishing the descriptions.</p></section>",
-    "study": {
-      "title": "A first class without the jargon",
-      "note": "This guide uses a fictional timetable. It gives no medical advice.",
-      "fields": [
-        {
-          "label": "Experience",
-          "initial": 0,
-          "choices": [
-            "First class",
-            "Some experience"
-          ]
-        },
-        {
-          "label": "Preferred pace",
-          "initial": 0,
-          "choices": [
-            "Gentle",
-            "Active"
-          ]
-        }
-      ]
-    }
   }
 }

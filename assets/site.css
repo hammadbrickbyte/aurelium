@@ -7779,3 +7779,70 @@ body:has(.client-hero):has(.mast.pinned) main {margin-top:0}
   .home-clients .story-tile .outcome {font-size:16px}
   .homepage .highlights .home-clients .client-tile .story-media {aspect-ratio:1.28}
 }
+
+/* Pair each service example with the same attribution used in the full story. */
+.client-portfolio {padding-block:clamp(60px,6.4vw,140px) var(--pause)}
+.client-portfolio h1 {font:500 clamp(44px,6.8vw,145px)/1.04 var(--body);letter-spacing:-.055em}
+.client-portfolio h1 .serif {font-weight:400}
+.client-portfolio .client-list {margin:clamp(44px,5.3vw,110px) auto 0}
+.client-list {margin-block:var(--pause);scroll-margin-top:90px}
+.client-list .section-title {gap:22px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,84px)}
+.client-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.client-grid:not(:has(.client-entry:nth-child(3))) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.client-entry {display:flex;flex-direction:column;min-width:0}
+.client-entry > a {display:flex;flex-direction:column;align-items:start;flex:1}
+.client-entry .story-media {width:100%;aspect-ratio:1.6}
+.client-entry .story-media img {object-fit:cover;width:100%;height:100%}
+.client-entry a:is(:hover,:focus-visible) img {transform:scale(1.065)}
+.client-entry .category {margin:1.5em 0 .95em;font-size:clamp(14px,1.12vw,22px)}
+.client-entry h3 {font:510 clamp(24px,2.35vw,52px)/1.1 var(--body);letter-spacing:-.04em}
+.client-entry .work-blurb {font:430 clamp(17px,1.38vw,29px)/1.4 var(--body);letter-spacing:-.015em;margin:1em 0 1.5em;max-width:48ch}
+.client-entry .button {margin-top:auto;--diameter:clamp(39px,3.3vw,64px)}
+.work-quote {margin:clamp(25px,2.6vw,60px) 0 0;padding:1.25em 0 0;border-top:1px solid currentColor}
+.work-quote :is(blockquote,p) {font:420 clamp(22px,1.98vw,44px)/1.18 var(--editorial);letter-spacing:-.022em;margin:0;max-width:36ch;text-wrap:pretty}
+.work-quote figcaption {display:grid;gap:4px;margin-top:1.2em;font:440 clamp(14px,1.08vw,21px)/1.35 var(--body)}
+.work-quote strong {font-weight:590;font-size:1.16em}
+.inner #client-story {padding-bottom:0;align-items:center;scroll-margin-top:100px}
+.inner #client-story .showcase-copy {width:92%;max-width:34em}
+.inner #client-story .showcase-detail {margin-bottom:3.5vw}
+.inner #client-story .showcase-details {padding-top:0}
+.inner #client-story .showcase-copy h3 {max-width:30ch;font-weight:500;line-height:1.23;margin-bottom:0}
+.inner #client-story .work-quote {margin:1.75em 0}
+.inner #client-story > div:first-child .story-media {display:block;aspect-ratio:1.48;height:auto;margin-top:4vw;width:calc(87% + 15% * var(--approach))}
+.inner .more-projects .story-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.inner .more-projects .story-grid .tile:nth-child(n) {translate:none;margin:0;width:100%}
+.inner .more-projects .story-grid .picture {aspect-ratio:1.66}
+.client-entry:only-child {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.client-entry:only-child > a {display:block}
+.client-entry:only-child .work-quote {margin:0}
+@media(max-width:960px) {
+  .client-grid:has(.client-entry:nth-child(3)) {grid-template-columns:1fr;gap:65px}
+  .client-grid:has(.client-entry:nth-child(3)) .client-entry {display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+}
+@media(max-width:740px) {
+  .inner #client-story {display:flex;flex-direction:column;gap:30px;align-items:stretch}
+  .inner #client-story > div:first-child {display:block}
+  .inner #client-story > div:first-child .story-media {margin:1.8em 0 0;width:100%;aspect-ratio:1.65}
+  .inner #client-story .showcase-copy {width:100%}
+  .inner #client-story .showcase-detail {display:none}
+  .inner #client-story .showcase-details:before {display:none}
+  .inner #client-story:before {top:0;bottom:auto}
+  .client-grid:not(:has(.client-entry:nth-child(3))),.inner .more-projects .story-grid {grid-template-columns:100%;gap:60px}
+  .client-grid:has(.client-entry:nth-child(3)) .client-entry,.client-entry:only-child {display:block}
+  .client-entry:only-child .work-quote {margin-top:25px}
+  .client-entry .story-media {aspect-ratio:1.65}
+  .client-list .section-title h2 {max-width:100%}
+}
+
+/* Align actions and feedback even when caption lengths differ. */
+@media(min-width:741px) {
+  .client-grid {row-gap:0}
+  .client-grid:not(:has(.client-entry:nth-child(3))) .client-entry:not(:only-child) {
+    display:grid;grid-template-rows:subgrid;grid-row:span 2
+  }
+}
+@media(min-width:961px) {
+  .client-grid:has(.client-entry:nth-child(3)) .client-entry {
+    display:grid;grid-template-rows:subgrid;grid-row:span 2
+  }
+}

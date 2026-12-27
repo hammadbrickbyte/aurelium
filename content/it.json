@@ -765,8 +765,7 @@
     "review": {
       "title": "Quale domanda ricevete ogni settimana?",
       "bring": "Condividete una richiesta anonima, una scheda prodotto e chi può verificare i dati.",
-      "accept": "Cercate la risposta nel testo, controllate la fonte e seguite il link.",
-      "example": "content-workspace"
+      "accept": "Cercate la risposta nel testo, controllate la fonte e seguite il link."
     }
   },
   "/it/services/seo": {
@@ -781,8 +780,7 @@
     "review": {
       "title": "Quale ricerca dovrebbe portare una chiamata?",
       "bring": "Indicate la ricerca, la pagina di arrivo e un esempio di contatto utile.",
-      "accept": "Confrontate periodi simili ed escludete spam e prove dai contatti.",
-      "example": "castellan-software"
+      "accept": "Confrontate periodi simili ed escludete spam e prove dai contatti."
     }
   },
   "/it/services/seo/aeo": {
@@ -797,8 +795,7 @@
     "review": {
       "title": "Quando cambia la risposta?",
       "bring": "Servono la domanda, la regola approvata e un’eccezione.",
-      "accept": "Provate a risolvere entrambi i casi senza contattare l’assistenza.",
-      "example": "saas-answers"
+      "accept": "Provate a risolvere entrambi i casi senza contattare l’assistenza."
     }
   },
   "/it/services/seo/geo": {
@@ -813,8 +810,7 @@
     "review": {
       "title": "Cosa dice un assistente della vostra offerta?",
       "bring": "Condividete la domanda, la risposta con data e la pagina ufficiale.",
-      "accept": "Confrontate ogni affermazione con le fonti. Una citazione futura non è garantita.",
-      "example": "northfield-analytics"
+      "accept": "Confrontate ogni affermazione con le fonti. Una citazione futura non è garantita."
     }
   },
   "/it/services/seo/leo": {
@@ -829,8 +825,7 @@
     "review": {
       "title": "Di quale sede si tratta?",
       "bring": "Inviate la pagina locale, la scheda sulla mappa e gli orari speciali.",
-      "accept": "Controllate un giorno normale e un festivo su entrambe le pagine.",
-      "example": "ember-oak"
+      "accept": "Controllate un giorno normale e un festivo su entrambe le pagine."
     }
   },
   "/it/services/seo/local": {
@@ -845,8 +840,7 @@
     "review": {
       "title": "Coprite questa zona?",
       "bring": "Indicate le aree servite e i lavori che rifiutate in base alla distanza.",
-      "accept": "Provate un indirizzo dentro la zona e uno fuori.",
-      "example": "patel-sons-heating"
+      "accept": "Provate un indirizzo dentro la zona e uno fuori."
     }
   },
   "/it/services/web-development": {
@@ -861,8 +855,7 @@
     "review": {
       "title": "Quale azione deve funzionare sul telefono?",
       "bring": "Indicate i passaggi e i sistemi coinvolti senza condividere password.",
-      "accept": "Sul sito di prova verificate un invio riuscito, un errore e la notifica.",
-      "example": "aurelium-studio"
+      "accept": "Sul sito di prova verificate un invio riuscito, un errore e la notifica."
     }
   },
   "/it/work": {

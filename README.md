@@ -1,6 +1,6 @@
 # Aurelium Studio
 
-The rebuilt marketing site uses server-rendered HTML, local fonts, responsive video and a small Node.js contact service. All 374 URLs from the original public XML sitemaps are represented, plus a human-readable site map, cookie policy, accessibility statement, three client case studies and pricing in six languages. The public website is separate from the original private client workspace.
+The rebuilt marketing site uses server-rendered HTML, local fonts, responsive video and a small Node.js contact service. The 360 pages include three client case studies and 240 guides. The public website is separate from the original private client workspace.
 
 ## Run locally
 
@@ -28,16 +28,16 @@ Run `npm run preview-file` from this folder with FFmpeg available to export a si
 
 ## Edit the site
 
-- `src/copy.mjs` holds the core service pitches, portfolio order, text labels and timed film captions.
+- `src/copy.mjs` holds the core service pitches, service descriptions and translated navigation labels.
 - `src/motion.mjs` builds the hand-drawn headings, scroll cue, article covers and photographic layouts.
 - `src/pricing.mjs` contains the nine packages, payment terms and contact form summaries. Prices are in US dollars.
 - `src/policies.mjs` contains the notices and preference controls. No analytics or advertising tag is installed. Verify the operator details, applicable law, storage periods, hosting logs and any enabled webhook with the site owner before production use.
 - `src/pages.mjs` contains the page templates, metadata, forms and page assembly.
-- `src/stories.mjs` contains the homepage, menus, portfolio and scroll chapters. The English portfolio has one studio rebuild, 15 working in-house studies with illustrative data and 10 sample briefs, plus three client case studies. `src/aussie.mjs` covers a 48-brief editorial plan for Aussie Bucket List. `src/dannijopro.mjs` presents an audit and an edited excerpt from client feedback. The monthly figures in `src/sydney.mjs` were supplied in the project brief. No independent audit or year-on-year figures were provided.
-- `tests/source-paths.json` records each URL from the four public Aurelium XML sitemaps. The test suite checks these paths against the built page list and checks internal page destinations. Traffic and enquiries after launch must be measured separately.
+- `src/stories.mjs` contains the homepage, menus, portfolio and scroll chapters. `src/client-work.mjs` connects each service to relevant client work and feedback. `src/aussie.mjs` covers a 48-brief editorial plan for Aussie Bucket List. `src/dannijopro.mjs` presents an audit and an edited excerpt from client feedback. The monthly figures in `src/sydney.mjs` were supplied in the project brief. No independent audit or year-on-year figures were provided.
+- `tests/source-paths.json` lists the retained original URLs. The test suite checks these paths against the built page list and checks internal page destinations. Traffic and enquiries after launch must be measured separately.
 - `content/*.json` contains route-specific content. Treat it as trusted editorial source because article bodies contain HTML.
 - `assets/site.css` and `assets/site.js` control layout, transitions, filters, the film and form.
-- `assets/trailer.mp4` is the silent homepage loop. `film.mp4`, `mobile.mp4` and `portrait.mp4` are the coastal inn example edits with an original instrumental soundtrack. The opening montage uses the lighter preview.mp4 on small screens. Background videos stop when out of view. In the film dialog, click the video or use the keyboard to control playback. See CREDITS.md for media sources.
+- `assets/trailer.mp4` is the silent homepage loop. The opening montage uses the lighter preview.mp4 on small screens. Background videos stop when out of view. In the film dialog, click the video or use the keyboard to control playback. See CREDITS.md for media sources.
 - `server.mjs` handles public routes, video range requests and form storage. Restart after changing templates or content.
 
 ## Scope

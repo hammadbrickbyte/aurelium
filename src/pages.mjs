@@ -1,6 +1,4 @@
-import { aussie } from './aussie.mjs'
-import { dannijopro } from './dannijopro.mjs'
-import { sydney } from './sydney.mjs'
+import { clients, casesFor } from './client-work.mjs'
 import { addPricing, pricingPage, pricingLabel, planChoices } from './pricing.mjs'
 import { browserChoices, addPolicies, noticePage } from './policies.mjs'
 import { cardTitle, scrollCue, ring, headline, cover, gallery } from './motion.mjs'
@@ -18,7 +16,7 @@ export const pages = Object.assign(
 )
 addPolicies(pages)
 addPricing(pages)
-for (const project of [sydney, dannijopro, aussie]) pages['/' + project.slug] = project
+for (const project of clients) pages['/' + project.slug] = project
 Object.assign(pages['/'], {
   title: 'SEO, GEO, Content and Web Development | Aurelium Studio',
   desc: 'Visitors leaving without getting in touch? Aurelium Studio helps customers find you on Google and in AI search, understand your offer and make an enquiry.',
@@ -45,16 +43,8 @@ function linkFor(lang, slug) {
   const p = '/' + [lang === 'en' ? '' : lang, slug].filter(Boolean).join('/')
   return pages[p] ? p : '/' + slug
 }
-const projects = ['aurelium-studio', ...Object.keys(workArt).filter(k => k !== 'aurelium-studio')]
 const longReads = Object.entries(pages).filter(([, d]) => d.kind === 'guide')
 const details = Object.entries(pages).filter(([, d]) => d.kind === 'detail')
-const projectGroup = (k) => {
-  const project = pages['/work/' + k]
-  if (project.client) return 'client'
-  if (k === 'aurelium-studio') return 'rebuild'
-  return project.study ? 'case' : 'concept'
-}
-const projectType = (k) => k === 'aurelium-studio' ? 'Website rebuild' : pages['/work/' + k].tag
 const chapters = ['seo', 'content-creation', 'web-development']
 const category = (d) =>
   chapters.find((x) => d.slug.includes('/' + x + '/')) ||
@@ -113,7 +103,6 @@ export function render(route) {
        <span class="button">${read}</span><div aria-hidden="true" class="hover-shot">${img(cover(d.slug))}</div></a>`
   }
   const experience = studio({
-    panel,
     guideRow,
     lang,
     en,
@@ -126,14 +115,8 @@ export function render(route) {
     img,
     pages,
     sName,
-    book,
     contact,
-    logo,
-    projects,
-    projectGroup,
-    projectType,
     pricing:pricingLabel(lang),
-    origin,
   })
   const login = tag('https://auth.aureliumstudio.com/internal/login', 'Login', 'login-link')
   const browser = browserChoices(lang)
@@ -211,18 +194,14 @@ export function render(route) {
    <div class="offer-list">${flat(services, (s, i) => `<a data-image="${i}" href="${href('services/' + s.slug)}"><h3>${esc(sName(i))}</h3><p>${esc(en ? ['People search for our services but can’t find us on Google.', 'AI assistants leave us out or get our details wrong.', 'Visitors read the page but still have questions.', 'Our site is slow or hard to use on a phone.'][i] : pages[href('services/' + s.slug)].lead)}</p></a>`)}</div>
   </div></section>`
   }
-  function workTile(k, large = false) {
-    const d = pages['/work/' + k],
-      [, service] = workArt[k]
-    return `<a class="tile ${large ? 'feature' : ''}" href="/work/${k}" data-reveal lang="en" data-type="${projectGroup(k)}">
-   <div class="picture">${img(cover(d.slug))}</div><div class="tile-note"><h3>${cardTitle(esc(k === 'aurelium-studio' ? 'Aurelium Studio' : d.label))}</h3><span>${esc(projectType(k))}</span></div>
-   ${large ? `<p>${esc(d.lead)}</p>` : ''}</a>`
+  function workTile(d) {
+    return `<a class="tile" href="/${d.slug}" data-reveal lang="en" data-type="client">
+      <div class="picture">${img(cover(d.slug),d.alt)}</div>
+      <div class="tile-note"><h3>${cardTitle(esc(d.label))}</h3><span>${esc(d.tag)}</span></div>
+    </a>`
   }
   const selected = () =>
-    `<section class="wrap block"><div class="section-title"><h2 data-reveal>${en ? `Selected ${ring('work')}.` : L.selected}</h2>${go('work', L.allWork)}</div><div class="work-grid">${projects
-      .slice(0, 2)
-      .map((k) => workTile(k, true))
-      .join('')}</div></section>`
+    `<section class="wrap block"><div class="section-title"><h2 data-reveal>${en ? `Selected ${ring('work')}.` : L.selected}</h2>${go('work', L.allWork)}</div><div class="story-grid">${flat(clients,workTile)}</div></section>`
   function storyCards(arr) {
     return `<div class="story-grid">${flat(arr, ([url, d]) => `<a href="${url}" data-reveal><div class="story-photo">${img(cover(d.slug))}</div><p class="category">${en ? 'Blog Post' : L.insights}</p><h3>${headline(esc(d.name), false)}</h3><small>Aurelium Studio &nbsp; ${esc(d.minutes)}</small></a>`)}</div>`
   }
@@ -239,24 +218,9 @@ export function render(route) {
       : ''
   const faqSection = (q = faq) =>
     section('Common <span class="accent">questions.</span>', questions(q), 'faqs')
-  function serviceExample(index) {
-    const { story: d, example } = services[index]
-    const video = d.video === 'stay'
-      ? `<video class="loop" muted playsinline loop aria-hidden="true" preload="none" poster="/assets/seaside.webp" data-src="/assets/stay.mp4"></video>`
-      : experience.loop(d.video)
-    return `<section class="wide showcase">
-      <div><h2 class="extended" data-words>${esc(en ? d.title : L.selected)}</h2>
-      <div class="story-media" data-reveal>${video}</div></div>
-      <div class="showcase-details"><div class="showcase-detail story-media" data-reveal>${img(cover('work/' + example))}</div>
-      <div class="showcase-copy"><p class="category">${en ? projectType(example) : sName(index)}</p>
-      <h3>${esc(d.name)}${en ? ` <span aria-hidden="true">•</span> <span class="serif">${esc(d.copy)}</span>` : ''}</h3>
-      ${tag('/work/' + example, en ? d.link : L.work, 'button')}</div></div>
-      <div class="showcase-tail" aria-hidden="true">${img(d.inset)}</div>
-    </section>`
-  }
-  function serviceStory(s, index) {
+  function serviceStory(s) {
     const d = s.story
-    return serviceExample(index) +
+    return experience.serviceExample(slug) +
       `<section class="process"><div class="wide"><h2 class="extended" data-words>${esc(d.process)}</h2>
       <div class="process-steps">${flat(d.phases, ([title, text], i) =>
         `<div data-reveal><span>0${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`)}</div></div></section>` +
@@ -352,13 +316,11 @@ export function render(route) {
   function prepare() {
     const d = page.review
     if (!d) return ''
-    const project = pages['/work/' + d.example]
     const rateId = {seo:'seo-geo', 'web-development':'web', 'content-creation':'content'}[slug.split('/')[1]]
     return `<section class="brief-check wide"><div><p class="topic">${reviewLabels[0]}</p>
       <h2 data-words>${esc(d.title)}</h2></div><div>
       <h3>${reviewLabels[1]}</h3><p>${esc(d.bring)}</p>
       <h3>${reviewLabels[2]}</h3><p>${esc(d.accept)}</p>
-      ${tag('/work/' + d.example,!en ? reviewLabels[3] : project.study ? 'Try the ' + project.label.toLowerCase().replace(/^(a |an )/,'') + ' prototype' : 'See the website checks','button button-outline')}
       ${tag(href('pricing') + '#' + rateId,pricingLabel(lang),'rate-link')}</div></section>`
   }
   const agreement = () => en ? section('Before you commit.', rows([
@@ -401,10 +363,11 @@ export function render(route) {
       : `<header class="service-head floated"><div class="context-links">${go('services', L.services, '')}${go('services/' + group, sName(group === 'seo' ? 0 : group === 'content-creation' ? 2 : 3), '')}</div><div><h1>${title}</h1>${intro}</div>${cue('overview')}${gallery([art],img)}</header><div id="overview"></div>`
     return (
       main +
-      (en && s ? serviceStory(s, index) :
+      (en && s ? serviceStory(s) :
         `<div class="wrap reading service-copy"><aside>${go('services', L.allServices)}</aside>${prose(page.body)}</div>` +
         (page.deliverables?.length ? section(en ? 'What you get.' : L.services, rows(page.deliverables)) : '') +
-        (s ? serviceExample(index) : companionGuides())) +
+        (s ? experience.serviceExample(slug) : companionGuides())) +
+      experience.linkedCases(slug, {featured: !!s}) +
       prepare() + experience.invitation() +
       (more.length
         ? section(
@@ -419,20 +382,6 @@ export function render(route) {
         : '') +
       (s ? related(longReads.filter(([, d]) => d.lang === lang && category(d) === group).slice(0, 2)) : '')
     )
-  }
-  function prototype(key, d) {
-    if (!d) return ''
-    const controls = flat(d.fields, f => {
-      const attr = `data-initial="${f.initial}"`
-      return `<label>${esc(f.label)}${f.choices
-        ? `<select ${attr}>${flat(f.choices,(v,i)=>`<option value="${i}">${esc(v)}</option>`)}</select>`
-        : ` <small>(${f.min}–${f.max})</small><input type="number" value="${f.initial}" min="${f.min}" max="${f.max}" required step="1" inputmode="numeric" ${attr}>`}</label>`
-    })
-    return `<section class="lab wide" data-study="${key}" id="prototype">
-      <div><p class="topic">Interactive prototype</p><h2>${esc(d.title)}</h2><p>${esc(d.note)}</p></div>
-      <div class="lab-ui"><div>${controls}</div>
-      <output aria-live="polite">Enable JavaScript to try the prototype.</output><button type="button">Reset values</button></div>
-      </section>`
   }
   function caseShare() {
     const url = encodeURIComponent(origin + route)
@@ -466,15 +415,9 @@ export function render(route) {
   function casePage() {
     const k = slug.split('/')[1],
       [, service] = workArt[k]
-    const matching = services.filter((s) => s.example === k || service.toLowerCase().includes(s.name.split(' ')[0].toLowerCase()))
-    const note = page.note || (page.study ? 'Built in-house at Aurelium Studio. The inputs are illustrative. The results below come from testing this prototype.' : projectGroup(k) === 'concept' ? 'Sample brief. This is a proposed approach with illustrative photography.' : 'Aurelium Studio’s own website.')
-    const h = k !== 'aurelium-studio' ? page.name : 'How we kept the original website addresses'
-    const hero = page.client ? clientHero(service) : `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${projectType(k)}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${caseShare()}</div>
-     <h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(h), k === 'salt-anchor-inn' ? 'room' : true, false)}</span></h1>${page.study ? tag('#prototype','Try the prototype','button lab-link') : ''}</header>
-     <div class="panorama expand">${img(cover(slug), page.alt, true)}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>`
-    return `${hero}
-     ${k === 'salt-anchor-inn' ? experience.film(true) : ''}
-     ${page.overview || prototype(k, page.study)}
+    const matching = services.filter(s => casesFor('services/' + s.slug).includes(page))
+    return `${clientHero(service)}
+     ${page.overview}
      ${page.feedback ? `<section class="client-feedback wide" aria-labelledby="client-feedback-heading">
        ${img(page.feedback.photo)}
        <div><h2 id="client-feedback-heading">Client feedback</h2>
@@ -483,9 +426,8 @@ export function render(route) {
          : `<p class="serif" data-reveal>${esc(page.feedback.summary)}</p>`}
        <div class="client-credit"><strong>${esc(page.clientName)}</strong><span>${esc(page.feedback.credit)}</span></div></div>
      </section>` : ''}
-     <article class="wrap reading narrative"><aside><p>${note}</p>${flat(matching, s => go('services/' + s.slug, s.name, 'button button-outline case-service'))}${go('work', 'All work')}</aside>${prose(page.body)}</article>
-     ${k === 'aurelium-studio' ? experience.evidence() : ''}
-     ${cta()}<section class="more-projects wide"><h2 class="extended" data-words>More projects</h2><div class="story-grid">${flat([1,2,3], i => workTile(projects[(projects.indexOf(k) + i) % projects.length]))}</div></section>`
+     <article class="wrap reading narrative"><aside><p>${esc(page.note)}</p>${flat(matching, s => go('services/' + s.slug, s.name, 'button button-outline case-service'))}${go('work', 'All work')}</aside>${prose(page.body)}</article>
+     ${cta()}<section class="more-projects wide"><h2 class="extended" data-words>More projects</h2><div class="story-grid">${flat(clients.filter(d => d !== page), workTile)}</div></section>`
   }
   const editorialCover = story => img(cover(story.slug), '', true)
   function insights() {
@@ -602,7 +544,7 @@ export function render(route) {
     if (slug === 'services')
       return (
         `<section class="agency-hero"><div class="question-line"><p class="topic">${L.services}</p><h1>${en ? `Start with the problem <span class="serif">${ring('you')} want to solve.</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><p data-reveal>${en ? 'Do the right people find you? Can they see why you’re a good fit? Is it easy to get in touch? We start with the question that’s costing you business.' : esc(page.lead)}</p></div>` +
-        directory() + `<div class="wrap compare-link">${go('pricing', pricingLabel(lang),'button')}</div>` + agreement() +
+        directory() + experience.linkedCases(slug) + `<div class="wrap compare-link">${go('pricing', pricingLabel(lang),'button')}</div>` + agreement() +
         (en ? faqSection() : '')
       )
     if (slug === 'work') return experience.portfolio()

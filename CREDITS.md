@@ -1,6 +1,6 @@
 # Aurelium Studio
 
-Aurelium Studio supplied the original website and its public editorial material. The portfolio contains two client case studies, one studio rebuild, 15 interactive in-house studies and 10 sample briefs. The photographic illustrations do not imply an endorsement.
+Aurelium Studio supplied the original website and its public editorial material. The portfolio contains three client case studies. The photographic illustrations do not imply an endorsement.
 
 ## Photography and footage
 
@@ -20,10 +20,8 @@ Aurelium Studio supplied the original website and its public editorial material.
 - market.webp · Photo by Helena Lopes on Pexels · [Photo](https://images.pexels.com/photos/27175527/pexels-photo-27175527/free-photo-of-woman-in-face-mask-shopping-for-groceries-in-supermarket.jpeg)
 - shelves.webp · Photo by Rachel Claire on Pexels · [Photo](https://images.pexels.com/photos/5864245/pexels-photo-5864245.jpeg)
 - plants.webp · Photo by Gustavo Fring on Pexels · [Photo](https://images.pexels.com/photos/7156439/pexels-photo-7156439.jpeg)
-- yoga.webp · Photo by Yan Krukau on Pexels · [Photo](https://images.pexels.com/photos/8436610/pexels-photo-8436610.jpeg)
 - sofa.webp · Photo by Vladyslav Dukhin on Pexels · [Photo](https://images.pexels.com/photos/30520758/pexels-photo-30520758/free-photo-of-cozy-sunlit-living-room-with-green-velvet-sofa.jpeg)
 - home.webp · Photo by ROMAN ODINTSOV on Pexels · [Photo](https://images.pexels.com/photos/6342356/pexels-photo-6342356.jpeg)
-- coast.webp · Photo by Patrik Kovar on Pexels · [Photo](https://images.pexels.com/photos/6725536/pexels-photo-6725536.jpeg)
 - service.webp · Photo by Pavel Danilyuk on Pexels · [Photo](https://images.pexels.com/photos/8775070/pexels-photo-8775070.jpeg)
 - craft.webp · Photo by Ron Lach on Pexels · [Photo](https://images.pexels.com/photos/9617369/pexels-photo-9617369.jpeg)
 
@@ -85,7 +83,7 @@ Manrope, DM Sans and Newsreader are provided under the SIL Open Font License. Co
 
 ## Film edits
 
-The opening film uses Pexels clips 8089230, 33362112, 6911857, 29237633, 31026111 and 8100342. The process film uses 8125938, 8126007, 11932764, 6562012, 32549876 and 7989682. Both edits are silent. The coastal inn example uses licensed stock footage and an original instrumental score made with Sound. The people and places shown illustrate the brief.
+The opening film uses Pexels clips 8089230, 33362112, 6911857, 29237633, 31026111 and 8100342. The process film uses 8125938, 8126007, 11932764, 6562012, 32549876 and 7989682. Both edits are silent.
 
 ## Service and Insights photographs
 
@@ -163,38 +161,12 @@ These images are licensed under the [Pexels licence](https://www.pexels.com/lice
 
 All photographs below are editorial illustrations of the project topics. People and places shown do not represent clients. Each photograph was published on Pexels before October 2022 and is used under the [Pexels licence](https://www.pexels.com/license/).
 
-- `case-aurelium-studio.webp` · ready made · [Pexels 3850211](https://www.pexels.com/photo/modern-workplace-with-gadgets-and-opened-notebook-with-pen-and-pencil-on-marble-table-at-home-3850211/) · 2020-05-13
-- `case-castellan-software.webp` · Brett Sayles · [Pexels 5480781](https://www.pexels.com/photo/server-racks-on-data-center-5480781/) · 2020-10-19
-- `case-content-workspace.webp` · Ron Lach · [Pexels 8085944](https://www.pexels.com/photo/woman-checking-the-script-written-on-the-paper-8085944/) · 2021-05-27
-- `case-dentist-treatment-enquiries.webp` · Nadezhda Moryak · [Pexels 7800675](https://www.pexels.com/photo/man-and-women-looking-at-x-ray-7800675/) · 2021-05-06
-- `case-ember-oak.webp` · Mariya Muschard · [Pexels 9419406](https://www.pexels.com/photo/pizza-in-a-wood-fired-oven-9419406/) · 2021-09-04
-- `case-estate-agent-valuation.webp` · Jonathan Cooper · [Pexels 11890537](https://www.pexels.com/photo/satellite-dishes-on-houses-11890537/) · 2022-04-21
-- `case-fashion-collection-launch.webp` · Ksenia Chernaya · [Pexels 3965545](https://www.pexels.com/photo/clothes-hanged-on-clothes-rack-3965545/) · 2020-04-04
-- `case-furniture-modular-sofas.webp` · Max Vakhtbovych · [Pexels 6969834](https://www.pexels.com/photo/soft-gray-couch-in-trendy-modern-living-room-6969834/) · 2021-02-27
-- `case-furniture-trade-showroom.webp` · Max Vakhtbovych · [Pexels 7535062](https://www.pexels.com/photo/contemporary-store-with-elegant-furniture-for-bedroom-and-living-room-7535062/) · 2021-04-16
-- `case-greenleaf-supplies.webp` · Ihsan Adityawarman · [Pexels 10834810](https://www.pexels.com/photo/stacked-boxes-in-a-warehouse-10834810/) · 2022-01-13
-- `case-harlow-pike-legal.webp` · Pavel Danilyuk · [Pexels 8112115](https://www.pexels.com/photo/selective-focus-photo-of-a-lady-justice-statuette-8112115/) · 2021-05-29
-- `case-hvac-local-dispatch.webp` · Radik 2707 · [Pexels 13109834](https://www.pexels.com/photo/air-conditioning-on-top-of-a-building-13109834/) · 2022-08-08
-- `case-landscaping-design-build.webp` · icon0 com · [Pexels 130154](https://www.pexels.com/photo/green-and-brown-garden-130154/) · 2017-10-18
-- `case-landscaping-seasonal-routes.webp` · Magic K · [Pexels 6728919](https://www.pexels.com/photo/a-person-using-a-lawn-mower-6728919/) · 2021-02-08
-- `case-local-appointments.webp` · Daniel Frank · [Pexels 305567](https://www.pexels.com/photo/white-dental-equipment-near-wall-305567/) · 2017-10-10
-- `case-lumen-creative.webp` · kaboompics · [Pexels 8546590](https://www.pexels.com/photo/women-looking-at-color-samples-8546590/) · 2021-06-30
-- `case-meridian-health-tech.webp` · kaboompics · [Pexels 7195374](https://www.pexels.com/photo/person-in-scrub-suit-using-a-silver-laptop-7195374/) · 2021-03-19
-- `case-northfield-analytics.webp` · RDNE Stock project · [Pexels 7948060](https://www.pexels.com/photo/person-using-black-laptop-computer-7948060/) · 2021-05-19
-- `case-patel-sons-heating.webp` · BOOM 💥 Photography · [Pexels 12644994](https://www.pexels.com/photo/hand-of-a-person-turning-the-radiator-valve-12644994/) · 2022-07-04
-- `case-restaurant-neighbourhood-bookings.webp` · Adrien Olichon · [Pexels 2387675](https://www.pexels.com/photo/people-in-a-bar-2387675/) · 2019-06-01
-- `case-restaurant-private-events.webp` · Vidal Balielo Jr. · [Pexels 1682545](https://www.pexels.com/photo/dining-tables-1682545/) · 2018-12-26
-- `case-retail-discovery.webp` · Mike van Schoonderwalt · [Pexels 5504037](https://www.pexels.com/photo/close-up-shot-of-textiles-5504037/) · 2020-10-20
-- `case-saas-answers.webp` · Thirdman · [Pexels 5582591](https://www.pexels.com/photo/close-up-photo-of-person-using-computer-5582591/) · 2020-10-22
-- `case-saas-onboarding-activation.webp` · Edmond Dantès · [Pexels 8555771](https://www.pexels.com/photo/a-woman-presenting-in-front-of-the-team-8555771/) · 2021-06-30
-- `case-salt-anchor-inn.webp` · JJ Perks · [Pexels 8567867](https://www.pexels.com/photo/bay-near-green-rocky-mountain-8567867/) · 2021-07-02
 - `sydney-split-system.webp` · Max Vakhtbovych · [Pexels 6186823](https://www.pexels.com/photo/bright-modern-room-interior-in-studio-6186823/) · 2020-12-14
 - `case-aussie-bucket-list.webp` · Fitzroy Island · Dasun Ransinghe · [Pexels 10796462](https://www.pexels.com/photo/aerial-view-of-boats-on-sea-near-green-mountain-10796462/) · 2022-01-09
 - `bruny-island.webp` · Bruny Island · Ken Cheung · [Pexels 9096113](https://www.pexels.com/photo/an-aerial-shot-of-the-bruny-island-in-tasmania-9096113/) · 2021-08-07
 - `case-dannijopro-seo-audit.webp` · KoolShooters · [Pexels 6076409](https://www.pexels.com/photo/basketball-on-a-floor-with-white-line-6076409/) · 2020-12-04
 - `dannijopro-stitching.webp` · Mariya Muschard · [Pexels 11359034](https://www.pexels.com/photo/close-up-of-a-person-sewing-11359034/) · 2022-03-03
 - `case-sydney-ac-repair.webp` · Mathias Reding · [Pexels 11363688](https://www.pexels.com/photo/close-up-of-an-apartment-building-11363688/) · 2022-03-04
-- `case-still-point-studio.webp` · Yan Krukau · [Pexels 8436627](https://www.pexels.com/photo/people-doing-yoga-together-8436627/) · 2021-06-22
 
 ## Service films and poster photographs
 

@@ -765,8 +765,7 @@
     "review": {
       "title": "Welke vraag komt elke week terug?",
       "bring": "Deel een geanonimiseerde vraag, de productgegevens en wie de feiten controleert.",
-      "accept": "Zoek het antwoord in de tekst, vergelijk de bron en volg de link.",
-      "example": "content-workspace"
+      "accept": "Zoek het antwoord in de tekst, vergelijk de bron en volg de link."
     }
   },
   "/nl/services/seo": {
@@ -781,8 +780,7 @@
     "review": {
       "title": "Welke zoekopdracht moet tot een gesprek leiden?",
       "bring": "Stuur de zoekterm, de landingspagina en een voorbeeld van een nuttige aanvraag.",
-      "accept": "Vergelijk dezelfde periode en tel tests en spam apart.",
-      "example": "castellan-software"
+      "accept": "Vergelijk dezelfde periode en tel tests en spam apart."
     }
   },
   "/nl/services/seo/aeo": {
@@ -797,8 +795,7 @@
     "review": {
       "title": "Wanneer verandert het antwoord?",
       "bring": "Geef de vraag, de goedgekeurde regel en één uitzondering.",
-      "accept": "Probeer beide gevallen op te lossen zonder hulp van de klantenservice.",
-      "example": "saas-answers"
+      "accept": "Probeer beide gevallen op te lossen zonder hulp van de klantenservice."
     }
   },
   "/nl/services/seo/geo": {
@@ -813,8 +810,7 @@
     "review": {
       "title": "Wat zegt een AI-assistent over je aanbod?",
       "bring": "Stuur de vraag, het antwoord met datum en de officiële productpagina.",
-      "accept": "Vergelijk de uitspraken met de bronnen. Toekomstige vermeldingen zijn niet gegarandeerd.",
-      "example": "northfield-analytics"
+      "accept": "Vergelijk de uitspraken met de bronnen. Toekomstige vermeldingen zijn niet gegarandeerd."
     }
   },
   "/nl/services/seo/leo": {
@@ -829,8 +825,7 @@
     "review": {
       "title": "Om welke vestiging gaat het?",
       "bring": "Deel de lokale pagina, de kaartvermelding en afwijkende openingstijden.",
-      "accept": "Controleer een gewone dag en een feestdag op beide plekken.",
-      "example": "ember-oak"
+      "accept": "Controleer een gewone dag en een feestdag op beide plekken."
     }
   },
   "/nl/services/seo/local": {
@@ -845,8 +840,7 @@
     "review": {
       "title": "Neem je deze opdracht aan?",
       "bring": "Beschrijf het werkgebied en de opdrachten die je buiten dat gebied weigert.",
-      "accept": "Test een adres binnen het gebied en een adres erbuiten.",
-      "example": "patel-sons-heating"
+      "accept": "Test een adres binnen het gebied en een adres erbuiten."
     }
   },
   "/nl/services/web-development": {
@@ -861,8 +855,7 @@
     "review": {
       "title": "Wat moet op een telefoon lukken?",
       "bring": "Laat de stappen en gekoppelde systemen zien. Deel geen wachtwoorden.",
-      "accept": "Test een geslaagde aanvraag, een fout en de ontvangst van de melding.",
-      "example": "aurelium-studio"
+      "accept": "Test een geslaagde aanvraag, een fout en de ontvangst van de melding."
     }
   },
   "/nl/work": {
