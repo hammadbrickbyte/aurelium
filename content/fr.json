@@ -761,7 +761,13 @@
     "lang": "fr",
     "slug": "services/content-creation",
     "kind": "detail",
-    "body": "<h2>Notre travail</h2><ul><li>Stratégie éditoriale</li><li>Textes produits</li><li>Briefs éditoriaux</li><li>Pages d’atterrissage</li><li>Contenus de campagne</li><li>Vérification des sources</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>"
+    "body": "<h2>Notre travail</h2><ul><li>Stratégie éditoriale</li><li>Textes produits</li><li>Briefs éditoriaux</li><li>Pages d’atterrissage</li><li>Contenus de campagne</li><li>Vérification des sources</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>",
+    "review": {
+      "title": "Quelle question revient chaque semaine ?",
+      "bring": "Un courriel anonymisé, une fiche produit et la personne qui valide les faits suffisent pour cadrer le texte.",
+      "accept": "Repérez la réponse, comparez les chiffres à la source et suivez le lien proposé.",
+      "example": "content-workspace"
+    }
   },
   "/fr/services/seo": {
     "title": "Services SEO pour sites d’entreprise",
@@ -771,7 +777,13 @@
     "lang": "fr",
     "slug": "services/seo",
     "kind": "detail",
-    "body": "<h2>Notre travail</h2><ul><li>SEO technique</li><li>Intention de recherche</li><li>Visibilité locale</li><li>LEO</li><li>Structure des pages</li><li>Mesure</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>"
+    "body": "<h2>Notre travail</h2><ul><li>SEO technique</li><li>Intention de recherche</li><li>Visibilité locale</li><li>LEO</li><li>Structure des pages</li><li>Mesure</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>",
+    "review": {
+      "title": "Quelle recherche devrait générer un appel ?",
+      "bring": "Envoyez une requête, la page visée et un exemple de demande pertinente.",
+      "accept": "Comparez les périodes et distinguez les vrais contacts des tests et du spam.",
+      "example": "castellan-software"
+    }
   },
   "/fr/services/seo/aeo": {
     "title": "Optimisation pour les réponses IA (AEO)",
@@ -781,7 +793,13 @@
     "lang": "fr",
     "slug": "services/seo/aeo",
     "kind": "detail",
-    "body": "<h2>Notre travail</h2><ul><li>Analyse des questions posées</li><li>Documentation des sources</li><li>Cohérence des informations</li><li>Contenus comparatifs</li><li>Vérification des citations</li><li>Structure des contenus</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>"
+    "body": "<h2>Notre travail</h2><ul><li>Analyse des questions posées</li><li>Documentation des sources</li><li>Cohérence des informations</li><li>Contenus comparatifs</li><li>Vérification des citations</li><li>Structure des contenus</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>",
+    "review": {
+      "title": "Dans quel cas la réponse change-t-elle ?",
+      "bring": "Indiquez une question, la règle validée et une exception.",
+      "accept": "Testez les deux cas sans l’aide du service client.",
+      "example": "saas-answers"
+    }
   },
   "/fr/services/seo/geo": {
     "title": "Optimisation pour la recherche IA (GEO)",
@@ -791,7 +809,13 @@
     "lang": "fr",
     "slug": "services/seo/geo",
     "kind": "detail",
-    "body": "<h2>Notre travail</h2><ul><li>Analyse des questions posées</li><li>Documentation des sources</li><li>Cohérence des informations</li><li>Contenus comparatifs</li><li>Vérification des citations</li><li>Structure des contenus</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>"
+    "body": "<h2>Notre travail</h2><ul><li>Analyse des questions posées</li><li>Documentation des sources</li><li>Cohérence des informations</li><li>Contenus comparatifs</li><li>Vérification des citations</li><li>Structure des contenus</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>",
+    "review": {
+      "title": "Que dit un assistant de votre offre ?",
+      "bring": "Envoyez la question, une réponse datée et la source officielle.",
+      "accept": "Comparez les affirmations aux sources citées. Une mention future ne peut être garantie.",
+      "example": "northfield-analytics"
+    }
   },
   "/fr/services/seo/leo": {
     "title": "LEO pour la recherche locale et les IA",
@@ -801,7 +825,13 @@
     "lang": "fr",
     "slug": "services/seo/leo",
     "kind": "detail",
-    "body": "<h2>Notre travail</h2><ul><li>SEO technique</li><li>Intention de recherche</li><li>Visibilité locale</li><li>LEO</li><li>Structure des pages</li><li>Mesure</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>"
+    "body": "<h2>Notre travail</h2><ul><li>SEO technique</li><li>Intention de recherche</li><li>Visibilité locale</li><li>LEO</li><li>Structure des pages</li><li>Mesure</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>",
+    "review": {
+      "title": "De quel établissement parle-t-on ?",
+      "bring": "Indiquez la page locale, la fiche et les horaires particuliers.",
+      "accept": "Vérifiez un jour ordinaire et une exception sur chaque support.",
+      "example": "ember-oak"
+    }
   },
   "/fr/services/seo/local": {
     "title": "Référencement local pour les entreprises",
@@ -811,7 +841,13 @@
     "lang": "fr",
     "slug": "services/seo/local",
     "kind": "detail",
-    "body": "<h2>Notre travail</h2><ul><li>SEO technique</li><li>Intention de recherche</li><li>Visibilité locale</li><li>LEO</li><li>Structure des pages</li><li>Mesure</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>"
+    "body": "<h2>Notre travail</h2><ul><li>SEO technique</li><li>Intention de recherche</li><li>Visibilité locale</li><li>LEO</li><li>Structure des pages</li><li>Mesure</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>",
+    "review": {
+      "title": "Acceptez-vous cette intervention ?",
+      "bring": "Précisez la zone desservie et les demandes que vous refusez.",
+      "accept": "Testez une adresse dans la zone et une autre en dehors.",
+      "example": "patel-sons-heating"
+    }
   },
   "/fr/services/web-development": {
     "title": "Développement web pour les entreprises",
@@ -821,7 +857,13 @@
     "lang": "fr",
     "slug": "services/web-development",
     "kind": "detail",
-    "body": "<h2>Notre travail</h2><ul><li>Design UI/UX</li><li>Développement responsive</li><li>Publication via un CMS</li><li>Parcours de prise de contact</li><li>Performance</li><li>Accessibilité</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>"
+    "body": "<h2>Notre travail</h2><ul><li>Design UI/UX</li><li>Développement responsive</li><li>Publication via un CMS</li><li>Parcours de prise de contact</li><li>Performance</li><li>Accessibilité</li></ul><a href=\"/fr/contact#contact\">Envoyer un message</a>",
+    "review": {
+      "title": "Que faut-il réussir sur mobile ?",
+      "bring": "Partagez le parcours et les outils concernés sans envoyer de mot de passe.",
+      "accept": "Sur le site de test, vérifiez un envoi réussi, une erreur et la notification reçue.",
+      "example": "aurelium-studio"
+    }
   },
   "/fr/work": {
     "title": "Études de cas SEO, contenus et web",

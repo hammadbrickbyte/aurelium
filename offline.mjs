@@ -145,7 +145,7 @@ const fallback = still.replace(
   /(<video class="trailer"[^>]+)>/,
   (_, tag) =>
     tag +
-    ' autoplay><source media="(prefers-reduced-motion: no-preference)" type="video/mp4" src="' +
+    '><source media="(prefers-reduced-motion: no-preference)" type="video/mp4" src="' +
     assets['trailer.mp4'] +
     '">',
 )

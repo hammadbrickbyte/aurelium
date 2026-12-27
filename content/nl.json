@@ -761,7 +761,13 @@
     "lang": "nl",
     "slug": "services/content-creation",
     "kind": "detail",
-    "body": "<h2>Waar we aan werken</h2><ul><li>Contentstrategie</li><li>Productteksten</li><li>Redactionele briefings</li><li>Landingspagina’s</li><li>Campagnecontent</li><li>Broncontrole</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>"
+    "body": "<h2>Waar we aan werken</h2><ul><li>Contentstrategie</li><li>Productteksten</li><li>Redactionele briefings</li><li>Landingspagina’s</li><li>Campagnecontent</li><li>Broncontrole</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>",
+    "review": {
+      "title": "Welke vraag komt elke week terug?",
+      "bring": "Deel een geanonimiseerde vraag, de productgegevens en wie de feiten controleert.",
+      "accept": "Zoek het antwoord in de tekst, vergelijk de bron en volg de link.",
+      "example": "content-workspace"
+    }
   },
   "/nl/services/seo": {
     "title": "SEO-diensten voor bedrijfswebsites",
@@ -771,7 +777,13 @@
     "lang": "nl",
     "slug": "services/seo",
     "kind": "detail",
-    "body": "<h2>Waar we aan werken</h2><ul><li>Technische SEO</li><li>Zoekintentie</li><li>Lokale vindbaarheid</li><li>LEO</li><li>Paginastructuur</li><li>Meting</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>"
+    "body": "<h2>Waar we aan werken</h2><ul><li>Technische SEO</li><li>Zoekintentie</li><li>Lokale vindbaarheid</li><li>LEO</li><li>Paginastructuur</li><li>Meting</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>",
+    "review": {
+      "title": "Welke zoekopdracht moet tot een gesprek leiden?",
+      "bring": "Stuur de zoekterm, de landingspagina en een voorbeeld van een nuttige aanvraag.",
+      "accept": "Vergelijk dezelfde periode en tel tests en spam apart.",
+      "example": "castellan-software"
+    }
   },
   "/nl/services/seo/aeo": {
     "title": "AEO-diensten voor zichtbaarheid in AI",
@@ -781,7 +793,13 @@
     "lang": "nl",
     "slug": "services/seo/aeo",
     "kind": "detail",
-    "body": "<h2>Waar we aan werken</h2><ul><li>Onderzoek naar vragen</li><li>Bronnen vastleggen</li><li>Consistente bedrijfsgegevens</li><li>Vergelijkende content</li><li>Controle van bronvermeldingen</li><li>Contentstructuur</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>"
+    "body": "<h2>Waar we aan werken</h2><ul><li>Onderzoek naar vragen</li><li>Bronnen vastleggen</li><li>Consistente bedrijfsgegevens</li><li>Vergelijkende content</li><li>Controle van bronvermeldingen</li><li>Contentstructuur</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>",
+    "review": {
+      "title": "Wanneer verandert het antwoord?",
+      "bring": "Geef de vraag, de goedgekeurde regel en één uitzondering.",
+      "accept": "Probeer beide gevallen op te lossen zonder hulp van de klantenservice.",
+      "example": "saas-answers"
+    }
   },
   "/nl/services/seo/geo": {
     "title": "Optimalisatie voor AI-zoekmachines (GEO)",
@@ -791,7 +809,13 @@
     "lang": "nl",
     "slug": "services/seo/geo",
     "kind": "detail",
-    "body": "<h2>Waar we aan werken</h2><ul><li>Onderzoek naar vragen</li><li>Bronnen vastleggen</li><li>Consistente bedrijfsgegevens</li><li>Vergelijkende content</li><li>Controle van bronvermeldingen</li><li>Contentstructuur</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>"
+    "body": "<h2>Waar we aan werken</h2><ul><li>Onderzoek naar vragen</li><li>Bronnen vastleggen</li><li>Consistente bedrijfsgegevens</li><li>Vergelijkende content</li><li>Controle van bronvermeldingen</li><li>Contentstructuur</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>",
+    "review": {
+      "title": "Wat zegt een AI-assistent over je aanbod?",
+      "bring": "Stuur de vraag, het antwoord met datum en de officiële productpagina.",
+      "accept": "Vergelijk de uitspraken met de bronnen. Toekomstige vermeldingen zijn niet gegarandeerd.",
+      "example": "northfield-analytics"
+    }
   },
   "/nl/services/seo/leo": {
     "title": "LEO voor lokaal zoeken en taalmodellen",
@@ -801,7 +825,13 @@
     "lang": "nl",
     "slug": "services/seo/leo",
     "kind": "detail",
-    "body": "<h2>Waar we aan werken</h2><ul><li>Technische SEO</li><li>Zoekintentie</li><li>Lokale vindbaarheid</li><li>LEO</li><li>Paginastructuur</li><li>Meting</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>"
+    "body": "<h2>Waar we aan werken</h2><ul><li>Technische SEO</li><li>Zoekintentie</li><li>Lokale vindbaarheid</li><li>LEO</li><li>Paginastructuur</li><li>Meting</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>",
+    "review": {
+      "title": "Om welke vestiging gaat het?",
+      "bring": "Deel de lokale pagina, de kaartvermelding en afwijkende openingstijden.",
+      "accept": "Controleer een gewone dag en een feestdag op beide plekken.",
+      "example": "ember-oak"
+    }
   },
   "/nl/services/seo/local": {
     "title": "Lokale SEO en Google Bedrijfsprofiel",
@@ -811,7 +841,13 @@
     "lang": "nl",
     "slug": "services/seo/local",
     "kind": "detail",
-    "body": "<h2>Waar we aan werken</h2><ul><li>Technische SEO</li><li>Zoekintentie</li><li>Lokale vindbaarheid</li><li>LEO</li><li>Paginastructuur</li><li>Meting</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>"
+    "body": "<h2>Waar we aan werken</h2><ul><li>Technische SEO</li><li>Zoekintentie</li><li>Lokale vindbaarheid</li><li>LEO</li><li>Paginastructuur</li><li>Meting</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>",
+    "review": {
+      "title": "Neem je deze opdracht aan?",
+      "bring": "Beschrijf het werkgebied en de opdrachten die je buiten dat gebied weigert.",
+      "accept": "Test een adres binnen het gebied en een adres erbuiten.",
+      "example": "patel-sons-heating"
+    }
   },
   "/nl/services/web-development": {
     "title": "Webontwikkeling voor bedrijfssites",
@@ -821,7 +857,13 @@
     "lang": "nl",
     "slug": "services/web-development",
     "kind": "detail",
-    "body": "<h2>Waar we aan werken</h2><ul><li>UI- en UX-ontwerp</li><li>Responsive ontwikkeling</li><li>Publiceren via een CMS</li><li>Contacttrajecten</li><li>Prestaties</li><li>Toegankelijkheid</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>"
+    "body": "<h2>Waar we aan werken</h2><ul><li>UI- en UX-ontwerp</li><li>Responsive ontwikkeling</li><li>Publiceren via een CMS</li><li>Contacttrajecten</li><li>Prestaties</li><li>Toegankelijkheid</li></ul><a href=\"/nl/contact#contact\">Stuur een bericht</a>",
+    "review": {
+      "title": "Wat moet op een telefoon lukken?",
+      "bring": "Laat de stappen en gekoppelde systemen zien. Deel geen wachtwoorden.",
+      "accept": "Test een geslaagde aanvraag, een fout en de ontvangst van de melding.",
+      "example": "aurelium-studio"
+    }
   },
   "/nl/work": {
     "title": "Projecten voor SEO, content en websites",

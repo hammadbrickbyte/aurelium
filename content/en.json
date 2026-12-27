@@ -51,12 +51,11 @@
   },
   "/editorial-policy": {
     "title": "Editorial Policy, Sources and Corrections",
-    "desc": "See how Aurelium Studio develops guides, checks sources, discloses AI assistance and separates illustrative work from verified case evidence.",
+    "desc": "How we use sources, AI assistance and corrections and distinguish working prototypes from client results.",
     "name": "Aurelium Studio editorial policy",
-    "lead": "Our learning library is intended to help business owners and marketing teams make better-informed decisions about search, websites and content.",
+    "lead": "How we use sources, AI assistance and corrections and distinguish working prototypes from client results.",
     "lang": "en",
-    "slug": "editorial-policy",
-    "body": "<h2>Who writes the guides?</h2><p>Aurelium Studio publishes these guides with AI assistance in research and drafting. A studio byline names the publisher. The photographs illustrate the subject and do not identify the writer.</p><h2>How to use the examples</h2><p>The Work section distinguishes our own website from sample briefs. The examples show how we would approach a problem. They do not describe client engagements or measured results.</p><h2>Corrections</h2><p>If a guide misses a condition or a link no longer works, <a href=\"/contact\">send us the page address</a> and tell us what you found. Product settings and search features can change, so check the current documentation before changing a live site.</p>"
+    "slug": "editorial-policy"
   },
   "/insights": {
     "title": "SEO, Content and Web Development Guides",
@@ -772,9 +771,9 @@
   },
   "/privacy": {
     "title": "Privacy Policy and Cookie Settings",
-    "desc": "Read how Aurelium Studio handles enquiries, assistant messages, cookies and optional analytics. Find out how to change your preferences.",
+    "desc": "Find out how Aurelium Studio handles project enquiries, bookings, website preferences and privacy requests.",
     "name": "Aurelium Studio privacy policy",
-    "lead": "The enquiry form asks for your name, business email, company or website, required service and project description so Aurelium Studio can respond to your request.",
+    "lead": "Find out how Aurelium Studio handles project enquiries, bookings, website preferences and privacy requests.",
     "lang": "en",
     "slug": "privacy"
   },
@@ -810,7 +809,13 @@
     ],
     "body": "<section id=\"audience\"><h2>Begin with the person reading</h2><p>We explore who the content is for and what they need to understand at that moment. A small-business owner comparing a service, a B2B buyer assessing risk and a SaaS user trying to understand a workflow need different explanations.</p><p>The content should help that decision. We identify the central question and the appropriate next step before choosing a format or writing a headline. That gives the work a purpose beyond filling a page or maintaining a posting schedule.</p></section><section id=\"research\"><h2>Find the useful point of difference</h2><p>We discuss the offer, customer questions and available evidence. Search research can inform topics and language where relevant, while your business knowledge helps distinguish a useful contribution from another familiar summary.</p><p>Facts, claims and examples need a clear status. We work from approved information and identify gaps that require your input. A plausible statement is not enough when it concerns a product capability, customer result or business commitment.</p></section><section id=\"voice\"><h2>Create clarity with personality</h2><p>A distinctive voice does not need exaggerated claims. It can be direct, warm, precise and recognisable. We shape the tone around the business and the situation while keeping the meaning easy to understand.</p><p>Headlines create interest; the supporting copy needs to fulfil the promise. We consider the sequence of information, the questions that remain and the language a real customer would use. The aim is confidence through useful detail rather than a constant claim to be the best.</p></section><section id=\"formats\"><h2>Choose the format that carries the idea</h2><p>A service explanation, a product detail, an educational guide and a campaign message have different jobs. We discuss the appropriate formats and agree which work belongs in the engagement.</p><p>Our specialist content pages cover Web, Social Media, Email, E-commerce and Brand Content. The learning library provides supporting guidance and format explanations. Your deliverables, production needs and approval process are defined in the actual brief.</p></section><section id=\"visuals\"><h2>Make the image and message belong together</h2><p>Visuals should support what the content says. A material claim needs a relevant detail view; a process needs a useful sequence; a comparison needs information that can actually be compared. Generic decoration should not replace explanation.</p><p>We discuss the role, source and production of assets within the agreed scope. Generated concept imagery, authored graphics and real business photographs have different evidential status. The final content should make that distinction honestly and keep essential information accessible as text.</p></section><section id=\"review\"><h2>Edit for accuracy, usefulness and continuity</h2><p>We review the draft against its purpose, check factual dependencies and coordinate approval. The published experience matters too: headings, images, links and the next destination should work as one piece of communication.</p><p>Content needs ownership after publication. We discuss what may need review when the business or source information changes. Available evidence and genuine audience questions can inform the next priorities, without pretending that every view or click represents a sale.</p></section>",
     "deliverables": [],
-    "summary": "Turn expert knowledge into useful copy."
+    "summary": "Turn expert knowledge into useful copy.",
+    "review": {
+      "title": "Start with a question your team answers every week.",
+      "bring": "A redacted sales email, a product sheet and the name of the person who can check the facts give us enough to outline the first piece.",
+      "accept": "Before approving the draft, find the answer, check its source and follow the next link. We flag any price, testimonial or technical claim still waiting for your approval.",
+      "example": "content-workspace"
+    }
   },
   "/services/content-creation/brand": {
     "title": "Brand Messaging and Content Services",
@@ -833,7 +838,13 @@
         "A one-line introduction, a longer explanation and examples of how to use both on your website and in a sales email."
       ]
     ],
-    "summary": "Give your team words they can use."
+    "summary": "Give your team words they can use.",
+    "review": {
+      "title": "How would your team explain the difference?",
+      "bring": "Send two descriptions of the same offer and point out which promises your team can support.",
+      "accept": "Compare the homepage line with a proposal and a sales reply. They should describe the same offer and the same limits.",
+      "example": "lumen-creative"
+    }
   },
   "/services/content-creation/e-commerce": {
     "title": "E-commerce Product and Collection Content",
@@ -856,7 +867,13 @@
         "A category introduction, product descriptions and a list of any measurements or compatibility details your supplier still needs to confirm."
       ]
     ],
-    "summary": "Help buyers choose a size or model."
+    "summary": "Help buyers choose a size or model.",
+    "review": {
+      "title": "What do buyers ask before a return?",
+      "bring": "Share a product record, size information and anonymised reasons for returns.",
+      "accept": "Pick two variants. Confirm that the description, measurement and checkout selection still refer to the same item.",
+      "example": "fashion-collection-launch"
+    }
   },
   "/services/content-creation/email": {
     "title": "Email Content and Copywriting Services",
@@ -879,7 +896,13 @@
         "Subject lines, preview text, the emails and a send plan showing when each message should stop."
       ]
     ],
-    "summary": "Write for the moment an email arrives."
+    "summary": "Write for the moment an email arrives.",
+    "review": {
+      "title": "What should trigger the first message?",
+      "bring": "Describe the action, audience permission and the point at which reminders should stop.",
+      "accept": "Check the sequence with a test address. Follow each link and confirm the next reminder stops when the task is complete.",
+      "example": "saas-onboarding-activation"
+    }
   },
   "/services/content-creation/social-media": {
     "title": "Social Media Content Planning Services",
@@ -902,7 +925,13 @@
         "Draft captions, a shot list and a calendar showing who needs to supply or approve each item."
       ]
     ],
-    "summary": "Plan posts around customer questions."
+    "summary": "Plan posts around customer questions.",
+    "review": {
+      "title": "What can we show in public?",
+      "bring": "Send an approved source and any limits on names, photographs or product claims.",
+      "accept": "Compare the caption, crop and destination with the source. The meaning should survive even when a post is viewed without sound.",
+      "example": "content-workspace"
+    }
   },
   "/services/content-creation/web": {
     "title": "Website Copywriting and Content Services",
@@ -925,7 +954,13 @@
         "Headings, body text, button labels and form messages with any facts that still need approval marked for review."
       ]
     ],
-    "summary": "Make the next step easy to find."
+    "summary": "Make the next step easy to find.",
+    "review": {
+      "title": "Where do visitors stop reading and ask for help?",
+      "bring": "Send the page, the question and the action you want them to take next.",
+      "accept": "Read the headings alone, then test the page on a phone. A visitor should be able to find the condition that matters before committing.",
+      "example": "restaurant-private-events"
+    }
   },
   "/services/seo": {
     "title": "SEO Services for Business Websites",
@@ -951,7 +986,13 @@
     ],
     "body": "<section id=\"business\"><h2>A search strategy starts with your business</h2><p>We discuss what you actually offer, which enquiries are useful and what customers need to understand before choosing. That context matters whether you are a small service business, an e-commerce brand, a B2B provider, a SaaS company or an agency seeking support.</p><p>Keyword research is used to understand language, intent and approximate demand in the relevant market. It informs a page plan rather than a promise to rank for every phrase. We distinguish commercial pages from educational content so each destination has a clear job.</p></section><section id=\"priorities\"><h2>Find the barrier. Choose the next useful move.</h2><p>A website may need clearer content, a more coherent structure or investigation of a technical issue. We review the situation before proposing the work. A large list of tool warnings is not automatically a sensible delivery plan.</p><p>The proposed priorities explain the problem, the affected pages or journey and the intended change. Where implementation depends on your developer, platform or access, that dependency is made explicit in the scope. You should understand why a task is being recommended before it becomes part of the engagement.</p></section><section id=\"pages\"><h2>Make the destination worth finding</h2><p>Discovery only helps when the page fulfils its promise. We consider how a visitor understands the offer, evaluates suitability and reaches the next step. Search-led content should answer real questions and support the services you genuinely provide.</p><p>A commercial landing, an educational guide and a product collection have different roles. The proposed structure connects them through relevant internal links instead of multiplying near-identical pages. Existing useful content should be considered alongside new opportunities.</p></section><section id=\"context\"><h2>One approach does not fit every market</h2><p>A local business needs accurate service-area information. A retailer needs useful product and collection relationships. A business serving international customers may need one clear global experience or genuinely different regional versions. The recommendation follows the real operating model.</p></section><section id=\"ai\"><h2>AI search belongs in an informed conversation</h2><p>Customers may encounter businesses through generated answers as well as conventional results. We discuss that discovery context alongside the wider search picture, keeping the distinction between useful preparation and a guaranteed recommendation clear.</p><p>GEO and AEO are explored in our learning library. They are not magic alternatives to a useful, accessible website. We do not promise an AI citation, an answer box or a particular ranking. Any proposed work must have a clear purpose and an agreed way to review the evidence.</p></section><section id=\"measurement\"><h2>Report what happened. Explain what comes next.</h2><p>The measurement discussion starts with the business question and available data. Relevant visibility, website behaviour and qualified enquiries describe different stages. Third-party estimates are kept distinct from first-party outcomes.</p><p>We agree what can be observed, record meaningful changes and use findings to inform the next priorities. Where the data is limited or attribution uncertain, the report should say so. Useful reporting helps you make a decision rather than simply presenting a growing set of charts.</p></section>",
     "deliverables": [],
-    "summary": "Find out which searches lead to enquiries."
+    "summary": "Find out which searches lead to enquiries.",
+    "review": {
+      "title": "Pick one search that should lead to a sale.",
+      "bring": "Send the page and tell us what counts as a worthwhile enquiry. If you have Search Console, a read-only view helps us separate lost visibility from a problem on the page.",
+      "accept": "We agree on the starting period and exclude spam, staff visits and test enquiries. Ask to see the search, landing page and enquiry action together. A rise in visits alone cannot show whether the work paid off.",
+      "example": "castellan-software"
+    }
   },
   "/services/seo/aeo": {
     "title": "Answer Engine Optimisation (AEO) Services",
@@ -974,7 +1015,13 @@
         "A question list, revised sections and links to the policy or specification behind each answer."
       ]
     ],
-    "summary": "Answer the question a buyer asks first."
+    "summary": "Answer the question a buyer asks first.",
+    "review": {
+      "title": "Which answer would stop a follow-up call?",
+      "bring": "Bring a question, the approved answer and one exception. A cancellation deadline is useful only if the reader knows which bookings it covers.",
+      "accept": "Have someone unfamiliar with the policy decide what to do in both cases. Where they hesitate, the answer needs an example or a clearer limit.",
+      "example": "saas-answers"
+    }
   },
   "/services/seo/aio": {
     "title": "AI Search Optimisation (AIO) Services",
@@ -997,7 +1044,13 @@
         "The question, tool, response, citations and proposed correction for each issue, with a follow-up check after publication."
       ]
     ],
-    "summary": "Check what AI tools say about you."
+    "summary": "Check what AI tools say about you.",
+    "review": {
+      "title": "Can you trace the answer to its source?",
+      "bring": "Send a dated example of an inaccurate answer and the policy or product page that contradicts it.",
+      "accept": "Check the claim against each cited page. We flag unsupported statements separately from outdated details you can correct yourself.",
+      "example": "northfield-analytics"
+    }
   },
   "/services/seo/geo": {
     "title": "Generative Engine Optimisation Services",
@@ -1040,7 +1093,13 @@
         "Dated AI-search observations with explicit context and limits."
       ]
     ],
-    "summary": "Check how AI tools describe your business."
+    "summary": "Check how AI tools describe your business.",
+    "review": {
+      "title": "What does an assistant say about your offer?",
+      "bring": "Send the question a customer asked and the page that should settle it. A screenshot with the date and the tool helps us reproduce the issue.",
+      "accept": "We keep the wording, tool, date and cited sources with each check. Repeat the question and compare factual accuracy. A correct answer today does not guarantee a mention tomorrow.",
+      "example": "northfield-analytics"
+    }
   },
   "/services/seo/leo": {
     "title": "Local and Language Model Optimisation",
@@ -1063,7 +1122,13 @@
         "The details that conflict, where each appears and the person who can confirm the current answer."
       ]
     ],
-    "summary": "Keep local details consistent."
+    "summary": "Keep local details consistent.",
+    "review": {
+      "title": "Which location is the customer asking about?",
+      "bring": "Share the branch page, its map listing and any exceptions to opening hours or services.",
+      "accept": "Check one normal day and one exception across the site and listing. Save a dated record of any answer that still conflicts.",
+      "example": "ember-oak"
+    }
   },
   "/services/seo/local": {
     "title": "Local SEO and Google Business Profile",
@@ -1086,7 +1151,13 @@
         "Corrections for your business profile and location pages, plus a checklist for holiday hours and changes of address."
       ]
     ],
-    "summary": "Help people find the right branch."
+    "summary": "Help people find the right branch.",
+    "review": {
+      "title": "Would you take the job in that district?",
+      "bring": "Start with the actual service boundary, public contact details and jobs you decline by area.",
+      "accept": "Check one district inside the route and another outside it. Ask the team answering the phone whether the page sets the right expectation.",
+      "example": "patel-sons-heating"
+    }
   },
   "/services/seo/off-page": {
     "title": "Off-Page SEO Services and Link Earning",
@@ -1109,7 +1180,13 @@
         "The supporting material, publication list, pitches and a record of replies and coverage."
       ]
     ],
-    "summary": "Give publishers a reason to cite you."
+    "summary": "Give publishers a reason to cite you.",
+    "review": {
+      "title": "What could another publisher verify?",
+      "bring": "Share a public source, permission to use it and a person who can explain the method behind it.",
+      "accept": "Check the source page and outreach log. A publisher chooses whether to cover the story or include a link.",
+      "example": "content-workspace"
+    }
   },
   "/services/seo/on-page": {
     "title": "On-Page SEO for Product and Service Pages",
@@ -1132,7 +1209,13 @@
         "Revised titles, headings, copy and links, with a note about the search each change is meant to serve."
       ]
     ],
-    "summary": "Match each search to a useful page."
+    "summary": "Match each search to a useful page.",
+    "review": {
+      "title": "Does the page answer the search that brought someone in?",
+      "bring": "Choose a search phrase and show us the page you expected visitors to reach.",
+      "accept": "Compare the page title, first useful answer and next action. Test a second, similar query to see whether a different page would serve it better.",
+      "example": "salt-anchor-inn"
+    }
   },
   "/services/seo/technical": {
     "title": "Technical SEO Audits and Implementation",
@@ -1155,7 +1238,13 @@
         "Affected addresses, evidence, a proposed change and a retest for each priority issue."
       ]
     ],
-    "summary": "Find what blocks your pages in search."
+    "summary": "Find what blocks your pages in search.",
+    "review": {
+      "title": "Start with one missing page.",
+      "bring": "Share its address and a similar page that does appear in search. Tell us when the issue began and what changed in that release.",
+      "accept": "Compare response codes, canonical addresses and rendered content before and after the fix. Google decides whether to index the corrected page.",
+      "example": "castellan-software"
+    }
   },
   "/services/seo/voice": {
     "title": "Voice Search SEO and Spoken Questions",
@@ -1178,7 +1267,13 @@
         "Sample questions, revised answers and a record of what each device returned during testing."
       ]
     ],
-    "summary": "Check answers to spoken questions."
+    "summary": "Check answers to spoken questions.",
+    "review": {
+      "title": "Would the answer make sense read aloud?",
+      "bring": "Send a question in the words customers use on a call, including any location or date that changes the answer.",
+      "accept": "Read the first sentence without the heading. A listener should know the relevant place, time and exception without looking at the screen.",
+      "example": "ember-oak"
+    }
   },
   "/services/seo/youtube": {
     "title": "YouTube SEO and Video Publishing Services",
@@ -1201,7 +1296,13 @@
         "Title options, description copy, chapter times and notes for the thumbnail and captions."
       ]
     ],
-    "summary": "Help viewers find the right part of a video."
+    "summary": "Help viewers find the right part of a video.",
+    "review": {
+      "title": "Where in the video does the answer start?",
+      "bring": "Share the finished cut, an approved transcript and the page viewers should visit next.",
+      "accept": "Open the chapters on a phone. Check each timestamp against the actual answer, then follow the description link.",
+      "example": "saas-onboarding-activation"
+    }
   },
   "/services/web-development": {
     "title": "Web Development for Business Websites",
@@ -1227,7 +1328,13 @@
     ],
     "body": "<section id=\"brief\"><h2>First, define the job of the website</h2><p>We discuss your audience, offer and the actions that matter. A B2B buyer evaluating a supplier, a customer choosing a product and a founder explaining software need different information. The brief should make those differences visible.</p><p>We also identify the work behind the interface: content editing, enquiry routing, booking or other integrations, migration needs and approval responsibilities. The difficult requirements deserve attention early, before a polished homepage creates assumptions about what has been solved.</p></section><section id=\"experience\"><h2>Give the message a considered experience</h2><p>The page structure and copy need to work together. We consider what a first-time visitor should understand, which details support confidence and how the next step becomes clear. Original visual direction should reinforce that sequence rather than compete with it.</p><p>Responsive design is considered as its own experience. Navigation, reading order, imagery and controls need to make sense on smaller screens. A desktop composition should not simply be compressed until the content becomes awkward.</p></section><section id=\"technology\"><h2>Choose technology for the actual brief</h2><p>Platform decisions follow publishing needs, interactions, integrations and ongoing ownership. We discuss the appropriate direction and confirm the proposed technical scope before making delivery commitments.</p><p>Our specialist service pages explain our WordPress, Wix, Shopify, Webflow, Framer, React and Next.js approaches, alongside backend and full-stack development. The learning library helps you compare the decisions. Specific features and integrations are agreed in your brief.</p></section><section id=\"build\"><h2>Build the complete journey</h2><p>A meaningful build includes more than visible sections. The agreed routes, assets, controls and integrations need working destinations and appropriate feedback. A contact form should distinguish validation, provider failure and actual delivery.</p><p>We coordinate the content and access needed for the agreed implementation. Missing credentials or third-party configuration are identified clearly. A button that looks finished should not conceal a workflow that still requires setup.</p></section><section id=\"quality\"><h2>Make quality observable</h2><p>The proposed acceptance checks cover the relevant pages, responsive layouts, navigation, forms, links and asset loading. Accessibility and performance considerations belong in the process, alongside visual inspection of the actual website.</p><p>Testing has a scope. A successful local build is not proof of every browser, device or future search outcome. We make the checks and remaining dependencies understandable so approval is based on evidence rather than a vague claim that everything is optimised.</p></section><section id=\"ownership\"><h2>Plan the site after launch</h2><p>Account ownership, content updates, maintenance and recovery need a clear home. We discuss the handover and continuing responsibilities as part of the brief, so the website remains useful after the initial delivery.</p><p>If replacing an existing site, useful content and URLs need deliberate treatment. A redesign should protect what already helps the business while improving the experience. Any migration work, ongoing support and external services are scoped explicitly.</p></section>",
     "deliverables": [],
-    "summary": "Make forms and bookings work on any screen."
+    "summary": "Make forms and bookings work on any screen.",
+    "review": {
+      "title": "Which task should work better on a phone?",
+      "bring": "Share the current address and the steps a customer takes. Include the platform, booking system and payment provider if they affect the job. Please keep passwords out of the form.",
+      "accept": "Try the agreed task on staging. We check a successful submission, a failed attempt, the notification and the route back. Agree who owns the accounts, backups and post-launch changes before release.",
+      "example": "aurelium-studio"
+    }
   },
   "/services/web-development/backend": {
     "title": "Backend Development and Integrations",
@@ -1250,7 +1357,13 @@
         "Field mappings, validation rules, error handling and instructions for checking a failed delivery."
       ]
     ],
-    "summary": "Connect forms to the right systems."
+    "summary": "Connect forms to the right systems.",
+    "review": {
+      "title": "What happens if a request arrives twice?",
+      "bring": "Share a redacted example of the data, where it belongs and how the team learns about a failed transfer.",
+      "accept": "Use a test environment to verify a normal request, a retry and an unavailable destination. Check the record count and recovery instructions.",
+      "example": "greenleaf-supplies"
+    }
   },
   "/services/web-development/framer": {
     "title": "Framer Website Design and Development",
@@ -1273,7 +1386,13 @@
         "Responsive layouts, editable content, form settings and a walkthrough of the changes your team makes most often."
       ]
     ],
-    "summary": "Publish a campaign page your team can edit."
+    "summary": "Publish a campaign page your team can edit.",
+    "review": {
+      "title": "Which changes should your team make without us?",
+      "bring": "Bring a design reference, the sections that change often and the forms you rely on.",
+      "accept": "Publish a draft to staging, change a headline and test the form. Confirm the project sits in an account you control.",
+      "example": "lumen-creative"
+    }
   },
   "/services/web-development/full-stack": {
     "title": "Full-Stack Development for Web Projects",
@@ -1296,7 +1415,13 @@
         "Screens, data storage, permissions, integration tests and a release plan your team can review."
       ]
     ],
-    "summary": "Build a complete customer journey."
+    "summary": "Build a complete customer journey.",
+    "review": {
+      "title": "Who can change each record?",
+      "bring": "List the user roles and a single task from sign-in to confirmation.",
+      "accept": "Try the task with two roles and confirm that the saved state survives a refresh. Check that a restricted user cannot approve a change.",
+      "example": "content-workspace"
+    }
   },
   "/services/web-development/nextjs": {
     "title": "Next.js Development for Business Websites",
@@ -1319,7 +1444,13 @@
         "Page templates, rendering and cache settings, preview links and a release checklist."
       ]
     ],
-    "summary": "Decide which pages need live data."
+    "summary": "Decide which pages need live data.",
+    "review": {
+      "title": "How quickly should a published change appear?",
+      "bring": "Tell us where the content lives, which pages depend on it and how often the information changes.",
+      "accept": "Update one record in staging. Check the page response, visible content and social preview after the agreed refresh interval.",
+      "example": "retail-discovery"
+    }
   },
   "/services/web-development/react": {
     "title": "React Development for Web Interfaces",
@@ -1342,7 +1473,13 @@
         "Working components, example states and tests for the steps customers use most."
       ]
     ],
-    "summary": "Make complex forms easier to finish."
+    "summary": "Make complex forms easier to finish.",
+    "review": {
+      "title": "Which interaction is slowing people down?",
+      "bring": "Send the steps, device and expected result. Include what happens when a screen is empty or a request fails.",
+      "accept": "Try the flow with a keyboard and a small screen. Check that a recoverable error leaves earlier selections intact.",
+      "example": "northfield-analytics"
+    }
   },
   "/services/web-development/shopify": {
     "title": "Shopify Store Design and Development",
@@ -1365,7 +1502,13 @@
         "A configured theme, product templates, checkout settings and a guide to managing orders and returns."
       ]
     ],
-    "summary": "Make the shop work beyond checkout."
+    "summary": "Make the shop work beyond checkout.",
+    "review": {
+      "title": "Which variant causes the most confusion?",
+      "bring": "Share a product with variants, delivery restrictions and the checkout rules that apply to it.",
+      "accept": "Place a test order, switch variants and check the item, price and delivery option in the confirmation. Use test payments only.",
+      "example": "retail-discovery"
+    }
   },
   "/services/web-development/webflow": {
     "title": "Webflow Website and CMS Development",
@@ -1388,7 +1531,13 @@
         "Responsive components, CMS collections, sample entries and instructions for publishing changes."
       ]
     ],
-    "summary": "Give editors control of recurring pages."
+    "summary": "Give editors control of recurring pages.",
+    "review": {
+      "title": "Can an editor publish the next page alone?",
+      "bring": "Bring one complete example and the fields that vary from page to page.",
+      "accept": "Create a second entry with a long title and a missing optional image. Check layout, links and preview before publishing.",
+      "example": "content-workspace"
+    }
   },
   "/services/web-development/wix": {
     "title": "Wix Website Development for Businesses",
@@ -1411,7 +1560,13 @@
         "Service pages, booking settings and an owner walkthrough using your own schedule."
       ]
     ],
-    "summary": "Set up bookings around your working hours."
+    "summary": "Set up bookings around your working hours.",
+    "review": {
+      "title": "Will the current site handle the next change?",
+      "bring": "Share the booking or sales task and the apps already connected. We check whether the existing setup can handle it before proposing a rebuild.",
+      "accept": "Make a test booking and check the confirmation, cancellation and time zone on a phone.",
+      "example": "still-point-studio"
+    }
   },
   "/services/web-development/wordpress": {
     "title": "WordPress Website Development Services",
@@ -1434,13 +1589,19 @@
         "Page templates, editor permissions, a plugin list and instructions for publishing and restoring a backup."
       ]
     ],
-    "summary": "Publish without breaking the layout."
+    "summary": "Publish without breaking the layout.",
+    "review": {
+      "title": "Can the next update be reversed?",
+      "bring": "List the essential plugins, who manages hosting and the last time a backup was restored. Do not send credentials.",
+      "accept": "Test the update on a staging copy. Confirm the important templates and forms still work and agree on the restore procedure before launch.",
+      "example": "castellan-software"
+    }
   },
   "/work": {
-    "title": "Website projects and design examples",
-    "desc": "Explore our own website rebuild and sample briefs for booking systems, local search and online shops.",
-    "name": "Website projects and design examples",
-    "lead": "See the brief, the work and the reported outcomes for search, content and website projects. Explore independent studio concepts for examples of how we would approach a similar brief.",
+    "title": "Studio case studies and sample briefs",
+    "desc": "Test 15 working prototypes, inspect our own website rebuild and explore 10 sample briefs for search, content and website projects.",
+    "name": "Studio case studies and sample briefs",
+    "lead": "Test 15 working prototypes, inspect our own website rebuild and explore 10 sample briefs for search, content and website projects.",
     "lang": "en",
     "slug": "work"
   },
@@ -1457,28 +1618,74 @@
     "body": "<section><h2>The brief</h2><p>Someone arriving from search should recognise the four services, see a relevant example and choose how to start a conversation.</p></section><section><h2>One page, two paths</h2><p>A founder who wants to talk can go straight to a free call. Someone comparing agencies can browse the work and see how individual projects were approached.</p></section><section><h2>The first enquiry</h2><p>Choose a service and start a project. The form carries that choice forward. A visitor can add another service or leave the selection open.</p></section><section><h2>A useful test</h2><p>Count the enquiries that lead to a serious conversation, then check which service, page and source brought those people in.</p></section>"
   },
   "/work/castellan-software": {
-    "title": "Software migration — Where do old support links go after a redesign?",
-    "desc": "Customers open help articles from saved emails long after a product menu changes.",
+    "title": "A redirect checker for old help links | Studio case study",
+    "desc": "We modelled a small set of old addresses and the destinations available after a release. The checker distinguishes a direct redirect, a redirect chain and a missing destination.",
     "name": "Where do old support links go after a redesign?",
-    "lead": "Customers open help articles from saved emails long after a product menu changes.",
+    "lead": "We modelled a small set of old addresses and the destinations available after a release. The checker distinguishes a direct redirect, a redirect chain and a missing destination.",
     "lang": "en",
     "slug": "work/castellan-software",
     "kind": "case",
     "label": "Software migration",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>Customers open help articles from saved emails long after a product menu changes.</p></section><section><h2>What we’d change</h2><p>Pair each retired address with the closest current instructions. Flag articles without a replacement for an editor instead of sending every old link to the home page.</p></section><section><h2>How to test it</h2><p>Open a link from an old onboarding email. Check the final address and follow the instructions against the current product.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>An old link from a support email can still matter long after a redesign. Sending every retired article to the homepage hides the loss of a useful answer.</p></section><section><h2>What we built</h2><p>We modelled a small set of old addresses and the destinations available after a release. The checker distinguishes a direct redirect, a redirect chain and a missing destination.</p></section><section><h2>Try this check</h2><p>Select the billing guide and compare the two releases. In the first, a visitor takes two hops. In the revision, the old address goes straight to its destination.</p></section><section><h2>What the test showed</h2><p>The billing example went from two redirects to one. We also tested the old export link. Its missing destination returned a simulated 404, a separate problem from the extra hop.</p></section><section><h2>Before a live rollout</h2><p>Request each old address on staging. Log every response code and follow the final link to confirm that the article answers the same question.</p></section>",
+    "study": {
+      "title": "A redirect checker for old help links",
+      "note": "A local simulation of a redirect map. No requests go out to external sites.",
+      "fields": [
+        {
+          "label": "Old address",
+          "initial": 0,
+          "choices": [
+            "/help/billing",
+            "/help/export",
+            "/help/reset"
+          ]
+        },
+        {
+          "label": "Redirect map",
+          "initial": 0,
+          "choices": [
+            "Original",
+            "Revised"
+          ]
+        }
+      ]
+    }
   },
   "/work/content-workspace": {
-    "title": "An editorial desk — Who checks a guide before publication?",
-    "desc": "A writer can finish an article while the one person who knows whether the instructions work is still waiting for a draft.",
+    "title": "A publishing check for a draft | Studio case study",
+    "desc": "We separated the source check from editorial approval. The first missing check determines the next action, including when an editor has already signed off.",
     "name": "Who checks a guide before publication?",
-    "lead": "A writer can finish an article while the one person who knows whether the instructions work is still waiting for a draft.",
+    "lead": "We separated the source check from editorial approval. The first missing check determines the next action, including when an editor has already signed off.",
     "lang": "en",
     "slug": "work/content-workspace",
     "kind": "case",
     "label": "An editorial desk",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A writer can finish an article while the one person who knows whether the instructions work is still waiting for a draft.</p></section><section><h2>What we’d change</h2><p>Attach the original question and source material to the draft. Give a named reviewer responsibility for the factual check and record when the advice changes.</p></section><section><h2>How to test it</h2><p>Pick a sentence about a product limit. Can the editor trace it back to a current source?</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A draft may read well even when a price has changed. A generic “ready” label hides who still needs to check the claim.</p></section><section><h2>What we built</h2><p>We separated the source check from editorial approval. The first missing check determines the next action, including when an editor has already signed off.</p></section><section><h2>Try this check</h2><p>Approve the wording while the source is missing. The draft should stay on hold until the evidence is available.</p></section><section><h2>What the test showed</h2><p>An approved draft with no source stayed on hold. With a current source and sign-off, the draft moved to a final publishing check.</p></section><section><h2>Before a live rollout</h2><p>Ask the publisher to find the supporting source for one factual claim and the person responsible for the final review.</p></section>",
+    "study": {
+      "title": "A publishing check for a draft",
+      "note": "This is a decision aid. It does not publish a document.",
+      "fields": [
+        {
+          "label": "Evidence",
+          "initial": 0,
+          "choices": [
+            "Missing",
+            "Out of date",
+            "Current"
+          ]
+        },
+        {
+          "label": "Editorial review",
+          "initial": 0,
+          "choices": [
+            "In progress",
+            "Approved"
+          ]
+        }
+      ]
+    }
   },
   "/work/dentist-treatment-enquiries": {
     "title": "A dental practice — What happens at the first appointment?",
@@ -1489,20 +1696,43 @@
     "slug": "work/dentist-treatment-enquiries",
     "kind": "case",
     "label": "A dental practice",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A patient looking up treatment prices may be unsure what a consultation includes.</p></section><section><h2>What we’d change</h2><p>Separate the assessment fee from any later treatment. Ask a clinician to review the wording and give patients a way to discuss access needs privately.</p></section><section><h2>How to test it</h2><p>Check that a patient can find the consultation fee and request an appointment without entering medical details into a general contact form.</p></section>"
   },
   "/work/ember-oak": {
-    "title": "Weekday dining — Is the lunch menu available on Tuesdays?",
-    "desc": "Someone following a search result for a lunch offer can easily end up on the evening menu.",
+    "title": "A lunch menu that checks the day | Studio case study",
+    "desc": "We checked the day and sitting together. When an offer does not apply, the result names the appropriate menu and keeps the chosen day.",
     "name": "Is the lunch menu available on Tuesdays?",
-    "lead": "Someone following a search result for a lunch offer can easily end up on the evening menu.",
+    "lead": "We checked the day and sitting together. When an offer does not apply, the result names the appropriate menu and keeps the chosen day.",
     "lang": "en",
     "slug": "work/ember-oak",
     "kind": "case",
     "label": "Weekday dining",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>Someone following a search result for a lunch offer can easily end up on the evening menu.</p></section><section><h2>What we’d change</h2><p>Publish the days and times alongside the offer. Link to the lunch sitting in the booking system and remove expired offers from the site.</p></section><section><h2>How to test it</h2><p>Try a date when the offer does not run. Check the price and sitting shown before confirmation.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A person following a lunch offer from search wants to know whether it applies to their visit. The offer can be correct on a weekday and misleading on a Saturday.</p></section><section><h2>What we built</h2><p>We checked the day and sitting together. When an offer does not apply, the result names the appropriate menu and keeps the chosen day.</p></section><section><h2>Try this check</h2><p>Pick Tuesday lunch, then dinner on the same day. Change to Monday to check the closed-day message.</p></section><section><h2>What the test showed</h2><p>Tuesday lunch showed the offer. Tuesday dinner showed the regular menu. Monday returned the closed-day message instead of inviting a booking.</p></section><section><h2>Before a live rollout</h2><p>Compare each answer with the current service calendar. Include a bank holiday before publishing and agree who changes the hours.</p></section>",
+    "study": {
+      "title": "A lunch menu that checks the day",
+      "note": "Example hours. The weekday lunch offer runs on Tuesday, and Monday is closed.",
+      "fields": [
+        {
+          "label": "Day",
+          "initial": 0,
+          "choices": [
+            "Tuesday",
+            "Saturday",
+            "Monday"
+          ]
+        },
+        {
+          "label": "Sitting",
+          "initial": 0,
+          "choices": [
+            "Lunch",
+            "Dinner"
+          ]
+        }
+      ]
+    }
   },
   "/work/estate-agent-valuation": {
     "title": "Property valuations — What should a seller expect from a visit?",
@@ -1513,32 +1743,70 @@
     "slug": "work/estate-agent-valuation",
     "kind": "case",
     "label": "Property valuations",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>An online estimate and a visit from an agent ask for different amounts of time and information.</p></section><section><h2>What we’d change</h2><p>Describe each option beside its form. For a visit, explain who will call, what to prepare and how to reschedule.</p></section><section><h2>How to test it</h2><p>Ask a homeowner to request a visit on a phone. Check that they can tell whether they requested a callback or booked a time.</p></section>"
   },
   "/work/fashion-collection-launch": {
-    "title": "A clothing collection — Will this jacket fit over a jumper?",
-    "desc": "A shopper comparing two sizes needs garment measurements and a sense of how the fabric moves.",
+    "title": "A jacket measurement comparison | Studio case study",
+    "desc": "We paired a familiar jacket measurement with a choice of fit. The tool compares laid-flat chest widths and shows the measurement used, including any extra allowance.",
     "name": "Will this jacket fit over a jumper?",
-    "lead": "A shopper comparing two sizes needs garment measurements and a sense of how the fabric moves.",
+    "lead": "We paired a familiar jacket measurement with a choice of fit. The tool compares laid-flat chest widths and shows the measurement used, including any extra allowance.",
     "lang": "en",
     "slug": "work/fashion-collection-launch",
     "kind": "case",
     "label": "A clothing collection",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A shopper comparing two sizes needs garment measurements and a sense of how the fabric moves.</p></section><section><h2>What we’d change</h2><p>Show the cut, lining and measurements next to the size choices. Keep the selected colour visible when a shopper opens the size guide.</p></section><section><h2>How to test it</h2><p>Choose a colour with one size sold out. Confirm that the sizing advice and stock message still describe the same jacket.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>Two jackets with the same size label can have different cuts. A customer shopping for an extra layer can compare a jacket they own more easily than an abstract fit label.</p></section><section><h2>What we built</h2><p>We paired a familiar jacket measurement with a choice of fit. The tool compares laid-flat chest widths and shows the measurement used, including any extra allowance.</p></section><section><h2>Try this check</h2><p>Enter 54 cm for the current jacket. Compare the same fit with the extra layer option, then try a width beyond the available range.</p></section><section><h2>What the test showed</h2><p>The 54 cm jacket matched the same width. Adding room for a layer raised the target to 57 cm, which selected 58 cm. A 75 cm request correctly found no match.</p></section><section><h2>Before a live rollout</h2><p>Measure the actual garments across the same seam and check fabric stretch. Review size-related returns before changing a fit guide.</p></section>",
+    "study": {
+      "title": "A jacket measurement comparison",
+      "note": "Example widths are 50, 54, 58 and 62 cm. The layer option adds 3 cm. This is a comparison, not a fit guarantee.",
+      "fields": [
+        {
+          "label": "Current jacket width in cm",
+          "initial": 54,
+          "min": 30,
+          "max": 85
+        },
+        {
+          "label": "Fit",
+          "initial": 0,
+          "choices": [
+            "Similar",
+            "Room for a layer"
+          ]
+        }
+      ]
+    }
   },
   "/work/furniture-modular-sofas": {
-    "title": "Modular furniture — Will the sofa fit through the front door?",
-    "desc": "Overall width tells a customer how a sofa fits in a room. Delivery depends on the largest piece that has to go up the stairs.",
+    "title": "A doorway clearance calculator | Studio case study",
+    "desc": "We used the narrowest opening and the width of the largest packaged module. We show the difference in centimetres and flag tight gaps for manual checking.",
     "name": "Will the sofa fit through the front door?",
-    "lead": "Overall width tells a customer how a sofa fits in a room. Delivery depends on the largest piece that has to go up the stairs.",
+    "lead": "We used the narrowest opening and the width of the largest packaged module. We show the difference in centimetres and flag tight gaps for manual checking.",
     "lang": "en",
     "slug": "work/furniture-modular-sofas",
     "kind": "case",
     "label": "Modular furniture",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>Overall width tells a customer how a sofa fits in a room. Delivery depends on the largest piece that has to go up the stairs.</p></section><section><h2>What we’d change</h2><p>List dimensions for each packaged module and show which parts detach. Link the measuring guide to the selected configuration.</p></section><section><h2>How to test it</h2><p>Change the corner unit. Does the delivery information update with the selection?</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A sofa may fit a room yet arrive in a carton wider than the door. The assembled dimensions alone cannot settle a delivery question.</p></section><section><h2>What we built</h2><p>We used the narrowest opening and the width of the largest packaged module. We show the difference in centimetres and flag tight gaps for manual checking.</p></section><section><h2>Try this check</h2><p>Set both widths to 80 cm. A zero gap should trigger a check. Add 6 cm to the doorway to compare the result.</p></section><section><h2>What the test showed</h2><p>An 80 cm carton in an 80 cm opening triggered a manual check. Increasing the opening to 86 cm showed 6 cm of clearance. A 90 cm carton was flagged as too wide.</p></section><section><h2>Before a live rollout</h2><p>Verify carton dimensions with the warehouse. A straight opening does not account for lifts, stairs, packaging tolerances or corners.</p></section>",
+    "study": {
+      "title": "A doorway clearance calculator",
+      "note": "This checks one dimension. A margin below 5 cm triggers a manual review.",
+      "fields": [
+        {
+          "label": "Door width in cm",
+          "initial": 84,
+          "min": 40,
+          "max": 250
+        },
+        {
+          "label": "Package width in cm",
+          "initial": 80,
+          "min": 30,
+          "max": 250
+        }
+      ]
+    }
   },
   "/work/furniture-trade-showroom": {
     "title": "A trade showroom — Can I take samples to a client meeting?",
@@ -1549,20 +1817,40 @@
     "slug": "work/furniture-trade-showroom",
     "kind": "case",
     "label": "A trade showroom",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>Designers planning a visit need to know which finishes are on display and which samples can leave the showroom.</p></section><section><h2>What we’d change</h2><p>Group samples by collection and explain loan periods. Let visitors include product references in an appointment request.</p></section><section><h2>How to test it</h2><p>Send a request for two finishes and check that both references reach the showroom team.</p></section>"
   },
   "/work/greenleaf-supplies": {
-    "title": "A wholesale catalogue — How many items are in a trade pack?",
-    "desc": "A product page can display a competitive price while leaving the buyer unsure how many units it covers.",
+    "title": "A trade pack calculator | Studio case study",
+    "desc": "We rounded the requested quantity up to whole packs and showed the surplus alongside the cost. Each pack option has its own price.",
     "name": "How many items are in a trade pack?",
-    "lead": "A product page can display a competitive price while leaving the buyer unsure how many units it covers.",
+    "lead": "We rounded the requested quantity up to whole packs and showed the surplus alongside the cost. Each pack option has its own price.",
     "lang": "en",
     "slug": "work/greenleaf-supplies",
     "kind": "case",
     "label": "A wholesale catalogue",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A product page can display a competitive price while leaving the buyer unsure how many units it covers.</p></section><section><h2>What we’d change</h2><p>Write the pack size, minimum order and unit price beside the quantity field. Carry the same units through to the basket.</p></section><section><h2>How to test it</h2><p>Order two packs. Check whether the basket shows both the pack count and the total number of items.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A buyer ordering 49 items may have to buy 60. The unit price alone tells them little about the invoice or the stock left over.</p></section><section><h2>What we built</h2><p>We rounded the requested quantity up to whole packs and showed the surplus alongside the cost. Each pack option has its own price.</p></section><section><h2>Try this check</h2><p>Try 48 items, then 49. One extra item changes the number of packs. Compare the same order in the larger pack size.</p></section><section><h2>What the test showed</h2><p>With 12 per pack, a request for 48 came to £72. Asking for 49 brought the cost to £90 with 11 left over. The larger pack option cost £96 for the same order and left 23 spare.</p></section><section><h2>Before a live rollout</h2><p>Verify pack multiples, minimum orders and prices against an actual invoice before connecting a basket.</p></section>",
+    "study": {
+      "title": "A trade pack calculator",
+      "note": "Example prices exclude tax and delivery.",
+      "fields": [
+        {
+          "label": "Items needed",
+          "initial": 49,
+          "min": 1,
+          "max": 10000
+        },
+        {
+          "label": "Pack size",
+          "initial": 0,
+          "choices": [
+            "12 for £18",
+            "24 for £32"
+          ]
+        }
+      ]
+    }
   },
   "/work/harlow-pike-legal": {
     "title": "A legal practice — Which lawyer handles my type of lease?",
@@ -1573,7 +1861,7 @@
     "slug": "work/harlow-pike-legal",
     "kind": "case",
     "label": "A legal practice",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A business tenant may know exactly what is wrong with a lease and have no idea which department to contact.</p></section><section><h2>What we’d change</h2><p>Organise the first screen around tasks such as renewing a lease or querying a charge. Have the responsible lawyer check each service description.</p></section><section><h2>How to test it</h2><p>Follow a lease enquiry through to the correct contact. Avoid asking for confidential documents on the public form.</p></section>"
   },
   "/work/hvac-local-dispatch": {
@@ -1585,7 +1873,7 @@
     "slug": "work/hvac-local-dispatch",
     "kind": "case",
     "label": "Air conditioning repairs",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A caller needs to distinguish an urgent repair from routine servicing before choosing a time.</p></section><section><h2>What we’d change</h2><p>Ask for the postcode and type of work first. Offer only the slots the dispatch team can support and explain what happens when none are available.</p></section><section><h2>How to test it</h2><p>Test the last slot of the day from two devices. Confirm that only one booking succeeds.</p></section>"
   },
   "/work/landscaping-design-build": {
@@ -1597,7 +1885,7 @@
     "slug": "work/landscaping-design-build",
     "kind": "case",
     "label": "Garden design",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A homeowner might expect drawings at the first meeting while the designer needs to measure the site first.</p></section><section><h2>What we’d change</h2><p>Describe the visit, the survey fee and what arrives afterwards. Give the owner a short list of useful photographs to prepare.</p></section><section><h2>How to test it</h2><p>Ask a new visitor to explain what they will receive before they agree to the visit.</p></section>"
   },
   "/work/landscaping-seasonal-routes": {
@@ -1609,7 +1897,7 @@
     "slug": "work/landscaping-seasonal-routes",
     "kind": "case",
     "label": "Grounds maintenance",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A property manager needs to compare the work included in different seasons.</p></section><section><h2>What we’d change</h2><p>Show a sample annual schedule. Set out how weather affects visits and which jobs require separate approval.</p></section><section><h2>How to test it</h2><p>Check whether the manager can find the winter schedule and request a quote for more than one site.</p></section>"
   },
   "/work/local-appointments": {
@@ -1621,20 +1909,43 @@
     "slug": "work/local-appointments",
     "kind": "case",
     "label": "A local clinic",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A patient reopening a confirmation email needs a short route to another time slot.</p></section><section><h2>What we’d change</h2><p>Link the email to a secure appointment page. Explain the cancellation window before the person releases their existing time.</p></section><section><h2>How to test it</h2><p>Try changing a booking when no other times are open. Confirm the original appointment stays in place.</p></section>"
   },
   "/work/lumen-creative": {
-    "title": "An agency handover — Who can approve a client’s new page?",
-    "desc": "A designer, a writer and a developer can all be working from different rounds of feedback.",
+    "title": "A release decision for an agency handover | Studio case study",
+    "desc": "We built a handover check that keeps client approval separate from release testing. An edit after sign-off reopens the client review.",
     "name": "Who can approve a client’s new page?",
-    "lead": "A designer, a writer and a developer can all be working from different rounds of feedback.",
+    "lead": "We built a handover check that keeps client approval separate from release testing. An edit after sign-off reopens the client review.",
     "lang": "en",
     "slug": "work/lumen-creative",
     "kind": "case",
     "label": "An agency handover",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A designer, a writer and a developer can all be working from different rounds of feedback.</p></section><section><h2>What we’d change</h2><p>Keep one preview link with an approval record. Separate changes to wording from changes that affect the layout or the build.</p></section><section><h2>How to test it</h2><p>Trace the last change on a sample page from the comment to the final preview and identify who approved it.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>Copy approval and technical sign-off often arrive in separate places. A person pressing Publish needs to see whether both refer to the current version.</p></section><section><h2>What we built</h2><p>We built a handover check that keeps client approval separate from release testing. An edit after sign-off reopens the client review.</p></section><section><h2>Try this check</h2><p>Choose “Changed since approval” and a passed release test. The check sends the copy back for approval even though the build passed.</p></section><section><h2>What the test showed</h2><p>An edited page went back to the client even though it had passed the release test. The approved version with the same test result could go to the release owner.</p></section><section><h2>Before a live rollout</h2><p>Attach a version number and owner to each decision. Compare those records with the exact version deployed.</p></section>",
+    "study": {
+      "title": "A release decision for an agency handover",
+      "note": "A workflow demonstration. It cannot deploy a site.",
+      "fields": [
+        {
+          "label": "Client sign-off",
+          "initial": 0,
+          "choices": [
+            "Pending",
+            "Approved",
+            "Changed since approval"
+          ]
+        },
+        {
+          "label": "Release test",
+          "initial": 0,
+          "choices": [
+            "Pending",
+            "Passed"
+          ]
+        }
+      ]
+    }
   },
   "/work/meridian-health-tech": {
     "title": "A healthcare report — Which figures can a reader quote?",
@@ -1645,32 +1956,75 @@
     "slug": "work/meridian-health-tech",
     "kind": "case",
     "label": "A healthcare report",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A chart can travel far beyond its original report. Its date and population can disappear when someone copies it into a slide.</p></section><section><h2>What we’d change</h2><p>Place the period, sample definition and source directly beneath the chart. Publish an accessible table with the same figures.</p></section><section><h2>How to test it</h2><p>Read a downloaded chart without the report. Can you identify the period and the group it describes?</p></section>"
   },
   "/work/northfield-analytics": {
-    "title": "Retail analytics — Which plan covers all our stores?",
-    "desc": "A retailer comparing software needs to know whether the subscription covers a single shop or the entire business. A price with no billing unit is hard to compare.",
+    "title": "A plan finder for multi-site retailers | Studio case study",
+    "desc": "We put the store limit next to the monthly cost and separated the need for a consolidated report. The result explains the price, so a buyer can trace an answer back to its inputs.",
     "name": "Which plan covers all our stores?",
-    "lead": "A retailer comparing software needs to know whether the subscription covers a single shop or the entire business. A price with no billing unit is hard to compare.",
+    "lead": "We put the store limit next to the monthly cost and separated the need for a consolidated report. The result explains the price, so a buyer can trace an answer back to its inputs.",
     "lang": "en",
     "slug": "work/northfield-analytics",
     "kind": "case",
     "label": "Retail analytics",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A retailer comparing software needs to know whether the subscription covers a single shop or the entire business. A price with no billing unit is hard to compare.</p></section><section><h2>What we’d change</h2><p>Set out the unit, the store limit and the cost of adding a location. Link the comparison table to the terms that define a location.</p></section><section><h2>How to test it</h2><p>Ask a colleague to price a second branch using only the public pages. Then compare that calculation with an assistant’s answer and check its sources.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>“Per location” can mean a separate invoice, a limit on stores or a separate user account. A buyer running six shops needs a number they can check.</p></section><section><h2>What we built</h2><p>We put the store limit next to the monthly cost and separated the need for a consolidated report. The result explains the price, so a buyer can trace an answer back to its inputs.</p></section><section><h2>Try this check</h2><p>Compare five stores with six. Then turn on a group report for just one store to see which feature sets the minimum plan.</p></section><section><h2>What the test showed</h2><p>Five shops without group reporting came to £90 a month. A sixth moved the quote to £132. Even one shop needed the £120 plan when we selected a group report.</p></section><section><h2>Before a live rollout</h2><p>Check the output against the signed price list and compare it with answers from sales and AI search. A different answer needs a source check.</p></section>",
+    "study": {
+      "title": "A plan finder for multi-site retailers",
+      "note": "Single costs £30. Team covers five stores at £90. Network includes group reports and costs £120 plus £12 per store above five.",
+      "fields": [
+        {
+          "label": "Stores",
+          "initial": 5,
+          "min": 1,
+          "max": 150
+        },
+        {
+          "label": "Reporting",
+          "initial": 0,
+          "choices": [
+            "Per store",
+            "Group report"
+          ]
+        }
+      ]
+    }
   },
   "/work/patel-sons-heating": {
-    "title": "Heating repairs — Does this engineer cover my postcode?",
-    "desc": "Someone with a cold house needs to know whether to call now or book a visit for tomorrow.",
+    "title": "A service area check before a call | Studio case study",
+    "desc": "We built a district check that distinguishes routine service from a repair visit. When the district falls outside a route, the page says so before collecting a phone number.",
     "name": "Does this engineer cover my postcode?",
-    "lead": "Someone with a cold house needs to know whether to call now or book a visit for tomorrow.",
+    "lead": "We built a district check that distinguishes routine service from a repair visit. When the district falls outside a route, the page says so before collecting a phone number.",
     "lang": "en",
     "slug": "work/patel-sons-heating",
     "kind": "case",
     "label": "Heating repairs",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>Someone with a cold house needs to know whether to call now or book a visit for tomorrow.</p></section><section><h2>What we’d change</h2><p>Put coverage, opening hours and call-out charges beside the phone number. Outside working hours, show when someone will reply.</p></section><section><h2>How to test it</h2><p>Test an address just outside the service area. A visitor should find that out before filling in a fault report.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A list of towns suggests broad coverage even when the nearest available engineer only works in part of a town. Different jobs can have different catchment areas.</p></section><section><h2>What we built</h2><p>We built a district check that distinguishes routine service from a repair visit. When the district falls outside a route, the page says so before collecting a phone number.</p></section><section><h2>Try this check</h2><p>Choose BD2 for maintenance, then switch to repair. BD3 tests the outside-area response.</p></section><section><h2>What the test showed</h2><p>BD2 accepted a maintenance request and ruled out a repair visit. BD3 returned the outside-route message. None of these checks required a phone number.</p></section><section><h2>Before a live rollout</h2><p>Compare the districts with the dispatch list. Ask the office to flag calls they still have to decline because of distance or job type.</p></section>",
+    "study": {
+      "title": "A service area check before a call",
+      "note": "Illustrative coverage only. No booking is made and no full postcode is collected.",
+      "fields": [
+        {
+          "label": "District",
+          "initial": 0,
+          "choices": [
+            "BD1",
+            "BD2",
+            "BD3"
+          ]
+        },
+        {
+          "label": "Visit",
+          "initial": 0,
+          "choices": [
+            "Maintenance",
+            "Repair"
+          ]
+        }
+      ]
+    }
   },
   "/work/restaurant-neighbourhood-bookings": {
     "title": "A neighbourhood restaurant — Can we book a table outside?",
@@ -1681,79 +2035,211 @@
     "slug": "work/restaurant-neighbourhood-bookings",
     "kind": "case",
     "label": "A neighbourhood restaurant",
-    "tag": "Design example",
+    "tag": "Sample brief",
     "body": "<section><h2>The customer’s question</h2><p>A guest following a map listing wants to know whether the terrace is open and how weather affects bookings.</p></section><section><h2>What we’d change</h2><p>Put outdoor seating options beside availability. Explain the weather policy before asking for a deposit.</p></section><section><h2>How to test it</h2><p>Follow the booking link from a phone and check whether the confirmation includes the seating choice.</p></section>"
   },
   "/work/restaurant-private-events": {
-    "title": "Private dining — Will everyone fit around one table?",
-    "desc": "A room’s standing capacity tells a host little about a seated dinner.",
+    "title": "A room selector for a private dinner | Studio case study",
+    "desc": "We separated standing and seated capacities and selected the smallest room that fits. The check gives a clear handoff when no room meets the brief.",
     "name": "Will everyone fit around one table?",
-    "lead": "A room’s standing capacity tells a host little about a seated dinner.",
+    "lead": "We separated standing and seated capacities and selected the smallest room that fits. The check gives a clear handoff when no room meets the brief.",
     "lang": "en",
     "slug": "work/restaurant-private-events",
     "kind": "case",
     "label": "Private dining",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A room’s standing capacity tells a host little about a seated dinner.</p></section><section><h2>What we’d change</h2><p>Show seating layouts with the capacities and minimum spend for each. Carry the selected room into a short enquiry form.</p></section><section><h2>How to test it</h2><p>Check whether the events team receives the room, date, group size and dietary requirements needed for a reply.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A room advertised for 40 guests can be too small for a dinner of 25. The number may describe a standing reception rather than a shared table.</p></section><section><h2>What we built</h2><p>We separated standing and seated capacities and selected the smallest room that fits. The check gives a clear handoff when no room meets the brief.</p></section><section><h2>Try this check</h2><p>Try 25 people at one table and then switch to standing. Check the result again with 41 guests.</p></section><section><h2>What the test showed</h2><p>For 25 guests, neither room could seat everyone at one table. Switching to standing made the hall available. Raising the count to 41 ruled it out again.</p></section><section><h2>Before a live rollout</h2><p>Confirm the layout, access requirements and date with the events team. Count enquiries that require a change of room after the initial quote.</p></section>",
+    "study": {
+      "title": "A room selector for a private dinner",
+      "note": "The library seats 12 or hosts 20 standing. The hall seats 24 or hosts 40 standing.",
+      "fields": [
+        {
+          "label": "Guests",
+          "initial": 25,
+          "min": 1,
+          "max": 150
+        },
+        {
+          "label": "Layout",
+          "initial": 0,
+          "choices": [
+            "One table",
+            "Standing"
+          ]
+        }
+      ]
+    }
   },
   "/work/retail-discovery": {
-    "title": "A retail store — Is my size available to collect today?",
-    "desc": "A product may be in stock online and unavailable at the nearest branch.",
+    "title": "A collection check by size and branch | Studio case study",
+    "desc": "We joined the selected size to a branch stock list. When the chosen store is out, the result checks the other branch without changing the size.",
     "name": "Is my size available to collect today?",
-    "lead": "A product may be in stock online and unavailable at the nearest branch.",
+    "lead": "We joined the selected size to a branch stock list. When the chosen store is out, the result checks the other branch without changing the size.",
     "lang": "en",
     "slug": "work/retail-discovery",
     "kind": "case",
     "label": "A retail store",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A product may be in stock online and unavailable at the nearest branch.</p></section><section><h2>What we’d change</h2><p>Show collection availability by size and location. Explain when the store will confirm that the order is ready.</p></section><section><h2>How to test it</h2><p>Change the store after choosing a size. Confirm that availability and pickup time change together.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>An “in stock” label can refer to a central warehouse. It tells a shopper little about collecting a specific size on the way home.</p></section><section><h2>What we built</h2><p>We joined the selected size to a branch stock list. When the chosen store is out, the result checks the other branch without changing the size.</p></section><section><h2>Try this check</h2><p>Compare medium at both branches, then try large. The result distinguishes stock elsewhere from no stock at either location.</p></section><section><h2>What the test showed</h2><p>A medium at Market Street pointed to two units at Station Road. Selecting large returned a sold-out message for both locations.</p></section><section><h2>Before a live rollout</h2><p>Compare the time of the stock feed with a till check and confirm the reservation before promising collection.</p></section>",
+    "study": {
+      "title": "A collection check by size and branch",
+      "note": "Illustrative stock snapshot. This tool does not reserve an item.",
+      "fields": [
+        {
+          "label": "Branch",
+          "initial": 0,
+          "choices": [
+            "Market Street",
+            "Station Road"
+          ]
+        },
+        {
+          "label": "Size",
+          "initial": 0,
+          "choices": [
+            "Small",
+            "Medium",
+            "Large"
+          ]
+        }
+      ]
+    }
   },
   "/work/saas-answers": {
-    "title": "Software documentation — Can I export my records if I leave?",
-    "desc": "A buyer reviewing software needs to know what comes out of an export before trusting it with business data.",
+    "title": "A data export guide before cancellation | Studio case study",
+    "desc": "We split the decision by permission level and file type. Each answer states what is included, what needs another step and who can take it.",
     "name": "Can I export my records if I leave?",
-    "lead": "A buyer reviewing software needs to know what comes out of an export before trusting it with business data.",
+    "lead": "We split the decision by permission level and file type. Each answer states what is included, what needs another step and who can take it.",
     "lang": "en",
     "slug": "work/saas-answers",
     "kind": "case",
     "label": "Software documentation",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A buyer reviewing software needs to know what comes out of an export before trusting it with business data.</p></section><section><h2>What we’d change</h2><p>List the file types, account permissions and exclusions. Link to instructions for trying a small export during evaluation.</p></section><section><h2>How to test it</h2><p>Compare a sample file with the documentation, including the fields and attachments it promises.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>“Can I export my data?” has different answers for a spreadsheet of records and a folder of uploaded files. A vague yes leaves the customer guessing.</p></section><section><h2>What we built</h2><p>We split the decision by permission level and file type. Each answer states what is included, what needs another step and who can take it.</p></section><section><h2>Try this check</h2><p>Switch from a member to an owner with attachments selected. Compare the answer with the one for records alone.</p></section><section><h2>What the test showed</h2><p>A member requesting attachments was directed to the account owner. An owner saw the ZIP option. Selecting both data types added the separate CSV step.</p></section><section><h2>Before a live rollout</h2><p>Test both roles in a sandbox. Open the exported files and compare the record count and attachments with the source account before closure.</p></section>",
+    "study": {
+      "title": "A data export guide before cancellation",
+      "note": "These permissions and export formats belong to the prototype.",
+      "fields": [
+        {
+          "label": "Account role",
+          "initial": 0,
+          "choices": [
+            "Member",
+            "Owner"
+          ]
+        },
+        {
+          "label": "Data needed",
+          "initial": 0,
+          "choices": [
+            "Records",
+            "Attachments",
+            "Both"
+          ]
+        }
+      ]
+    }
   },
   "/work/saas-onboarding-activation": {
-    "title": "Software onboarding — How do I send the first report?",
-    "desc": "An empty dashboard asks a new user to learn the product before seeing what it does.",
+    "title": "A first report checklist | Studio case study",
+    "desc": "We built a next-step prompt that checks the source first and the recipient second. It distinguishes practice with sample data from a report that is ready for review.",
     "name": "How do I send the first report?",
-    "lead": "An empty dashboard asks a new user to learn the product before seeing what it does.",
+    "lead": "We built a next-step prompt that checks the source first and the recipient second. It distinguishes practice with sample data from a report that is ready for review.",
     "lang": "en",
     "slug": "work/saas-onboarding-activation",
     "kind": "case",
     "label": "Software onboarding",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>An empty dashboard asks a new user to learn the product before seeing what it does.</p></section><section><h2>What we’d change</h2><p>Offer a sample report that can be edited and sent to a test address. Label sample data clearly and explain how to replace it.</p></section><section><h2>How to test it</h2><p>Try the task with a new account and record the first point at which someone needs help.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A new user can finish a product tour and still have no report to send. Two dependencies matter at the point of action, a source of data and someone to receive the report.</p></section><section><h2>What we built</h2><p>We built a next-step prompt that checks the source first and the recipient second. It distinguishes practice with sample data from a report that is ready for review.</p></section><section><h2>Try this check</h2><p>Choose sample data and a confirmed recipient. The prototype keeps the report in preview until you select a connected source.</p></section><section><h2>What the test showed</h2><p>A confirmed recipient could only preview sample data. After switching the source to connected, the result prompted a review of the report and recipient.</p></section><section><h2>Before a live rollout</h2><p>In a test account, follow the same steps to a preview, then compare the report with the source. Track the first successful send separately from tour completion.</p></section>",
+    "study": {
+      "title": "A first report checklist",
+      "note": "No email is sent and no real account is connected.",
+      "fields": [
+        {
+          "label": "Source",
+          "initial": 0,
+          "choices": [
+            "None",
+            "Sample data",
+            "Connected"
+          ]
+        },
+        {
+          "label": "Recipient",
+          "initial": 0,
+          "choices": [
+            "Missing",
+            "Confirmed"
+          ]
+        }
+      ]
+    }
   },
   "/work/salt-anchor-inn": {
-    "title": "A coastal inn — Can I bring a dog to this room?",
-    "desc": "A guest has picked a weekend and found a room. The booking form asks for a deposit before saying which rooms allow dogs.",
+    "title": "A room and its pet policy | Studio case study",
+    "desc": "We tied a dog limit and a per-stay charge to each room. The room check runs before a deposit would be due. Changing rooms keeps the same number of dogs.",
     "name": "Can I bring a dog to this room?",
-    "lead": "A guest has picked a weekend and found a room. The booking form asks for a deposit before saying which rooms allow dogs.",
+    "lead": "We tied a dog limit and a per-stay charge to each room. The room check runs before a deposit would be due. Changing rooms keeps the same number of dogs.",
     "lang": "en",
     "slug": "work/salt-anchor-inn",
     "kind": "case",
     "label": "A coastal inn",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A guest has picked a weekend and found a room. The booking form asks for a deposit before saying which rooms allow dogs.</p></section><section><h2>What we’d change</h2><p>List the pet policy against each room type. Show any extra charge beside the nightly rate and carry the selected room and dates into checkout.</p></section><section><h2>How to test it</h2><p>Try booking with a dog for a weekend when the only pet-friendly room is full. Can the guest find another date without starting again?</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A hotel can welcome dogs while the room someone picked has a no-pets rule. A general promise on the homepage leaves that detail until the most expensive step of the booking.</p></section><section><h2>What we built</h2><p>We tied a dog limit and a per-stay charge to each room. The room check runs before a deposit would be due. Changing rooms keeps the same number of dogs.</p></section><section><h2>Try this check</h2><p>Choose the courtyard room with two dogs. Switch to the garden suite and check the charge. The fee applies once per dog, regardless of the number of nights.</p></section><section><h2>What the test showed</h2><p>The courtyard rejected a booking with two dogs. Keeping both dogs selected and switching to the garden suite produced a £30 fee. With three dogs the tool advised checking with the inn before payment.</p></section><section><h2>Before a live rollout</h2><p>Confirm room availability and charges against the booking system. Then track how often a guest has to change rooms after starting payment.</p></section>",
+    "study": {
+      "title": "A room and its pet policy",
+      "note": "Room rules for this test use a £15 stay fee per dog.",
+      "fields": [
+        {
+          "label": "Room",
+          "initial": 0,
+          "choices": [
+            "Courtyard",
+            "Garden suite",
+            "Sea view"
+          ]
+        },
+        {
+          "label": "Dogs",
+          "initial": 1,
+          "min": 0,
+          "max": 3
+        }
+      ]
+    }
   },
   "/work/still-point-studio": {
-    "title": "A yoga studio — Can a complete beginner join this class?",
-    "desc": "A timetable full of class names makes sense to regulars. A newcomer needs to know how fast the class moves and whether they need their own mat.",
+    "title": "A first class without the jargon | Studio case study",
+    "desc": "We replaced class names in the first step with two questions. Each recommendation pairs a class with a short explanation and equipment advice.",
     "name": "Can a complete beginner join this class?",
-    "lead": "A timetable full of class names makes sense to regulars. A newcomer needs to know how fast the class moves and whether they need their own mat.",
+    "lead": "We replaced class names in the first step with two questions. Each recommendation pairs a class with a short explanation and equipment advice.",
     "lang": "en",
     "slug": "work/still-point-studio",
     "kind": "case",
     "label": "A yoga studio",
-    "tag": "Design example",
-    "body": "<section><h2>The customer’s question</h2><p>A timetable full of class names makes sense to regulars. A newcomer needs to know how fast the class moves and whether they need their own mat.</p></section><section><h2>What we’d change</h2><p>Add a first-visit note to the relevant sessions with the pace, equipment and arrival time. Link each note to that session’s booking form.</p></section><section><h2>How to test it</h2><p>Give the timetable to someone who has never visited. Ask them to find a suitable class after work and tell you what to bring.</p></section>"
+    "tag": "Studio case study",
+    "body": "<section><h2>The decision</h2><p>A timetable is easy to read if you already know the teachers. A first-time visitor needs to know the pace, what to bring and whether the class assumes prior experience.</p></section><section><h2>What we built</h2><p>We replaced class names in the first step with two questions. Each recommendation pairs a class with a short explanation and equipment advice.</p></section><section><h2>Try this check</h2><p>Choose a first visit and a faster class. Compare the instructions with those shown for a regular visitor at the same pace.</p></section><section><h2>What the test showed</h2><p>At the same active pace, a first visitor saw Intro Flow with a mat supplied. A returning visitor saw Flow and a reminder to bring a mat.</p></section><section><h2>Before a live rollout</h2><p>Ask a new visitor to choose a session without a staff explanation. Check their expectations with the instructor before publishing the descriptions.</p></section>",
+    "study": {
+      "title": "A first class without the jargon",
+      "note": "This guide uses a fictional timetable. It gives no medical advice.",
+      "fields": [
+        {
+          "label": "Experience",
+          "initial": 0,
+          "choices": [
+            "First class",
+            "Some experience"
+          ]
+        },
+        {
+          "label": "Preferred pace",
+          "initial": 0,
+          "choices": [
+            "Gentle",
+            "Active"
+          ]
+        }
+      ]
+    }
   }
 }

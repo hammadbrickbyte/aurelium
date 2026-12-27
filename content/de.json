@@ -761,7 +761,13 @@
     "lang": "de",
     "slug": "services/content-creation",
     "kind": "detail",
-    "body": "<h2>Woran wir arbeiten</h2><ul><li>Content-Strategie</li><li>Produkttexte</li><li>Redaktionsbriefings</li><li>Landingpages</li><li>Kampagneninhalte</li><li>Quellenprüfung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>"
+    "body": "<h2>Woran wir arbeiten</h2><ul><li>Content-Strategie</li><li>Produkttexte</li><li>Redaktionsbriefings</li><li>Landingpages</li><li>Kampagneninhalte</li><li>Quellenprüfung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>",
+    "review": {
+      "title": "Welche Frage kommt jede Woche?",
+      "bring": "Eine anonymisierte Anfrage und die freigegebenen Produktdaten reichen für den ersten Entwurf.",
+      "accept": "Finden Sie die Antwort im Text, prüfen Sie die Quelle und folgen Sie dem nächsten Link.",
+      "example": "content-workspace"
+    }
   },
   "/de/services/seo": {
     "title": "SEO-Leistungen für Unternehmenswebsites",
@@ -771,7 +777,13 @@
     "lang": "de",
     "slug": "services/seo",
     "kind": "detail",
-    "body": "<h2>Woran wir arbeiten</h2><ul><li>Technische SEO</li><li>Suchintention</li><li>Lokale Sichtbarkeit</li><li>LEO</li><li>Seitenstruktur</li><li>Messung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>"
+    "body": "<h2>Woran wir arbeiten</h2><ul><li>Technische SEO</li><li>Suchintention</li><li>Lokale Sichtbarkeit</li><li>LEO</li><li>Seitenstruktur</li><li>Messung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>",
+    "review": {
+      "title": "Welche Suche soll zu einem Anruf führen?",
+      "bring": "Nennen Sie einen Suchbegriff, die Zielseite und ein Beispiel für eine passende Anfrage.",
+      "accept": "Vergleichen Sie die Zeiträume und trennen Sie echte Anfragen von Tests und Spam.",
+      "example": "castellan-software"
+    }
   },
   "/de/services/seo/aeo": {
     "title": "Für Suchantworten optimieren (AEO)",
@@ -781,7 +793,13 @@
     "lang": "de",
     "slug": "services/seo/aeo",
     "kind": "detail",
-    "body": "<h2>Woran wir arbeiten</h2><ul><li>Recherche zu Nutzerfragen</li><li>Quellendokumentation</li><li>Einheitliche Angaben</li><li>Vergleichsinhalte</li><li>Prüfung von Quellenangaben</li><li>Inhaltsstruktur</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>"
+    "body": "<h2>Woran wir arbeiten</h2><ul><li>Recherche zu Nutzerfragen</li><li>Quellendokumentation</li><li>Einheitliche Angaben</li><li>Vergleichsinhalte</li><li>Prüfung von Quellenangaben</li><li>Inhaltsstruktur</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>",
+    "review": {
+      "title": "Wann gilt die Antwort nicht?",
+      "bring": "Geben Sie uns eine Frage, die bestätigte Regel und eine Ausnahme.",
+      "accept": "Prüfen Sie beide Fälle ohne Hilfe Ihres Teams.",
+      "example": "saas-answers"
+    }
   },
   "/de/services/seo/geo": {
     "title": "Für generative Suche optimieren (GEO)",
@@ -791,7 +809,13 @@
     "lang": "de",
     "slug": "services/seo/geo",
     "kind": "detail",
-    "body": "<h2>Woran wir arbeiten</h2><ul><li>Recherche zu Nutzerfragen</li><li>Quellendokumentation</li><li>Einheitliche Angaben</li><li>Vergleichsinhalte</li><li>Prüfung von Quellenangaben</li><li>Inhaltsstruktur</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>"
+    "body": "<h2>Woran wir arbeiten</h2><ul><li>Recherche zu Nutzerfragen</li><li>Quellendokumentation</li><li>Einheitliche Angaben</li><li>Vergleichsinhalte</li><li>Prüfung von Quellenangaben</li><li>Inhaltsstruktur</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>",
+    "review": {
+      "title": "Was sagt die KI über Ihr Angebot?",
+      "bring": "Schicken Sie Frage, Datum, Antwort und die verbindliche Produktseite.",
+      "accept": "Vergleichen Sie die Aussagen mit den Quellen. Künftige Nennungen sind nicht garantiert.",
+      "example": "northfield-analytics"
+    }
   },
   "/de/services/seo/leo": {
     "title": "LEO für lokale Suche und Sprachmodelle",
@@ -801,7 +825,13 @@
     "lang": "de",
     "slug": "services/seo/leo",
     "kind": "detail",
-    "body": "<h2>Woran wir arbeiten</h2><ul><li>Technische SEO</li><li>Suchintention</li><li>Lokale Sichtbarkeit</li><li>LEO</li><li>Seitenstruktur</li><li>Messung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>"
+    "body": "<h2>Woran wir arbeiten</h2><ul><li>Technische SEO</li><li>Suchintention</li><li>Lokale Sichtbarkeit</li><li>LEO</li><li>Seitenstruktur</li><li>Messung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>",
+    "review": {
+      "title": "Um welchen Standort geht es?",
+      "bring": "Teilen Sie uns Standortseite, Karteneintrag und abweichende Öffnungszeiten mit.",
+      "accept": "Prüfen Sie einen Werktag und einen Feiertag in beiden Einträgen.",
+      "example": "ember-oak"
+    }
   },
   "/de/services/seo/local": {
     "title": "Lokale SEO und Google-Unternehmensprofil",
@@ -811,7 +841,13 @@
     "lang": "de",
     "slug": "services/seo/local",
     "kind": "detail",
-    "body": "<h2>Woran wir arbeiten</h2><ul><li>Technische SEO</li><li>Suchintention</li><li>Lokale Sichtbarkeit</li><li>LEO</li><li>Seitenstruktur</li><li>Messung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>"
+    "body": "<h2>Woran wir arbeiten</h2><ul><li>Technische SEO</li><li>Suchintention</li><li>Lokale Sichtbarkeit</li><li>LEO</li><li>Seitenstruktur</li><li>Messung</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>",
+    "review": {
+      "title": "Nehmen Sie den Auftrag dort an?",
+      "bring": "Nennen Sie das Einsatzgebiet und die Grenzen je Leistung.",
+      "accept": "Prüfen Sie je eine Adresse innerhalb und außerhalb des Gebiets.",
+      "example": "patel-sons-heating"
+    }
   },
   "/de/services/web-development": {
     "title": "Webentwicklung für Unternehmensseiten",
@@ -821,7 +857,13 @@
     "lang": "de",
     "slug": "services/web-development",
     "kind": "detail",
-    "body": "<h2>Woran wir arbeiten</h2><ul><li>UI-/UX-Design</li><li>Responsive Entwicklung</li><li>Veröffentlichung im CMS</li><li>Anfragewege</li><li>Performance</li><li>Barrierefreiheit</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>"
+    "body": "<h2>Woran wir arbeiten</h2><ul><li>UI-/UX-Design</li><li>Responsive Entwicklung</li><li>Veröffentlichung im CMS</li><li>Anfragewege</li><li>Performance</li><li>Barrierefreiheit</li></ul><a href=\"/de/contact#contact\">Nachricht senden</a>",
+    "review": {
+      "title": "Was muss am Handy funktionieren?",
+      "bring": "Zeigen Sie uns die Schritte und die beteiligten Systeme. Bitte keine Kennwörter senden.",
+      "accept": "Testen Sie auf der Testseite einen erfolgreichen Versand, einen Fehler und den Eingang der Nachricht.",
+      "example": "aurelium-studio"
+    }
   },
   "/de/work": {
     "title": "Fallstudien zu SEO, Inhalten und Websites",

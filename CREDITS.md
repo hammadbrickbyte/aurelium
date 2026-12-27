@@ -1,6 +1,6 @@
 # Aurelium Studio
 
-Aurelium Studio supplied the original website and its public editorial material. The portfolio contains one in-house build and 25 sample briefs. The photographic illustrations do not imply an endorsement.
+Aurelium Studio supplied the original website and its public editorial material. The portfolio contains one studio rebuild, 15 interactive in-house studies and 10 sample briefs. The photographic illustrations do not imply an endorsement.
 
 ## Photography and footage
 

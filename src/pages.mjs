@@ -1,3 +1,4 @@
+import { browserChoices, addPolicies, noticePage } from './policies.mjs'
 import { cardTitle, scrollCue, ring, headline, cover, gallery } from './motion.mjs'
 import { studio, serviceFilms } from './stories.mjs'
 import { readFileSync } from 'node:fs'
@@ -11,6 +12,7 @@ export const pages = Object.assign(
     JSON.parse(readFileSync(new URL('../content/' + l + '.json', import.meta.url))),
   ),
 )
+addPolicies(pages)
 Object.assign(pages['/'], {
   title: 'SEO, GEO, Content and Web Development | Aurelium Studio',
   desc: 'Visitors leaving without getting in touch? Aurelium Studio helps customers find you on Google and in AI search, understand your offer and make an enquiry.',
@@ -40,7 +42,8 @@ function linkFor(lang, slug) {
 const projects = ['aurelium-studio', ...Object.keys(workArt).filter(k => k !== 'aurelium-studio')]
 const longReads = Object.entries(pages).filter(([, d]) => d.kind === 'guide')
 const details = Object.entries(pages).filter(([, d]) => d.kind === 'detail')
-const concept = (k) => k !== 'aurelium-studio'
+const concept = (k) => k !== 'aurelium-studio' && !pages['/work/' + k].study
+const projectType = (k) => k === 'aurelium-studio' ? 'Website rebuild' : pages['/work/' + k].tag
 const chapters = ['seo', 'content-creation', 'web-development']
 const category = (d) =>
   chapters.find((x) => d.slug.includes('/' + x + '/')) ||
@@ -117,10 +120,12 @@ export function render(route) {
     logo,
     projects,
     concept,
+    projectType,
     origin,
   })
   const login = tag('https://auth.aureliumstudio.com/internal/login', 'Login', 'login-link')
-  const header = `<header class="mast wide">${logo}<nav id="navigation" data-title="${L.menu}">${experience.nav()}${tag(href('contact'), en ? 'Connect' : L.contact, 'mobile-contact')}${login}</nav><div class="actions">${tag(href('contact'), en ? 'Connect' : L.contact, 'connect')}<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-close="${L.close}">${L.menu}</button></div></header>`
+  const browser = browserChoices(lang)
+  const header = `<a href="#main" class="skip-main">${browser.skip}</a><header class="mast wide">${logo}<nav id="navigation" data-title="${L.menu}">${experience.nav()}${tag(href('contact'), en ? 'Connect' : L.contact, 'mobile-contact')}${login}</nav><div class="actions">${tag(href('contact'), en ? 'Connect' : L.contact, 'connect')}<button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-close="${L.close}">${L.menu}</button></div></header>`
   const otherRoutes = Object.entries(languages).filter(([l]) => pages[linkFor(l, slug)]?.lang === l)
   const languagePrompt = {
     en: 'Choose your language', fr: 'Choisir la langue', de: 'Sprache wählen',
@@ -128,7 +133,7 @@ export function render(route) {
   }[lang]
   const footer = `<footer class="site-end"><div class="wide">
  <div class="foot-map"><p>${en ? 'Keep Exploring…' : L.what}</p><nav>${nav}${go('contact', en ? 'Connect' : L.contact, '')}${login}</nav>
- <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${en ? tag('/editorial-policy', 'Editorial policy') + tag('/sitemap', 'Sitemap') : ''}</div>
+ <div class="foot-legal">${flat(services, (service, i) => go('services/' + service.slug, en && i === 3 ? 'Web development' : sName(i), ''))}${go('privacy', en ? 'Privacy policy' : L.privacy, '')}${tag('/cookie-policy',browser.policy)}<button type="button" data-preferences>${browser.settings}</button>${tag('/editorial-policy', 'Editorial policy') + tag('/accessibility', 'Accessibility') + tag('/sitemap', 'Sitemap')}</div>
  <details class="languages"><summary><span>${languagePrompt}</span></summary><div class="locales">${flat(Object.entries(languages), ([l, title]) => `<a lang="${l}" hreflang="${l}" href="${pages[linkFor(l, slug)]?.lang === l ? linkFor(l, slug) : linkFor(l, '')}" ${l === lang ? 'aria-current="true"' : ''}>${title}</a>`)}</div></details></div>
  <div class="foot-base"><button type="button" data-top>${{ en: 'Back to top', de: 'Nach oben', it: 'Torna su', nl: 'Naar boven', fr: 'Haut de page', ru: 'Наверх' }[lang]}</button><span>© 2027</span>${logo}</div></div></footer>`
   const [hello, back, next, review, sourceLabel] = {
@@ -198,7 +203,7 @@ export function render(route) {
     const d = pages['/work/' + k],
       [, service] = workArt[k]
     return `<a class="tile ${large ? 'feature' : ''}" href="/work/${k}" data-reveal lang="en" data-type="${concept(k) ? 'concept' : 'case'}">
-   <div class="picture">${img(cover(d.slug))}</div><div class="tile-note"><h3>${cardTitle(esc(k === 'aurelium-studio' ? 'Aurelium Studio' : d.label))}</h3><span>${esc(concept(k) ? 'Design example' : service)}</span></div>
+   <div class="picture">${img(cover(d.slug))}</div><div class="tile-note"><h3>${cardTitle(esc(k === 'aurelium-studio' ? 'Aurelium Studio' : d.label))}</h3><span>${esc(concept(k) ? 'Sample brief' : projectType(k))}</span></div>
    ${large ? `<p>${esc(d.lead)}</p>` : ''}</a>`
   }
   const selected = () =>
@@ -231,7 +236,7 @@ export function render(route) {
       <div><h2 class="extended" data-words>${esc(en ? d.title : L.selected)}</h2>
       <div class="story-media" data-reveal>${video}</div></div>
       <div class="showcase-details"><div class="showcase-detail story-media" data-reveal>${img(cover('work/' + example))}</div>
-      <div class="showcase-copy"><p class="category">${en ? (index === 3 ? 'In-house project' : 'Design example') : sName(index)}</p>
+      <div class="showcase-copy"><p class="category">${en ? projectType(example) : sName(index)}</p>
       <h3>${esc(d.name)}${en ? ` <span aria-hidden="true">•</span> <span class="serif">${esc(d.copy)}</span>` : ''}</h3>
       ${tag('/work/' + example, en ? d.link : L.work, 'button')}</div></div>
       <div class="showcase-tail" aria-hidden="true">${img(d.inset)}</div>
@@ -285,6 +290,68 @@ export function render(route) {
         <figcaption><span>0${i + 1}</span>${tag(url,guide.name)}</figcaption></figure>`)}
       </div></div><div class="chapter-meter wide" aria-hidden="true"></div></div></section>`
   }
+  const reviewLabels = {
+    "en": [
+      "Before we start",
+      "What to share",
+      "How to check the work"
+    ],
+    "fr": [
+      "Avant de commencer",
+      "À partager",
+      "Comment vérifier le travail",
+      "Voir le projet en anglais",
+      "Avant de nous confier le projet",
+      "Nous précisons les livrables, le prix, les délais, les frais externes et les étapes de validation avant votre accord. Choisissons ensemble une tâche client à tester avant la mise en ligne."
+    ],
+    "de": [
+      "Vor dem Start",
+      "Was wir brauchen",
+      "So prüfen Sie das Ergebnis",
+      "Projekt auf Englisch ansehen",
+      "Vor der Beauftragung",
+      "Wir klären Umfang, Preis, Termine, externe Kosten und Freigaben vor der Beauftragung. Gemeinsam legen wir fest, welche Kundenaufgabe vor dem Start funktionieren muss."
+    ],
+    "it": [
+      "Prima di iniziare",
+      "Cosa condividere",
+      "Come verificare il lavoro",
+      "Vedi il progetto in inglese",
+      "Prima di confermare",
+      "Definiamo insieme attività, costi, scadenze, spese esterne e approvazioni prima del via. Concordiamo un’azione che il cliente deve poter completare prima del lancio."
+    ],
+    "nl": [
+      "Voor de start",
+      "Wat we nodig hebben",
+      "Zo controleer je het werk",
+      "Bekijk het project in het Engels",
+      "Voordat je akkoord gaat",
+      "We leggen vooraf vast wat je krijgt, wat het kost, welke externe kosten erbij komen en wanneer je het werk beoordeelt. Kies samen met ons een klanttaak om voor de lancering te testen."
+    ],
+    "ru": [
+      "Перед началом",
+      "Что прислать",
+      "Как проверить результат",
+      "Проект на английском",
+      "До начала работы",
+      "Согласуем объём, стоимость, сроки, расходы на внешние сервисы и порядок приёмки. Выберем задачу клиента, которую проверим до запуска."
+    ]
+  }[lang]
+  function prepare() {
+    const d = page.review
+    if (!d) return ''
+    const project = pages['/work/' + d.example]
+    return `<section class="brief-check wide"><div><p class="topic">${reviewLabels[0]}</p>
+      <h2 data-words>${esc(d.title)}</h2></div><div>
+      <h3>${reviewLabels[1]}</h3><p>${esc(d.bring)}</p>
+      <h3>${reviewLabels[2]}</h3><p>${esc(d.accept)}</p>
+      ${tag('/work/' + d.example,!en ? reviewLabels[3] : project.study ? 'Try the ' + project.label.toLowerCase().replace(/^(a |an )/,'') + ' prototype' : 'See the website checks','button button-outline')}</div></section>`
+  }
+  const agreement = () => en ? section('Before you commit.', rows([
+    ['A first conversation','Bring one page and a customer question. A free 30-minute call is enough to decide whether a small edit, an audit or a build is the right next step.'],
+    ['A written scope','Agree the pages, price, delivery dates and review rounds before work starts. Ask which third-party costs, implementation and ongoing support are included.'],
+    ['A way to check the result','Choose the task a customer should be able to complete. Decide how to test it, who will sign off and what to compare after launch.'],
+  ]), 'agreement') : section(reviewLabels[4], `<div class="essay"><p>${reviewLabels[5]}</p></div>`, 'agreement')
   function servicePage() {
     const index = services.findIndex((s) => 'services/' + s.slug === slug),
       s = services[index]
@@ -324,7 +391,7 @@ export function render(route) {
         `<div class="wrap reading service-copy"><aside>${go('services', L.allServices)}</aside>${prose(page.body)}</div>` +
         (page.deliverables?.length ? section(en ? 'What you get.' : L.services, rows(page.deliverables)) : '') +
         (s ? serviceExample(index) : companionGuides())) +
-      experience.invitation() +
+      prepare() + experience.invitation() +
       (more.length
         ? section(
             deckTitle,
@@ -339,18 +406,33 @@ export function render(route) {
       (s ? related(longReads.filter(([, d]) => d.lang === lang && category(d) === group).slice(0, 2)) : '')
     )
   }
+  function prototype(key, d) {
+    if (!d) return ''
+    const controls = flat(d.fields, f => {
+      const attr = `data-initial="${f.initial}"`
+      return `<label>${esc(f.label)}${f.choices
+        ? `<select ${attr}>${flat(f.choices,(v,i)=>`<option value="${i}">${esc(v)}</option>`)}</select>`
+        : ` <small>(${f.min}–${f.max})</small><input type="number" value="${f.initial}" min="${f.min}" max="${f.max}" required step="1" inputmode="numeric" ${attr}>`}</label>`
+    })
+    return `<section class="lab wide" data-study="${key}" id="prototype">
+      <div><p class="topic">Interactive prototype</p><h2>${esc(d.title)}</h2><p>${esc(d.note)}</p></div>
+      <div class="lab-ui"><div>${controls}</div>
+      <output aria-live="polite">Enable JavaScript to try the prototype.</output><button type="button">Reset values</button></div>
+      </section>`
+  }
   function casePage() {
     const k = slug.split('/')[1],
       [, service] = workArt[k]
-    const matching = services.filter((s) => s.example === k)
-    const note = concept(k) ? 'Design example. This is a sample brief with illustrative photography.' : 'Aurelium Studio’s own website.'
-    const h = concept(k) ? page.name : 'How we kept the original website addresses'
-    return `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${concept(k) ? 'Design example' : 'In-house project'}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${share()}</div>
-     <h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(h), k === 'salt-anchor-inn' ? 'room' : true, false)}</span></h1></header>
+    const matching = services.filter((s) => s.example === k || service.toLowerCase().includes(s.name.split(' ')[0].toLowerCase()))
+    const note = page.study ? 'Built in-house at Aurelium Studio. The inputs are illustrative. The results below come from testing this prototype.' : concept(k) ? 'Sample brief. This is a proposed approach with illustrative photography.' : 'Aurelium Studio’s own website.'
+    const h = k !== 'aurelium-studio' ? page.name : 'How we kept the original website addresses'
+    return `<div class="wrap case-head"><header class="editorial-head"><div class="eyebrow"><div><b>Project</b><p>${projectType(k)}</p></div><div><b>Services</b><p>${esc(service)}</p></div>${share()}</div>
+     <h1>${esc(page.label)} <span class="serif case-deck">${headline(esc(h), k === 'salt-anchor-inn' ? 'room' : true, false)}</span></h1>${page.study ? tag('#prototype','Try the prototype','button lab-link') : ''}</header>
      <div class="panorama expand">${img(cover(slug), '', true)}${k === 'salt-anchor-inn' ? '<button class="button openfilm">Watch film <span>00:30</span></button>' : ''}</div></div>
      ${k === 'salt-anchor-inn' ? experience.film(true) : ''}
+     ${prototype(k, page.study)}
      <article class="wrap reading narrative"><aside><p>${note}</p>${flat(matching, s => go('services/' + s.slug, s.name, 'button button-outline case-service'))}${go('work', 'All work')}</aside>${prose(page.body)}</article>
-     ${concept(k) ? '' : experience.evidence()}
+     ${k === 'aurelium-studio' ? experience.evidence() : ''}
      ${cta()}<section class="more-projects wide"><h2 class="extended" data-words>More projects</h2><div class="story-grid">${flat([1,2,3], i => workTile(projects[(projects.indexOf(k) + i) % projects.length]))}</div></section>`
   }
   const editorialCover = story => img(cover(story.slug), '', true)
@@ -417,7 +499,7 @@ export function render(route) {
           `<div class="essay">${flat(paras, (p) => '<p>' + esc(p) + '</p>')}</div>`,
         ),
       ) +
-      (en ? experience.process() : '') + selected()
+      (en ? experience.process() : '') + agreement() + selected()
     )
   }
 
@@ -456,10 +538,15 @@ export function render(route) {
           ),
         )
       )
-    const privacy = en
-      ? `<h2>Project enquiries</h2><p>We use your name, email address, project details and any company or referral information you provide to answer your enquiry. We store enquiries in a private database. Please keep sensitive details out of the form.</p><h2>Scheduling a call</h2><p>When you follow our booking link, Cal.com handles availability, booking details and confirmations under its <a href="https://cal.com/privacy">privacy policy</a>.</p><h2>Cookies and media</h2><p>This site serves its fonts and video from our own server. It uses no advertising or analytics cookies.</p><h2>Your information</h2><p>To ask about, update or delete a previous enquiry, contact us using the same email address so we can identify your message.</p>`
-      : `<p>${esc(page.lead.split(/(?<=[.?!])\s+/)[0])}</p><p>${go('contact', L.contact)} &nbsp; ${tag('https://cal.com/privacy', 'Cal.com · ' + L.privacy, 'button button-outline')}</p>${tag('/privacy', L.readEn, 'button button-outline')}`
-    return `<article class="wrap policy"><h1>${en ? (slug === 'privacy' ? 'Privacy' : 'Editorial policy') : esc(page.name)}</h1>${prose(slug === 'privacy' ? privacy : page.body)}</article>`
+    if (page.kind === 'notice') return noticePage(slug, ring)
+    const summary = {
+      de:'Wir verwenden Ihre Kontaktdaten, um Ihre Anfrage zu beantworten. Die Vorschau speichert nur eine lokale Datei. Auf der Website werden Anfragen in einer Datenbank gespeichert. Sie können Auskunft, Berichtigung oder Löschung beantragen. Die automatische Wiedergabe wird nur mit Ihrer Zustimmung gespeichert.',
+      fr:'Vos coordonnées servent à répondre à votre demande. L’aperçu enregistre un fichier local. Le site enregistre les demandes envoyées dans une base de données. Vous pouvez demander une copie, une rectification ou une suppression. La mémorisation de la lecture vidéo est facultative.',
+      it:'Usiamo i recapiti per rispondere alla richiesta. L’anteprima salva un file locale. Le richieste inviate sul sito vengono registrate in un database. Puoi richiedere accesso, correzione o cancellazione. Memorizzare la preferenza video è facoltativo.',
+      nl:'We gebruiken je contactgegevens om je aanvraag te beantwoorden. De preview slaat een lokaal bestand op. Verzonden aanvragen op de website worden opgeslagen in een database. Je kunt inzage, correctie of verwijdering vragen. Je videokeuze wordt alleen met toestemming bewaard.',
+      ru:'Мы используем контактные данные, чтобы ответить на запрос. В демоверсии файл сохраняется на вашем устройстве. На сайте отправленные запросы сохраняются в базе данных. Можно запросить копию, исправление или удаление. Настройки видео сохраняются только с вашего согласия.',
+    }[lang]
+    return `<article class="wrap policy"><h1>${esc(page.name)}</h1><div class="prose"><p>${esc(summary)}</p><p>${tag('/privacy','Privacy policy (English)')} · ${go('contact', L.contact, '')}</p><button type="button" class="button" data-preferences>${browser.settings}</button></div></article>`
   }
   function main() {
     if (!slug) return experience.home() + cta()
@@ -468,7 +555,7 @@ export function render(route) {
     if (slug === 'services')
       return (
         `<section class="agency-hero"><div class="question-line"><p class="topic">${L.services}</p><h1>${en ? `Start with the problem <span class="serif">${ring('you')} want to solve.</span>` : headline(esc(page.name))}</h1></div>${contact()}${cue('overview')}</section><div class="statement" id="overview"><p data-reveal>${en ? 'Do the right people find you? Can they see why you’re a good fit? Is it easy to get in touch? We start with the question that’s costing you business.' : esc(page.lead)}</p></div>` +
-        directory() +
+        directory() + agreement() +
         (en ? faqSection() : '')
       )
     if (slug === 'work') return experience.portfolio()
@@ -537,7 +624,7 @@ export function render(route) {
  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
  ${slug ? '' : '<link rel="preload" href="/assets/studio-open.webp" as="image">'}
  <link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer blocking="render"></script><script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script></head>
- <body class="${!slug ? 'homepage' : 'inner'} ${en ? '' : 'international'} ${style}">${header}<main id="main" data-path="${esc(route)}">${main()}${!slug || slug === 'contact' || slug === 'missing' || page.kind === 'case' ? '' : cta()}</main>${footer}</body></html>`
+ <body class="${!slug ? 'homepage' : 'inner'} ${en ? '' : 'international'} ${style}">${header}<main id="main" tabindex="-1" data-path="${esc(route)}">${main()}${page.kind === 'notice' ? exploreServices() : !slug || slug === 'contact' || slug === 'missing' || page.kind === 'case' ? '' : cta()}</main>${footer}${browser.html}</body></html>`
 }
 export const sitemap = () =>
   '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

@@ -85,7 +85,7 @@ test('Preview, media ranges and contact processing', async (t) => {
 test('Every entry in the source sitemaps has a page in this build', () => {
   const original = JSON.parse(readFileSync(new URL('source-paths.json', import.meta.url), 'utf8'))
   assert.equal(Object.keys(original).length, 374)
-  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/sitemap'].sort())
+  assert.deepEqual(Object.keys(pages).sort(), [...Object.keys(original), '/sitemap', '/cookie-policy', '/accessibility'].sort())
   for (const path of Object.keys(original)) {
     assert.equal(
       { services: 'services', work: 'work', insights: 'articles' }[pages[path].slug.split('/')[0]] ||
@@ -94,10 +94,16 @@ test('Every entry in the source sitemaps has a page in this build', () => {
     )
   }
 })
-test('Portfolio separates design examples from the studio’s own project', () => {
+test('Portfolio separates interactive studies, sample briefs and the website rebuild', () => {
   const portfolio = render('/work')
-  assert.equal((portfolio.match(/<small>Design example/g) || []).length, 25)
-  assert.equal((portfolio.match(/<small>In-house project/g) || []).length, 1)
+  assert.equal((portfolio.match(/<small>Sample brief/g) || []).length, 10)
+  assert.equal((portfolio.match(/<small>Website rebuild/g) || []).length, 1)
+  assert.equal((portfolio.match(/<small>Studio case study/g) || []).length, 15)
+  for (const [url, page] of Object.entries(pages)) {
+    if (page.kind !== 'case') continue
+    assert.equal(render(url).includes('data-study='), !!page.study, url)
+    assert.equal(render(url).includes('class="report wrap"'), url === '/work/aurelium-studio', url)
+  }
   for (const url of ['/', '/work', ...Object.keys(pages).filter(path => path.startsWith('/work/'))]) {
     assert.ok(!/Reported results|Reported case study|22%|41%|Share of direct bookings/.test(render(url)), url)
   }
@@ -305,4 +311,27 @@ test('Every footer uses 2027 and home links go to the full contact page in the c
     assert.equal(html.split('href="' + target + '" class="button"').length - 1, 2, url)
   }
   assert.ok(!readFileSync('assets/site.js', 'utf8').includes('lead-panel'))
+})
+
+test('Policies, preference controls and service checks can be reached', () => {
+  for (const [url, page] of Object.entries(pages)) {
+    const html = render(url)
+    const foot = html.split('<footer')[1].split('</footer>')[0]
+    for (const name of ['privacy', 'cookie-policy', 'editorial-policy', 'accessibility']) {
+      assert.ok(foot.includes('/' + name + '"'), url)
+    }
+    assert.ok(foot.includes('data-preferences'), url)
+    for (const action of ['data-essential', 'data-allow', 'data-playback', 'data-remember', 'data-store']) {
+      assert.equal(html.split(action).length - 1, 1, url)
+    }
+    if (page.kind === 'notice') {
+      assert.ok(html.includes('On this page'), url)
+      for (const [, id] of html.matchAll(/href="#(part-\d+)"/g)) assert.ok(html.includes('id="' + id + '"'), id)
+    }
+    if (page.kind === 'detail') {
+      assert.ok(html.includes('class="brief-check wide"'), url)
+      if (page.lang === 'en') assert.ok(html.includes('How to check the work'), url)
+      assert.ok(pages['/work/' + page.review.example], url)
+    }
+  }
 })

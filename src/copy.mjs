@@ -36,7 +36,7 @@ export const services = [
     story: {
       "title": "Can guests book without calling first?",
       "name": "Booking a coastal stay",
-      "copy": "A guest travelling with a dog needs to know which rooms accept pets before paying a deposit. Here’s where we’d put the policy, charges and dates.",
+      "copy": "A guest travelling with a dog needs to know which rooms accept pets before paying a deposit. Try the room check to see which rooms allow dogs and what each stay costs.",
       "video": "stay",
       "art": "seaside",
       "inset": "coast",
@@ -90,7 +90,7 @@ export const services = [
       "video": "research",
       "art": "office",
       "inset": "blue",
-      "link": "See the research approach",
+      "link": "Try the plan finder",
       "process": "How we check AI answers",
       "phases": [
         [
@@ -136,7 +136,7 @@ export const services = [
     story: {
       "title": "What would a first-time visitor ask?",
       "name": "A first yoga class",
-      "copy": "A class name means little to a beginner. We’d put the pace, equipment and first-visit advice beside the sessions a newcomer can book.",
+      "copy": "A class name means little to a beginner. We put the pace, equipment and first-visit advice beside the sessions a newcomer can book.",
       "video": "stillness",
       "art": "yoga",
       "inset": "paper",

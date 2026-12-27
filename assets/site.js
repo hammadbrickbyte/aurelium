@@ -140,12 +140,63 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') showDrop(null)
 })
+// Preference storage is restricted to the consent decision and optional video playback.
+const bar = one('.choice-bar')
+const choices = one('.choice-box')
+const consentKey = 'aurelium.consent.v1'
+const videoKey = 'aurelium.autoplay.v1'
+const readChoice = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(consentKey))
+    if (saved && saved.until > Date.now() && typeof saved.allow === 'boolean')
+      return { allow:saved.allow, play:!saved.allow || localStorage.getItem(videoKey) !== 'off' }
+    if (saved) localStorage.removeItem(consentKey)
+    if (localStorage.getItem(videoKey) !== null) localStorage.removeItem(videoKey)
+  } catch {}
+  return null
+}
+const preferences = readChoice() || window.aureliumChoice
+let autoPlay = preferences?.play ?? true
+let rememberPlayback = preferences?.allow ?? false
+bar.hidden = !!preferences
+function saveChoice(allow, play) {
+  rememberPlayback = allow
+  autoPlay = play
+  window.aureliumChoice = {allow, play}
+  try {
+    if (allow) localStorage.setItem(videoKey, play ? 'on' : 'off')
+    else localStorage.removeItem(videoKey)
+    localStorage.setItem(consentKey, JSON.stringify({allow, until:Date.now() + 180 * 86400000}))
+  } catch {}
+  bar.hidden = true
+  if (choices.open) choices.close()
+  refreshFilms()
+}
+function refreshFilms() {
+  syncClips()
+  document.dispatchEvent(new Event('enquirychange'))
+}
+one('[data-essential]').onclick = () => saveChoice(false, true)
+one('[data-allow]').onclick = () => saveChoice(true, autoPlay)
+one('[data-dismiss]').onclick = () => choices.close()
+choices.onclose = refreshFilms
+const remember = one('[data-remember]')
+const background = one('[data-playback]')
+for (const control of all('[data-preferences]')) control.onclick = () => {
+  remember.checked = rememberPlayback
+  background.checked = autoPlay
+  choices.showModal()
+  refreshFilms()
+}
+one('[data-store]').onclick = () => saveChoice(remember.checked, background.checked)
+
+
 const loops = all('video.loop')
 const watching = new Set()
 function syncClips() {
   for (const v of loops) {
     const play =
-      watching.has(v) &&
+      autoPlay && watching.has(v) &&
       !document.hidden &&
       !one('dialog[open]') &&
       !reduced.matches && !navigator.connection?.saveData
@@ -286,7 +337,7 @@ function layout() {
         setTimeout(() => hold.remove(), 2600)
       }
       footage.dataset.src = file
-      if (watching.has(footage) && !reduced.matches) {
+      if (autoPlay && watching.has(footage) && !reduced.matches && !navigator.connection?.saveData) {
         footage.src = file
         syncClips()
       }
@@ -386,7 +437,7 @@ if (one('.theatre')) {
   let last = -1
   function syncTrailer() {
     if (!trailer) return
-    if (visible && playing && !one('dialog[open]') && !document.hidden) {
+    if (autoPlay && visible && playing && !one('dialog[open]') && !document.hidden) {
       if (!trailer.hasAttribute('src'))
         trailer.src = innerWidth < 950 ? trailer.dataset.mobile : trailer.dataset.src
       trailer.play().catch((e) => {
@@ -411,7 +462,7 @@ if (one('.theatre')) {
     trailer.muted = true
     document.addEventListener('enquirychange', syncTrailer)
     reduced.addEventListener('change', () => {
-      playing = !reduced.matches
+      playing = !reduced.matches && !navigator.connection?.saveData
       syncTrailer()
     })
     if ('IntersectionObserver' in window)
@@ -1064,6 +1115,80 @@ if (serviceRail) {
   window.addEventListener('resize', shift)
   shift()
 }
+
+// These checks only use illustrative values on the page. They never submit a form.
+const study = one('[data-study]')
+if (study) {
+  const fields = all('input,select', study)
+  const output = one('output', study)
+  const rules = {
+    'salt-anchor-inn': (room, dogs) => {
+      const cap = [1,2,0][room]
+      if (!dogs) return 'No pet charge. Check availability for your dates.'
+      if (dogs > cap) return dogs > 2 ? 'No room accepts three dogs. Contact the inn before paying.' : 'Choose the garden suite instead. It allows two dogs.'
+      return 'Room suitable. Add £' + dogs * 15 + ' for the whole stay.'
+    },
+    'northfield-analytics': (stores, group) => group || stores > 5
+      ? 'Network · £' + (120 + Math.max(stores-5,0)*12) + ' per month. ' + (group ? 'Includes the group report.' : 'Covers all ' + stores + ' stores.')
+      : stores === 1 ? 'Single · £30 per month for one store.' : 'Team · £90 per month for up to five stores.',
+    'still-point-studio': (level,pace) => [
+      'Start with Foundations. Allow ten minutes for a mat and a walk-through of each pose.',
+      'Try Intro Flow. The teacher demonstrates each transition before the group picks up speed. Mats supplied.',
+      'Choose Slow Stretch. Bring a towel and pick up two blocks at the door.',
+      'Join Flow. The session moves through familiar poses without a demonstration. Bring a mat.'
+    ][level*2+pace],
+    'patel-sons-heating': (area,job) => area === 2 ? 'Outside this route. Check another local provider.' :
+      area && job ? 'BD2 covers maintenance only. Repair visits are outside this route.' :
+      job ? 'BD1 is on the repair route. Call to confirm an available time.' : 'Maintenance is available in this district. Request the next service date.',
+    'castellan-software': (page,map) => {
+      const destination=['/support/billing','/support/export','/support/password'][page]
+      if (!map && page===0) return 'Two hops · 301 → /help/invoices → 301 → ' + destination + ' → 200'
+      if (!map && page===1) return '404 · No destination. Map this article to ' + destination + '.'
+      return 'One hop · 301 → ' + destination + ' → 200'
+    },
+    'content-workspace': (source,approval) => ['Hold the draft. Add the source for the claim.', 'Hold the draft. Check the latest edition and update the claim.', approval ? 'Ready for the publisher’s final check.' : 'Send the sourced draft to the editor.'][source],
+    'ember-oak': (day,dinner) => day===2 ? 'Closed Monday. The next lunch sitting is Tuesday.' :
+      dinner ? 'Dinner menu. The weekday lunch offer has ended for the day.' :
+      day ? 'Saturday brunch menu. The weekday offer is unavailable.' : 'Tuesday lunch offer available from noon to 2 pm.',
+    'furniture-modular-sofas': (door,carton) => {
+      const gap=door-carton
+      if (gap<0) return 'Package exceeds the opening by '+(-gap)+' cm. Ask about smaller modules.'
+      return gap+' cm clearance. '+(gap<5 ? 'Check the opening with the delivery team.' : 'The straight opening passes. Check the turns next.')
+    },
+    'greenleaf-supplies': (quantity,size) => {
+      const pack = size ? 24 : 12, count = Math.ceil(quantity / pack)
+      return count+(count===1?' pack':' packs')+' · '+count*pack+' items · '+(count*pack-quantity)+' spare · £'+count*(size?32:18)
+    },
+    'lumen-creative': (approval,test) => approval===2 ? 'Request fresh approval for the edited copy.' : !approval ? 'Wait for client sign-off.' : !test ? 'Run the release test against the approved version.' : 'Both checks passed. Hand over to the release owner.',
+    'restaurant-private-events': (guests,standing) => guests<=(standing?20:12) ? 'Library · confirm your date with the events team.' : guests<=(standing?40:24) ? 'Hall · confirm your date with the events team.' : 'Neither room fits this layout. Ask about a different arrangement.',
+    'retail-discovery': (branch,size) => {
+      const count = [[3,0,0],[1,2,0]]
+      return count[branch][size] ? count[branch][size]+' in stock. Request a hold before travelling.' :
+        count[1-branch][size] ? 'Sold out here. Station Road has two in this size.' : 'Sold out at both branches in this size.'
+    },
+    'saas-answers': (owner,format) => !owner ? 'Ask the account owner for an export before cancelling.' :
+      ['Download the records as CSV. This file excludes attachments.', 'Download the ZIP archive of attachments separately.', 'Download both the CSV records and the ZIP archive. Check both files before closing the account.'][format],
+    'saas-onboarding-activation': (source,recipient) => !source ? 'Connect a data source to build your report.' : source===1 ? 'Preview only. Switch to your connected source before sending.' : !recipient ? 'Add and confirm a recipient.' : 'Review the finished report and recipient before sending.',
+    'fashion-collection-launch': (width,layer) => {
+      const target=width+(layer?3:0), match=[50,54,58,62].find(w=>w>=target)
+      return 'Target width '+target+' cm. '+(match ? 'Closest available width at or above target is '+match+' cm.' : 'No listed width meets the target.')
+    },
+  }
+  function checkStudy() {
+    if (fields.some(f=>!f.validity.valid)) {
+      output.textContent = 'Enter a whole number within the limits shown.'
+      return
+    }
+    output.textContent=rules[study.dataset.study](...fields.map(f=>Number(f.value)))
+  }
+  study.addEventListener('input',checkStudy)
+  one('button',study).onclick=()=>{
+    for (const field of fields) field.value=field.dataset.initial
+    checkStudy()
+  }
+  checkStudy()
+}
+
 
 const form = one('#project')
 if (form) {
